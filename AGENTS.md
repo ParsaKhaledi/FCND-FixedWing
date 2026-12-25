@@ -36,6 +36,19 @@ Read `docs/` first. Start at [docs/README.md](docs/README.md). Then read the gui
 - A full extract of `README.md` and `Diagrams/` **needs an LLM key**. Without a key, use `--code-only` plus `docs/` and `README.md` for scenario and diagram facts.
 - Graphify does not replace reading `docs/` first.
 
+## Validate before push
+
+Before push, validate the change by testing it on your own accessible host. Push only after that host test passes.
+
+When Unity cannot run on that host, a test is every check that host can actually run. Typical checks:
+
+- Python syntax or import of changed modules (`python -m py_compile` on edited `.py` files)
+- Unit tests, if the change added or touched them
+- Docs and rules: files exist, links resolve, and the text matches the repo
+- Graphify rebuild, if Python control files changed and Graphify is available
+
+A Unity flight is a test only when the player is on that host and the task asks to fly. If the flight test is skipped, say so in the commit, PR, or handoff. Do not treat a skipped flight as a passed flight.
+
 ## Out of scope unless asked
 
 See [docs/out-of-scope.md](docs/out-of-scope.md). Do not implement the PX4 bridge, change the Unity scenario, or fly as a side effect of another task.
