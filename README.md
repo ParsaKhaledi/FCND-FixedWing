@@ -30,6 +30,12 @@ Finally, download the version of the simulator that's appropriate for your opera
 
 Note: you may need to pass an exception with anti-virus to run the simulator
 
+The PX4 bridge in this repository follows the same setup: Udacidrone from the
+git URL above, the Linux Unity zip from that releases page, `gains.txt` next
+to the executable, and TCP `5760` only after **Run Python code**. See
+[docs/bridge.md](docs/bridge.md). The current player still has scenarios 0–13
+only, so a pad landing flight is blocked.
+
 ## Simulator Walkthrough ##
 
 Now that you have all the code on your computer and the simulator running, let's walk through some of the elements of the code and the simulator itself.

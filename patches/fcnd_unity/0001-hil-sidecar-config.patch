@@ -1,0 +1,11 @@
+--- /dev/null
++++ b/hil_sidecar.conf
+@@ -0,0 +1,8 @@
++# Declares synthesized HIL rates for sim_bridge. This file cannot make
++# Unity emit HIL_SENSOR or HIL_GPS.
++hil_sensor_hz=250
++hil_gps_hz=30
++hil_baro_hz=50
++hil_mag_hz=100
++actuator_hz=50
++speed_factor=1

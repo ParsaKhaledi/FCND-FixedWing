@@ -1,0 +1,55 @@
+# FCND-SIM bridge
+
+Middle service between PX4 Simulator MAVLink TCP 4560 and Unity TCP 5760.
+
+```
+PX4 SITL (airframe 22010, simulator_mavlink TCP 4560)
+    <-> sim_bridge
+    <-> Unity FCND-SIM TCP 5760
+```
+
+## README setup
+
+From `README.md`:
+
+1. Clone this repository.
+2. Install Udacidrone 0.3.4 or later:
+   `pip install -U git+https://github.com/udacity/udacidrone.git`
+3. Download the OS simulator from
+   [FCND-FixedWing releases](https://github.com/udacity/FCND-FixedWing/releases).
+   Linux CI uses `FCND-FlyingCar_Linux_64.zip` tag `0.2.1`.
+4. Start Unity, select a scenario, click **Run Python code**, then connect
+   to `tcp:127.0.0.1:5760`. If the client starts first, connect stalls.
+
+Docker and CI follow that setup. On Python 3.12 the Udacidrone 0.3.5 pins
+(`lxml==4.1.1`, `pymavlink==2.2.8`, `uvloop==0.9.1`) do not build, so
+`scripts/install_udacidrone.sh` installs current wheels and then Udacidrone
+from the README git URL.
+
+`gains.txt` is copied next to the Unity executable, as the README requires.
+
+The student `fixed_wing_project.py` controller is not in the PX4 path. The
+bridge uses `SUB_MODE_MANUAL` and `cmd_controls`.
+
+## What is blocked
+
+Release 0.2.1 has scenarios 0–13 only. There is no pad spawn, no pad reset,
+and no documented non-GUI **Run Python code**. The reset hook on TCP 4599
+answers `BLOCKED`. Live CI jobs `e2e`, `e2e-rl`, `autotune`, and `retain`
+are `continue-on-error` and report that block. They do not claim a flight
+passed.
+
+This repository cannot add a Unity scenario.
+
+## CI
+
+| Job | Gates? |
+| --- | --- |
+| `lint` | yes |
+| `unit` | yes |
+| `autotune-dry` | yes |
+| `build` | yes |
+| `e2e` | no |
+| `e2e-rl` | no |
+| `autotune` | no |
+| `retain` | no |
