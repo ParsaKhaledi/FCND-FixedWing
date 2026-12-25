@@ -34,7 +34,7 @@ python fixed_wing_project.py -2
 
 With no flag, the script starts in sandbox (`0`). Udacidrone 0.3.3+ can publish the Unity scenario number on `Drone.status`. `state_callback` then leaves sandbox and calls `init_scenario`.
 
-The CLI flag is a leading-dash number (`-2` for altitude hold). The parser reads that token as a float. Auto-detect from `Drone.status` is the path that can still switch scenarios if the float value is not a valid `Scenario` member.
+The CLI flag is a leading-dash number (`-2` for altitude hold). The parser reads that token as an integer scenario number. A bad token falls back to sandbox. Auto-detect from `Drone.status` still switches scenarios when no CLI flag is given.
 
 Connection in `fixed_wing_project.py`:
 
@@ -60,4 +60,4 @@ Filling `plane_control.py` is required before scenarios 2–12 can pass. With th
 
 Unity grades the flight from its true aircraft state. Async MAVLink means repeat runs can differ.
 
-Do not treat this repo as a PX4 SITL stack. See [out-of-scope.md](out-of-scope.md).
+The student controller is not the PX4 path. For the HIL bridge, Docker, and CI, see [bridge.md](bridge.md). Pad landing is still blocked; see [out-of-scope.md](out-of-scope.md).

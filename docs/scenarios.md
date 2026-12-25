@@ -15,7 +15,7 @@ Exact spawn coordinates live inside the closed player. What this repo documents:
 | 4 | Steady climb | yes | Full throttle, hold 41 m/s ±1 m/s within 10 s, then 5 s |
 | 5 | Longitudinal challenge | yes | Gates at along-track 200/1100/1400/2200 m, altitudes 200/300/280/200 m. ±3 m at each gate |
 | 6 | Stabilized roll | yes | Starts at 45° roll. Return to wings level. ±5° within 5 s, hold 5 s |
-| 7 | Coordinated turn | yes | Command 45° bank. Sideslip ±0.5° within 25 s, hold 5 s. Init writes `airpseed_cmd` (typo); `airspeed_cmd` stays 41 from `__init__` |
+| 7 | Coordinated turn | yes | Command 45° bank. Sideslip ±0.5° within 25 s, hold 5 s. Init writes `airspeed_cmd` |
 | 8 | Yaw / course hold | yes | Starts at 45° yaw. Target 0°. ±5° within 10 s, hold 5 s |
 | 9 | Straight line | yes | Starts 20 m off the line. Origin `[0, 20, 450]`, course 0. Crosstrack ±3 m within 25 s, hold 5 s |
 | 10 | Orbit | yes | Center `[0, 500, -450]`, radius 500 m, clockwise. Radius ±5 m within 15 s, hold 5 s |

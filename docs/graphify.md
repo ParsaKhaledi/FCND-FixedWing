@@ -4,7 +4,7 @@ Graphify is the codebase knowledge-graph CLI for this project. The PyPI package 
 
 The graph lives in **`graphify-out/`**.
 
-This checkout of `master` may not contain that folder yet. A code-only graph was built on a separate Graphify change. If `graphify-out/graph.json` is missing, rebuild it. Do not invent graph contents.
+This repository includes a code-only graph under `graphify-out/`. If `graphify-out/graph.json` is missing or stale after Python control files change, rebuild it. Do not invent graph contents.
 
 ## When to run it
 

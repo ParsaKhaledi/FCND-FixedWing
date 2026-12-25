@@ -19,13 +19,16 @@ Read `docs/` first. Start at [docs/README.md](docs/README.md). Then read the gui
 
 ## PX4
 
-- PX4 connection is **planned, not built**.
-- Do not connect PX4 unless asked. Leave `PX4=False`. Do not start PX4 SITL, add a HIL bridge, or retarget commands to PX4 offboard setpoints on your own.
+- The student controller still connects with `PX4=False`. Leave that path alone unless asked.
+- A PX4 HIL bridge lives in `sim_bridge/`. Read [docs/bridge.md](docs/bridge.md) before changing it.
+- Do not connect PX4 unless asked. Do not start PX4 SITL or retarget student commands to PX4 offboard setpoints on your own.
+- A pad landing flight is still blocked: the closed player has scenarios 0–13 only.
 
 ## CI and Docker
 
-- CI and Docker are planned to match `px4-fixwing-autoland`. They are **not in this repo yet**.
-- The only workflow here is `.github/workflows/manual.yml` (Udacity Jira on pull request). Do not add Compose, Dockerfiles, or landing-stack CI unless asked.
+- CI and Docker match `px4-fixwing-autoland`: `lint`, `unit`, `build`, dry autotune, Compose images, plus `.github/workflows/manual.yml`.
+- Live `e2e`, `e2e-rl`, `retain`, and live autotune stay non-gating until Unity can start and reset a pad scenario without the GUI.
+- Do not add extra Compose, Dockerfiles, or landing-stack CI unless asked.
 
 ## Graphify
 
@@ -51,4 +54,4 @@ A Unity flight is a test only when the player is on that host and the task asks 
 
 ## Out of scope unless asked
 
-See [docs/out-of-scope.md](docs/out-of-scope.md). Do not implement the PX4 bridge, change the Unity scenario, or fly as a side effect of another task.
+See [docs/out-of-scope.md](docs/out-of-scope.md). Do not change the Unity scenario or fly as a side effect of another task.

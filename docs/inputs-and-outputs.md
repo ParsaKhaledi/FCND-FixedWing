@@ -1,6 +1,6 @@
 # Inputs and outputs
 
-Python talks to Unity through Udacidrone. There is no PX4 topic interface in this repository.
+The student controller talks to Unity through Udacidrone. The PX4 HIL path is in `sim_bridge/` and is documented in [bridge.md](bridge.md).
 
 ## Telemetry in
 

@@ -8,32 +8,31 @@ import unittest
 
 import numpy as np
 
-
-REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
 
 def _install_udacidrone_stubs():
     """Isolate wiring tests from a live Udacidrone / Unity connection."""
-    udacidrone = types.ModuleType('udacidrone')
-    messaging = types.ModuleType('udacidrone.messaging')
-    connection = types.ModuleType('udacidrone.connection')
+    udacidrone = types.ModuleType("udacidrone")
+    messaging = types.ModuleType("udacidrone.messaging")
+    connection = types.ModuleType("udacidrone.connection")
 
     class MsgID(object):
-        LOCAL_POSITION = 'LOCAL_POSITION'
-        LOCAL_VELOCITY = 'LOCAL_VELOCITY'
-        STATE = 'STATE'
-        ATTITUDE = 'ATTITUDE'
-        AIRSPEED = 'AIRSPEED'
-        RAW_GYROSCOPE = 'RAW_GYROSCOPE'
+        LOCAL_POSITION = "LOCAL_POSITION"
+        LOCAL_VELOCITY = "LOCAL_VELOCITY"
+        STATE = "STATE"
+        ATTITUDE = "ATTITUDE"
+        AIRSPEED = "AIRSPEED"
+        RAW_GYROSCOPE = "RAW_GYROSCOPE"
 
     class MavlinkConnection(object):
         def __init__(self, *args, **kwargs):
             pass
 
     class Drone(object):
-        def __init__(self, connection, tlog_name='TLog.txt'):
+        def __init__(self, connection, tlog_name="TLog.txt"):
             self.connection = connection
             self.tlog_name = tlog_name
             self.local_position = np.zeros(3)
@@ -68,16 +67,20 @@ def _install_udacidrone_stubs():
     udacidrone.messaging = messaging
     udacidrone.connection = connection
 
-    sys.modules['udacidrone'] = udacidrone
-    sys.modules['udacidrone.messaging'] = messaging
-    sys.modules['udacidrone.connection'] = connection
+    sys.modules["udacidrone"] = udacidrone
+    sys.modules["udacidrone.messaging"] = messaging
+    sys.modules["udacidrone.connection"] = connection
 
 
 _install_udacidrone_stubs()
 
-from fixed_wing_project import (
-    FixedWingProject, Scenario, parse_cli_scenario, cli_scenario_or_sandbox)
-from plane_control import euler2RM
+from fixed_wing_project import (  # noqa: E402
+    FixedWingProject,
+    Scenario,
+    cli_scenario_or_sandbox,
+    parse_cli_scenario,
+)
+from plane_control import euler2RM  # noqa: E402
 
 
 class FakeConnection(object):
@@ -150,7 +153,7 @@ class Scenario7AirspeedCmdTest(unittest.TestCase):
         project.scenario = Scenario.TURN
         project.init_scenario()
         self.assertAlmostEqual(project.airspeed_cmd, 41.0)
-        self.assertFalse(hasattr(project, 'airpseed_cmd'))
+        self.assertFalse(hasattr(project, "airpseed_cmd"))
 
 
 class Scenario12WaypointWiringTest(unittest.TestCase):
@@ -163,7 +166,7 @@ class Scenario12WaypointWiringTest(unittest.TestCase):
         captured = {}
 
         def waypoint_follower(waypoint_tuple, local_position, yaw, airspeed_cmd):
-            captured['position'] = np.array(local_position, dtype=float)
+            captured["position"] = np.array(local_position, dtype=float)
             # Indexing down must succeed; a 2-vector [N, E] raises here.
             _ = local_position[2]
             return (0.0, 0.0, False)
@@ -171,8 +174,8 @@ class Scenario12WaypointWiringTest(unittest.TestCase):
         project.lateral_autopilot.waypoint_follower = waypoint_follower
         fire_local_position(project, [10.0, 20.0, -400.0])
 
-        self.assertEqual(captured['position'].shape, (3,))
-        np.testing.assert_array_equal(captured['position'], [10.0, 20.0, -400.0])
+        self.assertEqual(captured["position"].shape, (3,))
+        np.testing.assert_array_equal(captured["position"], [10.0, 20.0, -400.0])
 
     def test_first_leg_holds_gate_1_altitude_at_start(self):
         project = make_project()
@@ -211,22 +214,21 @@ class Scenario12WaypointWiringTest(unittest.TestCase):
 
 class CliScenarioParseTest(unittest.TestCase):
     def test_flag_parses_as_int_enum_value(self):
-        scenario_number = parse_cli_scenario(['fixed_wing_project.py', '-3'])
+        scenario_number = parse_cli_scenario(["fixed_wing_project.py", "-3"])
         self.assertIsInstance(scenario_number, int)
         self.assertEqual(Scenario(scenario_number), Scenario.AIRSPEED)
 
     def test_missing_flag_defaults_to_sandbox(self):
-        self.assertEqual(parse_cli_scenario(['fixed_wing_project.py']), 0)
+        self.assertEqual(parse_cli_scenario(["fixed_wing_project.py"]), 0)
         self.assertEqual(Scenario(0), Scenario.SANDBOX)
 
     def test_parser_returns_int_rather_than_float(self):
-        scenario_number = parse_cli_scenario(['fixed_wing_project.py', '-12'])
+        scenario_number = parse_cli_scenario(["fixed_wing_project.py", "-12"])
         self.assertIs(type(scenario_number), int)
         self.assertEqual(Scenario(scenario_number), Scenario.FIXEDWING)
 
     def test_bad_cli_token_falls_back_to_sandbox(self):
-        self.assertEqual(
-            cli_scenario_or_sandbox(['fixed_wing_project.py', '-nope']), 0)
+        self.assertEqual(cli_scenario_or_sandbox(["fixed_wing_project.py", "-nope"]), 0)
         self.assertEqual(Scenario(0), Scenario.SANDBOX)
 
 
@@ -241,5 +243,5 @@ class EulerTransposePairTest(unittest.TestCase):
         np.testing.assert_allclose(rotation, body_from_ned.transpose())
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()
