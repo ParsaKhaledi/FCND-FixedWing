@@ -820,3 +820,7 @@ If this is the case here are some tips to help get a consistent result:
 - Tune the gains to not only meet the objectives of the scenarios but also exceed them.
 - Try being less aggressive on your inner loops (smaller gains)
 - Use the simple graphics setting available in the simulation.
+
+## Graphify knowledge graph ##
+
+A Graphify map of the Python control code lives in `graphify-out/`. Open `graphify-out/graph.html` in a browser, or read `graphify-out/GRAPH_REPORT.md`. Rebuild steps are in `GRAPHIFY.md`.
