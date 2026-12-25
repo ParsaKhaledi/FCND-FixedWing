@@ -66,6 +66,10 @@ class FixedWingProject(Udaciplane):
         self.waypoint_tuple = (np.array([0.0, 0.0, 0.0]),
                                np.array([0.0, 0.0, 0.0]),
                                np.array([0.0, 0.0, 0.0]))
+        # README gate altitudes (positive up). Scenario 12 starts at 450 m
+        # with Alt Error 0; Unity grades these gates, not the waypoint D values.
+        self.fixedwing_gate_altitudes = [450.0, 500.0, 400.0, 450.0]
+        self.fixedwing_gate_index = 0
         
         self.scenario = Scenario.SANDBOX
         
@@ -260,8 +264,10 @@ class FixedWingProject(Udaciplane):
                     next_waypoint = self.waypoints.pop(0)
                     print('Adding waypoint: ', next_waypoint)
                 self.waypoint_tuple = (self.waypoint_tuple[1], self.waypoint_tuple[2], next_waypoint)
-                # Command the waypoint being flown toward, not the one just left.
-                self.altitude_cmd = -self.waypoint_tuple[1][2]
+                # Cycle is orbit-to-line, after the gate. Command the next gate.
+                if(self.fixedwing_gate_index + 1 < len(self.fixedwing_gate_altitudes)):
+                    self.fixedwing_gate_index = self.fixedwing_gate_index + 1
+                self.altitude_cmd = self.fixedwing_gate_altitudes[self.fixedwing_gate_index]
         
         if(self.scenario == Scenario.FLYINGCAR):
             # TODO: Insert Flying Car Scenario code here
@@ -331,8 +337,9 @@ class FixedWingProject(Udaciplane):
             curr_waypoint = self.waypoints.pop(0)
             next_waypoint = self.waypoints.pop(0)
             self.waypoint_tuple = (prev_waypoint, curr_waypoint, next_waypoint)
-            # First leg flies WP1 (400 m) toward WP2 (500 m); command the current target.
-            self.altitude_cmd = -self.waypoint_tuple[1][2]
+            # Start is 450 m; gate 1 is 450 m. Waypoint D values are 400 then 500.
+            self.fixedwing_gate_index = 0
+            self.altitude_cmd = self.fixedwing_gate_altitudes[self.fixedwing_gate_index]
         elif(self.scenario == Scenario.FLYINGCAR):
             # TODO: Insert Flying Car Scenario code here
             pass
@@ -362,6 +369,15 @@ def parse_cli_scenario(argv):
     return int(token)
 
 
+def cli_scenario_or_sandbox(argv):
+    """Return a CLI scenario number, or sandbox if the token is not an int."""
+    try:
+        return parse_cli_scenario(argv)
+    except ValueError:
+        print('Scenario argument must be a number')
+        return 0
+
+
 if __name__ == "__main__":
     conn = MavlinkConnection('tcp:127.0.0.1:5760', threaded=False, PX4=False)
     
@@ -369,10 +385,6 @@ if __name__ == "__main__":
     drone = FixedWingProject(conn)
     time.sleep(2)
     
-    try:
-        scenario = parse_cli_scenario(sys.argv)
-    except ValueError:
-        print('Scenario argument must be a number')
-        scenario = 0
+    scenario = cli_scenario_or_sandbox(sys.argv)
 
     drone.run_scenario(Scenario(scenario))

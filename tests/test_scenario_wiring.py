@@ -75,7 +75,8 @@ def _install_udacidrone_stubs():
 
 _install_udacidrone_stubs()
 
-from fixed_wing_project import FixedWingProject, Scenario, parse_cli_scenario
+from fixed_wing_project import (
+    FixedWingProject, Scenario, parse_cli_scenario, cli_scenario_or_sandbox)
 from plane_control import euler2RM
 
 
@@ -102,8 +103,9 @@ def make_project():
 def fire_local_position(project, position, t0=1.0, t1=1.05):
     """First sample only seeds dt; the second sample runs the loops."""
     project.local_position = np.array(position, dtype=float)
-    project.local_position_time = t0
-    project.local_position_callback()
+    if project.last_position_time is None:
+        project.local_position_time = t0
+        project.local_position_callback()
     project.local_position_time = t1
     project.local_position_callback()
 
@@ -172,7 +174,7 @@ class Scenario12WaypointWiringTest(unittest.TestCase):
         self.assertEqual(captured['position'].shape, (3,))
         np.testing.assert_array_equal(captured['position'], [10.0, 20.0, -400.0])
 
-    def test_first_leg_commands_climb_from_400_m_toward_500_m(self):
+    def test_first_leg_holds_gate_1_altitude_at_start(self):
         project = make_project()
         project.scenario = Scenario.FIXEDWING
         project.init_scenario()
@@ -180,9 +182,13 @@ class Scenario12WaypointWiringTest(unittest.TestCase):
         prev_wp, curr_wp, next_wp = project.waypoint_tuple
         self.assertAlmostEqual(-prev_wp[2], 400.0)
         self.assertAlmostEqual(-curr_wp[2], 500.0)
-        self.assertAlmostEqual(project.altitude_cmd, 500.0)
+        # Unity starts scenario 12 at Down=-450 m with Alt Error 0.
+        # Gate 1 is 450 m. Waypoint altitudes 400 and 500 both miss that gate.
+        self.assertAlmostEqual(project.altitude_cmd, 450.0)
+        self.assertNotAlmostEqual(project.altitude_cmd, 400.0)
+        self.assertNotAlmostEqual(project.altitude_cmd, 500.0)
 
-    def test_waypoint_cycle_commands_the_new_current_leg_altitude(self):
+    def test_waypoint_cycle_commands_the_next_gate_altitude(self):
         project = make_project()
         project.scenario = Scenario.FIXEDWING
         project.init_scenario()
@@ -192,11 +198,15 @@ class Scenario12WaypointWiringTest(unittest.TestCase):
             return (0.0, 0.0, True)
 
         project.lateral_autopilot.waypoint_follower = waypoint_follower
-        fire_local_position(project, [2600.0, 500.0, -500.0])
 
-        # After the first cycle the current target is WP3 at 400 m.
-        self.assertAlmostEqual(-project.waypoint_tuple[1][2], 400.0)
+        fire_local_position(project, [2600.0, 0.0, -450.0], t1=1.05)
+        self.assertAlmostEqual(project.altitude_cmd, 500.0)
+
+        fire_local_position(project, [1715.0, -1439.0, -500.0], t1=2.05)
         self.assertAlmostEqual(project.altitude_cmd, 400.0)
+
+        fire_local_position(project, [100.0, -881.0, -400.0], t1=3.05)
+        self.assertAlmostEqual(project.altitude_cmd, 450.0)
 
 
 class CliScenarioParseTest(unittest.TestCase):
@@ -213,6 +223,11 @@ class CliScenarioParseTest(unittest.TestCase):
         scenario_number = parse_cli_scenario(['fixed_wing_project.py', '-12'])
         self.assertIs(type(scenario_number), int)
         self.assertEqual(Scenario(scenario_number), Scenario.FIXEDWING)
+
+    def test_bad_cli_token_falls_back_to_sandbox(self):
+        self.assertEqual(
+            cli_scenario_or_sandbox(['fixed_wing_project.py', '-nope']), 0)
+        self.assertEqual(Scenario(0), Scenario.SANDBOX)
 
 
 class EulerTransposePairTest(unittest.TestCase):
