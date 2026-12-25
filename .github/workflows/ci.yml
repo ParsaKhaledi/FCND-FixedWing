@@ -1,0 +1,205 @@
+# FCND-SIM bridge CI.
+# Gating now: lint, unit, build, dry autotune.
+# Non-gating until Unity can start and reset the pad scenario without the GUI:
+# e2e, e2e-rl, retain, live autotune.
+# README setup: Udacidrone from git, Unity Linux zip from release 0.2.1.
+
+name: ci
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE_REGISTRY: ghcr.io/parsakhaledi
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install linters
+        run: |
+          set -euo pipefail
+          python3 -m pip install ruff==0.8.6
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+          sudo curl -fsSL -o /tmp/hadolint-Linux-x86_64 \
+            https://github.com/hadolint/hadolint/releases/download/v2.12.0/hadolint-Linux-x86_64
+          echo "56de6d5e5ec427e17b74fa48d51271c7fc0d61244bf5c90e828aab8362d55010  /tmp/hadolint-Linux-x86_64" \
+            | sha256sum -c -
+          sudo mv /tmp/hadolint-Linux-x86_64 /usr/local/bin/hadolint
+          sudo chmod +x /usr/local/bin/hadolint
+      - name: Static checks
+        run: scripts/ci_lint.sh
+
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: README Python setup
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y python3-dev build-essential libxml2-dev libxslt1-dev zlib1g-dev
+          # README: pip install -U git+https://github.com/udacity/udacidrone.git
+          bash scripts/install_udacidrone.sh
+          python3 -m pip install pytest==8.3.4
+      - name: Unit tests
+        run: scripts/ci_unit.sh
+
+  autotune-dry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Dry Autotune merge
+        run: |
+          set -euo pipefail
+          export PYTHONPATH=.
+          scripts/ci_dry_autotune.sh
+
+  build:
+    needs: [lint, unit, autotune-dry]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    permissions:
+      contents: read
+      packages: write
+      actions: write
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - px4_sitl
+          - micro_xrce_agent
+          - sim_bridge
+          - fcnd_sim
+          - ros_apps
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Resolve image build inputs
+        id: image
+        run: scripts/ci_image_build.sh "${{ matrix.image }}"
+      - name: Free disk for the PX4 compile
+        if: matrix.image == 'px4_sitl'
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift \
+            /usr/local/.ghcup || true
+          df -h
+      - name: Log in to GHCR
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+        with:
+          driver: docker-container
+      - name: Build image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: "false"
+        with:
+          context: .
+          file: ${{ steps.image.outputs.dockerfile }}
+          platforms: linux/amd64
+          push: ${{ github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main' }}
+          load: ${{ github.ref != 'refs/heads/master' && github.ref != 'refs/heads/main' }}
+          provenance: false
+          sbom: false
+          tags: ${{ env.IMAGE_REGISTRY }}/${{ matrix.image }}:${{ github.sha }}
+          build-args: ${{ steps.image.outputs.build_args }}
+          cache-from: type=gha,scope=${{ matrix.image }}
+          cache-to: type=gha,scope=${{ matrix.image }},mode=max,ignore-error=true
+
+  e2e:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Pad flight (blocked until Unity can start and reset without the GUI)
+        run: scripts/ci_live_blocked.sh e2e
+
+  e2e-rl:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: RL pad flight (blocked until Unity can start and reset without the GUI)
+        run: scripts/ci_live_blocked.sh e2e-rl
+
+  autotune:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Live Autotune (blocked until pad scenario and non-GUI start exist)
+        run: scripts/ci_live_blocked.sh autotune
+
+  retain:
+    needs: e2e
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    continue-on-error: true
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: GHCR retain after green e2e
+        env:
+          PYTHONPATH: .
+        run: python3 scripts/ghcr_retain.py

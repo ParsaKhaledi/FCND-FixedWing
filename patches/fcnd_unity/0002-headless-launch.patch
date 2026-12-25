@@ -1,0 +1,19 @@
+--- /dev/null
++++ b/launch_unity_xvfb.sh
+@@ -0,0 +1,16 @@
++#!/usr/bin/env bash
++# Xvfb wrapper. This can hide the monitor. It cannot select a scenario,
++# click Run Python code, or create the pad scenario.
++set -euo pipefail
++ROOT="$(cd "$(dirname "$0")" && pwd)"
++PLAYER="${ROOT}/FCND-FlyingCar_Linux_64-bit"
++if [[ ! -x "${PLAYER}" ]]; then
++  echo "Unity player missing: ${PLAYER}" >&2
++  exit 2
++fi
++export DISPLAY="${DISPLAY:-:99}"
++if ! pgrep -f "Xvfb ${DISPLAY}" >/dev/null 2>&1; then
++  Xvfb "${DISPLAY}" -screen 0 1280x720x24 >/tmp/fcnd_xvfb.log 2>&1 &
++  sleep 1
++fi
++exec "${PLAYER}" -logFile /tmp/fcnd_unity_player.log

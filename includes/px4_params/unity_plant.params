@@ -1,0 +1,18 @@
+# PX4 overrides for the FCND Unity plant on custom airframe 22010.
+# Home altitude 0 m matches a pad-origin scenario. The current Unity player
+# does not host that scenario; these values wait for that player.
+
+EKF2_GPS_CTRL 7
+EKF2_HGT_REF 1
+EKF2_BARO_CTRL 1
+EKF2_EV_CTRL 0
+EKF2_OF_CTRL 0
+EKF2_RNG_CTRL 0
+EKF2_MAG_TYPE 0
+EKF2_MULTI_IMU 1
+SENS_IMU_MODE 1
+COM_ARM_WO_GPS 0
+NAV_DLL_ACT 0
+COM_RC_IN_MODE 4
+UXRCE_DDS_SYNCT 0
+# Speed factor stays 1. Unity has no documented faster-than-realtime clock.

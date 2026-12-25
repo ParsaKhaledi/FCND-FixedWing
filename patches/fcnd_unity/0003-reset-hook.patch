@@ -1,0 +1,13 @@
+--- /dev/null
++++ b/reset_hook.sh
+@@ -0,0 +1,10 @@
++#!/usr/bin/env bash
++# Reset helper. Restarts are not a pad respawn. The current player cannot
++# put the aircraft back on the landing pad, so this reports BLOCKED.
++set -euo pipefail
++python3 - <<'PY'
++from sim_bridge.reset import ResetHook
++result = ResetHook().request_reset()
++print(result.status, result.message)
++raise SystemExit(0 if result.status == "ready" else 2)
++PY
