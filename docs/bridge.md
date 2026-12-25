@@ -70,3 +70,10 @@ This repository cannot add a Unity scenario.
 | `e2e-rl` | no |
 | `autotune` | no |
 | `retain` | no |
+
+Master builds push each image to `ghcr.io/parsakhaledi` with the full
+commit hash and the 7-character short hash. The newest master push also
+gets `latest`. If that commit has a git tag, the image gets that tag too.
+The retain job does not delete old image builds. GHCR container storage is
+currently free; see
+[GitHub Packages billing](https://docs.github.com/en/billing/concepts/product-billing/github-packages).
