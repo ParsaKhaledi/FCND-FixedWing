@@ -1,0 +1,5 @@
+# Root Compose entry. Definitions live in docker/compose.yaml.
+name: fcnd_sim_bridge
+
+include:
+  - path: docker/compose.yaml

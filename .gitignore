@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Udacidrone telemetry written at runtime
+Logs/
+TLog.txt
+*.tlog
+
+# Unity gain save from the simulator UI
+gains_new.txt
+
+# Graphify local rebuild artifacts. Keep graph.json, GRAPH_REPORT.md,
+# graph.html, the call-flow HTML, and manifest.json with the project.
+graphify-out/cache/
+graphify-out/.graphify_*
+
+# Bridge, Docker, and CI
+artifacts/
+.env
+/tmp/

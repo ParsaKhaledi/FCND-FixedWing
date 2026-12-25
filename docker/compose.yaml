@@ -1,0 +1,122 @@
+# FCND-SIM bridge stack.
+# PX4 simulator_mavlink connects over TCP 4560 to sim_bridge.
+# sim_bridge connects to Unity TCP 5760 after the README Run Python code step.
+# Speed factor is 1. Gazebo and clock_bridge are not used.
+# Live pad flight stays blocked until the Unity player can start and reset
+# the pad scenario without the GUI.
+
+x-common-env: &common-env
+  RUN_ID: ${RUN_ID:-manual}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  PX4_HOME_LAT: ${PX4_HOME_LAT:-47.397742}
+  PX4_HOME_LON: ${PX4_HOME_LON:-8.545594}
+  PX4_HOME_ALT: ${PX4_HOME_ALT:-0}
+  PX4_SIM_SPEED_FACTOR: "1"
+  CLOCK_PORT: "4570"
+
+networks:
+  simnet:
+    name: fcnd_simnet
+    driver: bridge
+
+services:
+  micro_xrce_agent:
+    profiles: [cpu, gui]
+    image: "${IMAGE_REGISTRY:-fcnd}/micro_xrce_agent:${IMAGE_TAG:-0.1.0}"
+    build:
+      context: ..
+      dockerfile: docker/micro_xrce_agent/Dockerfile
+    command: ["udp4", "-p", "8888", "-v", "4"]
+    networks: [simnet]
+    restart: on-failure:3
+
+  fcnd_sim:
+    profiles: [cpu, gui]
+    image: "${IMAGE_REGISTRY:-fcnd}/fcnd_sim:${IMAGE_TAG:-0.1.0}"
+    build:
+      context: ..
+      dockerfile: docker/fcnd_sim/Dockerfile
+    environment:
+      <<: *common-env
+      DISPLAY: ${DISPLAY:-:99}
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    networks: [simnet]
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    restart: on-failure:3
+
+  sim_bridge:
+    profiles: [cpu, gui]
+    image: "${IMAGE_REGISTRY:-fcnd}/sim_bridge:${IMAGE_TAG:-0.1.0}"
+    build:
+      context: ..
+      dockerfile: docker/sim_bridge/Dockerfile
+    depends_on:
+      - fcnd_sim
+    environment:
+      <<: *common-env
+      PX4_HIL_HOST: "0.0.0.0"
+      PX4_HIL_PORT: "4560"
+      UNITY_HOST: fcnd_sim
+      UNITY_PORT: "5760"
+      RESET_HOST: "0.0.0.0"
+      RESET_PORT: "4599"
+      CLOCK_HOST: "0.0.0.0"
+      CLOCK_PORT: "4570"
+      FCND_CLOCK_STATE: /tmp/fcnd_sim_bridge_clock
+    networks: [simnet]
+    # HIL, clock, and reset stay on fcnd_simnet. They are not published
+    # on the host. PX4 reaches the bridge by Compose DNS.
+    restart: on-failure:3
+
+  px4_sitl:
+    profiles: [cpu, gui]
+    image: "${IMAGE_REGISTRY:-fcnd}/px4_sitl:${IMAGE_TAG:-0.1.0}"
+    build:
+      context: ..
+      dockerfile: docker/px4_sitl/Dockerfile
+      args:
+        PX4_TAG: ${PX4_TAG:-v1.18.0}
+    depends_on:
+      - micro_xrce_agent
+      - sim_bridge
+    environment:
+      <<: *common-env
+      XRCE_AGENT_HOST: micro_xrce_agent
+      PX4_SYS_AUTOSTART: "22010"
+      PX4_SIM_HOSTNAME: sim_bridge
+      PX4_SIM_SPEED_FACTOR: "1"
+      PX4_PARAMS_FILE: /px4_params/unity_plant.params
+      HEADLESS: "1"
+    volumes:
+      - ../includes/px4_params:/px4_params:ro
+    networks: [simnet]
+    restart: on-failure:3
+
+  ros_apps:
+    profiles: [cpu, gui, autotune]
+    image: "${IMAGE_REGISTRY:-fcnd}/ros_apps:${IMAGE_TAG:-0.1.0}"
+    build:
+      context: ..
+      dockerfile: docker/ros_apps/Dockerfile
+    environment:
+      <<: *common-env
+    networks: [simnet]
+    command: ["python3", "-m", "sim_bridge", "--probe-capability"]
+
+  # Landing mission_service / fake_rl / e2e_grader / rl_service stay in
+  # px4-fixwing-autoland. They can join fcnd_simnet after the Unity player
+  # hosts the pad scenario. This compose file does not invent those flights.
+
+  fw_autotune:
+    profiles: [autotune]
+    image: "${IMAGE_REGISTRY:-fcnd}/ros_apps:${IMAGE_TAG:-0.1.0}"
+    depends_on:
+      - px4_sitl
+      - sim_bridge
+    environment:
+      <<: *common-env
+      AUTOTUNE_ALT_M: ${AUTOTUNE_ALT_M:-30}
+    networks: [simnet]
+    command: ["python3", "scripts/ci_live_autotune.py"]
+    restart: "no"

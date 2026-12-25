@@ -2,6 +2,8 @@
 
 This is the readme for the Udacity Flying Car Nanodegree Fixed Wing Project
 
+Agents: read [docs/README.md](docs/README.md) and [AGENTS.md](AGENTS.md) first.
+
 For easy navigation throughout this document, here is an outline:
 
  - [Development environment setup](#development-environment-setup)
@@ -29,6 +31,12 @@ You can update Udacidrone by running the following from the command line:
 Finally, download the version of the simulator that's appropriate for your operating system [from this repository](https://github.com/udacity/FCND-FixedWing/releases).
 
 Note: you may need to pass an exception with anti-virus to run the simulator
+
+The PX4 bridge in this repository follows the same setup: Udacidrone from the
+git URL above, the Linux Unity zip from that releases page, `gains.txt` next
+to the executable, and TCP `5760` only after **Run Python code**. See
+[docs/bridge.md](docs/bridge.md). The current player still has scenarios 0–13
+only, so a pad landing flight is blocked.
 
 ## Simulator Walkthrough ##
 
@@ -820,3 +828,7 @@ If this is the case here are some tips to help get a consistent result:
 - Tune the gains to not only meet the objectives of the scenarios but also exceed them.
 - Try being less aggressive on your inner loops (smaller gains)
 - Use the simple graphics setting available in the simulation.
+
+## Graphify knowledge graph ##
+
+A Graphify map of the Python control code lives in `graphify-out/`. Open `graphify-out/graph.html` in a browser, or read `graphify-out/GRAPH_REPORT.md`. Rebuild steps are in `GRAPHIFY.md`.
