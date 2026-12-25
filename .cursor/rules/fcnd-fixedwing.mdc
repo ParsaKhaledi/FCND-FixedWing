@@ -1,0 +1,16 @@
+---
+description: How agents should use FCND-FixedWing
+alwaysApply: true
+---
+
+# FCND-FixedWing
+
+Read `docs/` first, starting at `docs/README.md`. Follow `AGENTS.md`.
+
+- Do not invent Unity scenarios the closed player does not have. The player offers scenarios 0–13 only.
+- Do not connect PX4 unless asked. PX4 connection is planned, not built. Keep `PX4=False`.
+- Fixed-wing uses one throttle in `[0, 1]`.
+- Student loops in `plane_control.py` may still be stubs that return zero.
+- CI and Docker are planned to match `px4-fixwing-autoland`. They are not in this repo yet.
+- Graphify: run it when you need the control-wiring map, after Python control files change, or when `graphify-out/` is missing or stale. The graph lives in `graphify-out/`. Code-only extract needs no LLM key. A full extract of `README.md` and `Diagrams/` needs an LLM key. See `docs/graphify.md`.
+- Do not implement the PX4 bridge, change the Unity scenario, or fly unless the task asks.

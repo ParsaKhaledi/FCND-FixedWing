@@ -2,6 +2,8 @@
 
 This is the readme for the Udacity Flying Car Nanodegree Fixed Wing Project
 
+Agents: read [docs/README.md](docs/README.md) and [AGENTS.md](AGENTS.md) first.
+
 For easy navigation throughout this document, here is an outline:
 
  - [Development environment setup](#development-environment-setup)
