@@ -40,6 +40,15 @@ def test_live_jobs_are_non_gating() -> None:
     assert text.count("continue-on-error: true") >= 3
 
 
+def test_ci_keeps_full_commit_image_tag() -> None:
+    text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    assert "scripts/ci_image_tags.sh" in text
+    tags = (ROOT / "scripts/ci_image_tags.sh").read_text(encoding="utf-8")
+    assert 'add_tag "${sha}"' in tags
+    assert 'add_tag "${short}"' in tags
+    assert 'add_tag "latest"' in tags
+
+
 def test_px4_image_uses_custom_airframe_not_22001() -> None:
     docker = (ROOT / "docker/px4_sitl/Dockerfile").read_text(encoding="utf-8")
     airframe = (ROOT / "includes/px4_airframes/22010_mavlink_fcnd_plane").read_text(

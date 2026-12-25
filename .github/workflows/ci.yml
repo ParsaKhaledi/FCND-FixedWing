@@ -102,9 +102,23 @@ jobs:
           - ros_apps
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
       - name: Resolve image build inputs
         id: image
         run: scripts/ci_image_build.sh "${{ matrix.image }}"
+      - name: Resolve image tags
+        id: tags
+        run: |
+          set -euo pipefail
+          tags="$(scripts/ci_image_tags.sh "${{ matrix.image }}")"
+          {
+            echo "tags<<EOF"
+            printf '%s\n' "${tags}"
+            echo "EOF"
+          } >> "${GITHUB_OUTPUT}"
+          printf '%s\n' "${tags}"
       - name: Free disk for the PX4 compile
         if: matrix.image == 'px4_sitl'
         run: |
@@ -135,7 +149,7 @@ jobs:
           load: ${{ github.ref != 'refs/heads/master' && github.ref != 'refs/heads/main' }}
           provenance: false
           sbom: false
-          tags: ${{ env.IMAGE_REGISTRY }}/${{ matrix.image }}:${{ github.sha }}
+          tags: ${{ steps.tags.outputs.tags }}
           build-args: ${{ steps.image.outputs.build_args }}
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: type=gha,scope=${{ matrix.image }},mode=max,ignore-error=true
@@ -193,13 +207,12 @@ jobs:
     continue-on-error: true
     permissions:
       contents: read
-      packages: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-      - name: GHCR retain after green e2e
+      - name: Keep GHCR image builds
         env:
           PYTHONPATH: .
         run: python3 scripts/ghcr_retain.py
