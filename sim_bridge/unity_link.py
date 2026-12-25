@@ -132,19 +132,22 @@ class UnityLink:
             # Unity overloads system_status with the scenario number.
             self.state.scenario_id = int(getattr(msg, "system_status", 0))
         elif name == "LOCAL_POSITION_NED":
+            now = time.monotonic()
             self.state.north_m = float(msg.x)
             self.state.east_m = float(msg.y)
             self.state.down_m = float(msg.z)
-            self.state.vn_mps = float(msg.vx)
-            self.state.ve_mps = float(msg.vy)
-            self.state.vd_mps = float(msg.vz)
+            if self.state.origin_down_m is None:
+                self.state.origin_down_m = self.state.down_m
+            self.state.note_velocity(float(msg.vx), float(msg.vy), float(msg.vz), now)
             self.state.seen_local_position = True
+            self.state.mark_update(now)
         elif name == "ATTITUDE_QUATERNION":
             self.state.q_wxyz = (float(msg.q1), float(msg.q2), float(msg.q3), float(msg.q4))
             self.state.p_rps = float(msg.rollspeed)
             self.state.q_rps = float(msg.pitchspeed)
             self.state.r_rps = float(msg.yawspeed)
             self.state.seen_attitude = True
+            self.state.mark_update(time.monotonic())
         elif name == "ATTITUDE":
             from sim_bridge.frames import euler_to_quat
 
@@ -153,6 +156,7 @@ class UnityLink:
             self.state.q_rps = float(msg.pitchspeed)
             self.state.r_rps = float(msg.yawspeed)
             self.state.seen_attitude = True
+            self.state.mark_update(time.monotonic())
         elif name == "SCALED_IMU":
             # Udacidrone stores accel/gyro only. Mag is not on this message.
             self.state.accel_body = (
@@ -165,5 +169,5 @@ class UnityLink:
         elif name == "VFR_HUD":
             self.state.airspeed_mps = float(msg.airspeed)
         elif name == "GLOBAL_POSITION_INT":
-            # Recorded for capture; HIL_GPS still comes from pad-origin NED.
+            # Recorded for capture. Pad HIL_GPS is sent only for a pad origin.
             pass

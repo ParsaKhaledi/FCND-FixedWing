@@ -29,8 +29,10 @@ fi
   'future>=1.0' \
   'cflib>=0.1.27' \
   'uvloop>=0.19'
-# README command, with --no-deps so the 2018 pins do not replace the wheels above.
-"${PIP[@]}" install "${PIP_FLAGS[@]}" --no-deps -U git+https://github.com/udacity/udacidrone.git
+# README git URL, pinned to the commit that reports Udacidrone 0.3.5.
+UDACIDRONE_COMMIT=4d0addf86055f622b313a977913ab5372fb11ac1
+"${PIP[@]}" install "${PIP_FLAGS[@]}" --no-deps \
+  "git+https://github.com/udacity/udacidrone.git@${UDACIDRONE_COMMIT}"
 python3 - <<'PY'
 import udacidrone
 version = str(getattr(udacidrone, "__version__", "0.3.5"))

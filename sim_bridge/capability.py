@@ -15,7 +15,9 @@ UNITY_LINUX_URL = (
     "https://github.com/udacity/FCND-FixedWing/releases/download/0.2.1/FCND-FlyingCar_Linux_64.zip"
 )
 UNITY_LINUX_SHA256 = "cfcbce65244895468b33ffe8a5e58f936e552e36517da7032326563dfd6cb102"
-UDACIDRONE_GIT = "git+https://github.com/udacity/udacidrone.git"
+UDACIDRONE_GIT = (
+    "git+https://github.com/udacity/udacidrone.git@4d0addf86055f622b313a977913ab5372fb11ac1"
+)
 UDACIDRONE_MIN_VERSION = "0.3.4"
 
 # README run start: select scenario, click Run Python code, then connect 5760.

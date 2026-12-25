@@ -16,12 +16,17 @@ def test_fcnd_sim_dockerfile_downloads_readme_linux_release() -> None:
 def test_python_images_install_udacidrone_from_readme_git() -> None:
     for rel in ("docker/sim_bridge/Dockerfile", "docker/ros_apps/Dockerfile"):
         text = (ROOT / rel).read_text(encoding="utf-8")
-        assert "git+https://github.com/udacity/udacidrone.git" in text
+        assert "udacity/udacidrone.git" in text
+        script = (ROOT / "scripts/install_udacidrone.sh").read_text(encoding="utf-8")
+        assert "4d0addf86055f622b313a977913ab5372fb11ac1" in script
 
 
 def test_ci_unit_installs_udacidrone() -> None:
     text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-    assert "git+https://github.com/udacity/udacidrone.git" in text
+    assert "udacity/udacidrone.git" in text or "install_udacidrone.sh" in text
+    assert "4d0addf86055f622b313a977913ab5372fb11ac1" in (
+        ROOT / "scripts/install_udacidrone.sh"
+    ).read_text(encoding="utf-8")
     assert "lint" in text
     assert "unit" in text
     assert "build" in text
@@ -55,3 +60,7 @@ def test_px4_image_uses_custom_airframe_not_22001() -> None:
     compose = (ROOT / "docker/compose.yaml").read_text(encoding="utf-8")
     assert 'PX4_SIM_SPEED_FACTOR: "1"' in compose
     assert "CLOCK_PORT" in compose
+    assert '"4560:4560"' not in compose
+    assert "EKF2_MULTI_IMU" in airframe
+    params = (ROOT / "includes/px4_params/unity_plant.params").read_text(encoding="utf-8")
+    assert "EKF2_MULTI_IMU 1" in params

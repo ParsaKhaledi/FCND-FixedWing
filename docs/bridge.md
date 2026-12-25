@@ -24,7 +24,7 @@ From `README.md`:
 Docker and CI follow that setup. On Python 3.12 the Udacidrone 0.3.5 pins
 (`lxml==4.1.1`, `pymavlink==2.2.8`, `uvloop==0.9.1`) do not build, so
 `scripts/install_udacidrone.sh` installs current wheels and then Udacidrone
-from the README git URL.
+from the README git URL at commit `4d0addf86055f622b313a977913ab5372fb11ac1`.
 
 `gains.txt` is copied next to the Unity executable, as the README requires.
 
@@ -34,7 +34,15 @@ bridge uses PX4 inner loops, `SUB_MODE_MANUAL`, `cmd_controls`, and PX4
 
 PX4 is built as `px4_sitl_nolockstep`. The bridge stamps `HIL_SENSOR` from
 its own monotonic clock and publishes the same time on TCP 4570 as `/clock`.
-Unity boot-time restarts do not rewind that clock. Speed factor is 1.
+Unity boot-time restarts do not rewind that clock. A bridge restart resumes
+from the persisted stamp. Speed factor is 1.
+
+HIL starts with a stationary placeholder so PX4 can boot while Unity TCP
+5760 is still closed. After Unity publishes a pose, stale samples are not
+reused. Missing `SCALED_IMU` uses gravity plus the velocity derivative.
+Current airborne scenarios are not mapped onto `PX4_HOME_ALT=0` as pad home.
+Baro altitude includes `PX4_HOME_ALT`. Compose does not publish 4560, 4570,
+or 4599 on the host.
 
 `HIL_ACTUATOR_CONTROLS` maps to `[aileron, elevator, rudder, throttle]` at
 50 Hz or faster. The last command is held if PX4 pauses. Flaps are dropped.

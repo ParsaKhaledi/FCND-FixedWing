@@ -29,14 +29,15 @@ class BridgeConfig:
     **Run Python code** step. Pad home matches the landing stack.
     """
 
-    px4_hil_host: str = "0.0.0.0"
+    px4_hil_host: str = "127.0.0.1"
     px4_hil_port: int = 4560
     unity_host: str = "127.0.0.1"
     unity_port: int = 5760
-    reset_host: str = "0.0.0.0"
+    reset_host: str = "127.0.0.1"
     reset_port: int = 4599
-    clock_host: str = "0.0.0.0"
+    clock_host: str = "127.0.0.1"
     clock_port: int = 4570
+    clock_state_path: str = "/tmp/fcnd_sim_bridge_clock"
     speed_factor: float = 1.0
     home_lat_deg: float = 47.397742
     home_lon_deg: float = 8.545594
@@ -53,14 +54,15 @@ class BridgeConfig:
     @classmethod
     def from_env(cls) -> BridgeConfig:
         return cls(
-            px4_hil_host=os.environ.get("PX4_HIL_HOST", "0.0.0.0"),
+            px4_hil_host=os.environ.get("PX4_HIL_HOST", "127.0.0.1"),
             px4_hil_port=_env_int("PX4_HIL_PORT", 4560),
             unity_host=os.environ.get("UNITY_HOST", "127.0.0.1"),
             unity_port=_env_int("UNITY_PORT", 5760),
-            reset_host=os.environ.get("RESET_HOST", "0.0.0.0"),
+            reset_host=os.environ.get("RESET_HOST", "127.0.0.1"),
             reset_port=_env_int("RESET_PORT", 4599),
-            clock_host=os.environ.get("CLOCK_HOST", "0.0.0.0"),
+            clock_host=os.environ.get("CLOCK_HOST", "127.0.0.1"),
             clock_port=_env_int("CLOCK_PORT", 4570),
+            clock_state_path=os.environ.get("FCND_CLOCK_STATE", "/tmp/fcnd_sim_bridge_clock"),
             speed_factor=_env_float("PX4_SIM_SPEED_FACTOR", 1.0),
             home_lat_deg=_env_float("PX4_HOME_LAT", 47.397742),
             home_lon_deg=_env_float("PX4_HOME_LON", 8.545594),

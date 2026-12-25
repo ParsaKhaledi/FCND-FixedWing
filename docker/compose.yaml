@@ -59,13 +59,14 @@ services:
       PX4_HIL_PORT: "4560"
       UNITY_HOST: fcnd_sim
       UNITY_PORT: "5760"
+      RESET_HOST: "0.0.0.0"
       RESET_PORT: "4599"
+      CLOCK_HOST: "0.0.0.0"
       CLOCK_PORT: "4570"
+      FCND_CLOCK_STATE: /tmp/fcnd_sim_bridge_clock
     networks: [simnet]
-    ports:
-      - "4560:4560"
-      - "4599:4599"
-      - "4570:4570"
+    # HIL, clock, and reset stay on fcnd_simnet. They are not published
+    # on the host. PX4 reaches the bridge by Compose DNS.
     restart: on-failure:3
 
   px4_sitl:

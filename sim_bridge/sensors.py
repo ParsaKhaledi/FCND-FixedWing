@@ -5,6 +5,10 @@ and is synthesized unless a later capture finds a magnetometer on the wire.
 Airspeed uses Unity airspeed when present; otherwise ground-speed magnitude
 with a no-wind assumption, matching the FCND Python proxy. That proxy is
 wrong if Unity has wind.
+
+When SCALED_IMU is absent, specific force is gravity plus the NED velocity
+derivative, rotated into the body frame. Stationary gravity alone is used
+only when the aircraft is not moving.
 """
 
 from __future__ import annotations
@@ -30,6 +34,8 @@ HIL_FIELDS = HIL_ACCEL | HIL_GYRO | HIL_MAG | HIL_DIFF_PRESS | HIL_BARO
 
 GRAVITY = 9.80665
 RHO0 = 1.225
+# Unity pose older than this is not a live sample.
+STALE_SAMPLE_S = 0.3
 
 
 @dataclass
@@ -45,17 +51,45 @@ class UnityState:
     q_rps: float = 0.0
     r_rps: float = 0.0
     accel_body: tuple[float, float, float] | None = None
+    accel_ned: tuple[float, float, float] | None = None
     mag_body_gauss: tuple[float, float, float] | None = None
     abs_pressure_hpa: float | None = None
     airspeed_mps: float | None = None
     scenario_id: int = 0
-    last_update_usec: int = 0
+    last_update_mono: float = 0.0
+    last_velocity_mono: float = 0.0
+    origin_down_m: float | None = None
     seen_local_position: bool = False
     seen_attitude: bool = False
     message_counts: dict[str, int] = field(default_factory=dict)
 
     def note(self, name: str) -> None:
         self.message_counts[name] = self.message_counts.get(name, 0) + 1
+
+    def mark_update(self, now_mono: float) -> None:
+        self.last_update_mono = now_mono
+
+    def note_velocity(self, vn: float, ve: float, vd: float, now_mono: float) -> None:
+        if self.last_velocity_mono > 0.0:
+            dt = now_mono - self.last_velocity_mono
+            if 0.0 < dt <= 0.5:
+                self.accel_ned = (
+                    (vn - self.vn_mps) / dt,
+                    (ve - self.ve_mps) / dt,
+                    (vd - self.vd_mps) / dt,
+                )
+        self.vn_mps = vn
+        self.ve_mps = ve
+        self.vd_mps = vd
+        self.last_velocity_mono = now_mono
+
+    def pose_ready(self) -> bool:
+        return self.seen_local_position and self.seen_attitude
+
+    def sample_is_fresh(self, now_mono: float, stale_s: float = STALE_SAMPLE_S) -> bool:
+        if not self.pose_ready() or self.last_update_mono <= 0.0:
+            return False
+        return (now_mono - self.last_update_mono) <= stale_s
 
 
 def ground_speed(state: UnityState) -> float:
@@ -68,17 +102,31 @@ def pitot_airspeed(state: UnityState) -> float:
     return ground_speed(state)
 
 
-def synthesize_hil_sensor(state: UnityState, time_usec: int) -> dict[str, float | int]:
+def specific_force_body(state: UnityState) -> tuple[float, float, float]:
+    """Body FRD specific force. Uses SCALED_IMU when present."""
     if state.accel_body is not None:
-        ax, ay, az = state.accel_body
-    else:
-        # Stationary specific force is -g in NED (up). Rotate into body FRD.
-        ax, ay, az = quat_rotate_ned_to_body(state.q_wxyz, (0.0, 0.0, -GRAVITY))
+        return state.accel_body
+    an, ae, ad = state.accel_ned if state.accel_ned is not None else (0.0, 0.0, 0.0)
+    # Accelerometer specific force is a_ned - g_ned, g_ned = (0, 0, +g).
+    return quat_rotate_ned_to_body(state.q_wxyz, (an, ae, ad - GRAVITY))
+
+
+def amsl_altitude_m(state: UnityState, home_alt_m: float) -> float:
+    """Height AMSL from pad-relative down. Home altitude is included."""
+    return home_alt_m - state.down_m
+
+
+def synthesize_hil_sensor(
+    state: UnityState,
+    time_usec: int,
+    home_alt_m: float = 0.0,
+) -> dict[str, float | int]:
+    ax, ay, az = specific_force_body(state)
     if state.mag_body_gauss is not None:
         mx, my, mz = state.mag_body_gauss
     else:
         mx, my, mz = quat_rotate_ned_to_body(state.q_wxyz, PAD_MAG_NED_GAUSS)
-    alt = -state.down_m
+    alt = amsl_altitude_m(state, home_alt_m)
     pressure = (
         state.abs_pressure_hpa if state.abs_pressure_hpa is not None else isa_pressure_hpa(alt)
     )
@@ -136,3 +184,10 @@ def synthesize_hil_gps(
         "cog": int(round(cog_deg * 100.0)),
         "satellites_visible": 10,
     }
+
+
+def placeholder_hil_state() -> UnityState:
+    """Stationary pad-home pose used only to boot PX4 before Unity is live."""
+    state = UnityState(seen_local_position=True, seen_attitude=True)
+    state.origin_down_m = 0.0
+    return state

@@ -13,16 +13,21 @@ from sim_bridge.capability import blocked_report, current_player_capability
 from sim_bridge.clock import MonotonicClock, serve_clock
 from sim_bridge.config import BridgeConfig
 from sim_bridge.control_owner import BRIDGE_CONTROLLER, STUDENT_CONTROLLER
+from sim_bridge.origin import pad_mapping_blocked_reason, unity_origin_is_pad
 from sim_bridge.px4_link import Px4HilLink
 from sim_bridge.reset import ResetHook, serve_reset
-from sim_bridge.sensors import synthesize_hil_gps, synthesize_hil_sensor
+from sim_bridge.sensors import (
+    placeholder_hil_state,
+    synthesize_hil_gps,
+    synthesize_hil_sensor,
+)
 from sim_bridge.unity_link import UnityLink
 
 
 class SimBridge:
     def __init__(self, config: BridgeConfig | None = None) -> None:
         self.config = config or BridgeConfig.from_env()
-        self.clock = MonotonicClock()
+        self.clock = MonotonicClock(self.config.clock_state_path)
         self.px4 = Px4HilLink(self.config.px4_hil_host, self.config.px4_hil_port)
         self.unity = UnityLink(
             self.config.unity_host,
@@ -32,6 +37,9 @@ class SimBridge:
         self.reset = ResetHook(self.config)
         self._stop = threading.Event()
         self._held = HoldLastCommand()
+        self._placeholder = placeholder_hil_state()
+        self._logged_origin_block = False
+        self._logged_stale = False
         if self.config.actuator_hz < MIN_ACTUATOR_HZ:
             raise ValueError(f"actuator_hz must be >= {MIN_ACTUATOR_HZ}")
         if self.config.speed_factor != 1.0:
@@ -63,8 +71,14 @@ class SimBridge:
         clock_thread.start()
         self.px4.listen()
 
+        # PX4 simulator_mavlink needs HIL_SENSOR to start. Do not wait for the
+        # Unity GUI before streaming placeholder sensors.
         if connect_unity:
-            self._connect_unity_with_retry()
+            unity_thread = threading.Thread(
+                target=self._connect_unity_with_retry,
+                daemon=True,
+            )
+            unity_thread.start()
 
         sensor_period = 1.0 / self.config.hil_sensor_hz
         gps_period = 1.0 / self.config.hil_gps_hz
@@ -76,13 +90,12 @@ class SimBridge:
 
         while not self._stop.is_set():
             now = time.monotonic()
-            if connect_unity:
+            if connect_unity and self.unity.connected:
                 try:
                     self.unity.poll()
                 except Exception as exc:
                     print(f"unity poll failed: {exc}", flush=True)
                     self.unity.close()
-                    self._connect_unity_with_retry()
 
             controls = self.px4.poll_actuators()
             if controls is None:
@@ -92,16 +105,17 @@ class SimBridge:
 
             # HIL stamps come from the bridge clock, never Unity boot time.
             stamp = self.clock.now_usec()
+            hil_state, send_gps = self._hil_source(now, connect_unity)
             if now >= next_heartbeat:
                 self.px4.send_heartbeat()
                 next_heartbeat = now + 1.0
-            if now >= next_sensor:
-                sample = synthesize_hil_sensor(self.unity.state, stamp)
+            if hil_state is not None and now >= next_sensor:
+                sample = synthesize_hil_sensor(hil_state, stamp, self.config.home_alt_m)
                 self.px4.send_hil_sensor(sample)
                 next_sensor = now + sensor_period
-            if now >= next_gps:
+            if send_gps and hil_state is not None and now >= next_gps:
                 gps = synthesize_hil_gps(
-                    self.unity.state,
+                    hil_state,
                     stamp,
                     self.config.home_lat_deg,
                     self.config.home_lon_deg,
@@ -119,6 +133,28 @@ class SimBridge:
         self.px4.close()
         # Live pad flight is not claimed. Capability stays blocked.
         return 0 if not cap.live_flight_allowed else 0
+
+    def _hil_source(self, now: float, connect_unity: bool):
+        """Choose the HIL plant. Airborne Unity NED is never pad home."""
+        if not connect_unity:
+            return self._placeholder, True
+        state = self.unity.state
+        if not self.unity.connected or not state.pose_ready():
+            return self._placeholder, True
+        if not state.sample_is_fresh(now):
+            if not self._logged_stale:
+                print("Unity pose is stale; holding HIL off the frozen sample", flush=True)
+                self._logged_stale = True
+            return None, False
+        self._logged_stale = False
+        if not unity_origin_is_pad(state):
+            reason = pad_mapping_blocked_reason(state)
+            if reason and not self._logged_origin_block:
+                print(reason, flush=True)
+                self._logged_origin_block = True
+            # Live IMU from Unity is still useful. Pad GPS/home mapping is not.
+            return state, False
+        return state, True
 
     def stop(self) -> None:
         self._stop.set()

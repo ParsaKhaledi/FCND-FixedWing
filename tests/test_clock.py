@@ -15,6 +15,15 @@ def test_clock_never_goes_backwards() -> None:
     assert held >= second + 1000
 
 
+def test_bridge_restart_does_not_rewind_clock(tmp_path) -> None:
+    path = tmp_path / "clock"
+    first = MonotonicClock(path)
+    stamp = first.now_usec()
+    path.write_text(str(stamp + 5_000_000), encoding="utf-8")
+    restarted = MonotonicClock(path)
+    assert restarted.now_usec() >= stamp + 5_000_000
+
+
 def test_unity_boot_restart_does_not_rewind_clock() -> None:
     clock = MonotonicClock()
     before = clock.observe_unity_boot_ms(50_000)

@@ -31,6 +31,9 @@ param set-default PWM_MAIN_FUNC4 101
 param set-default RWTO_TKOFF 1
 param set-default SENS_GPS0_DELAY 0
 param set-default SENS_GPS1_DELAY 0
+# mavlinksim defaults to three IMUs. The bridge publishes HIL_SENSOR id 0 only.
+param set-default EKF2_MULTI_IMU 1
+param set-default SENS_IMU_MODE 1
 
 # Rate-loop seeds from 10041. Live Autotune rewrites these after a pad flight.
 param set-default FW_RR_P 0.05
