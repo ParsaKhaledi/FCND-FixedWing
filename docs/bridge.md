@@ -29,7 +29,16 @@ from the README git URL.
 `gains.txt` is copied next to the Unity executable, as the README requires.
 
 The student `fixed_wing_project.py` controller is not in the PX4 path. The
-bridge uses `SUB_MODE_MANUAL` and `cmd_controls`.
+bridge uses PX4 inner loops, `SUB_MODE_MANUAL`, `cmd_controls`, and PX4
+`FW_*` gains. Student `plane_control.py` gains are not reused.
+
+PX4 is built as `px4_sitl_nolockstep`. The bridge stamps `HIL_SENSOR` from
+its own monotonic clock and publishes the same time on TCP 4570 as `/clock`.
+Unity boot-time restarts do not rewind that clock. Speed factor is 1.
+
+`HIL_ACTUATOR_CONTROLS` maps to `[aileron, elevator, rudder, throttle]` at
+50 Hz or faster. The last command is held if PX4 pauses. Flaps are dropped.
+Surface signs and throttle scale stay unverified until a first flight.
 
 ## What is blocked
 

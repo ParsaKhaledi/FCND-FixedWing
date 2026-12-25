@@ -8,10 +8,11 @@ import sys
 import threading
 import time
 
-from sim_bridge.actuators import hil_controls_to_unity, idle_controls
+from sim_bridge.actuators import MIN_ACTUATOR_HZ, HoldLastCommand
 from sim_bridge.capability import blocked_report, current_player_capability
-from sim_bridge.clock import MonotonicClock
+from sim_bridge.clock import MonotonicClock, serve_clock
 from sim_bridge.config import BridgeConfig
+from sim_bridge.control_owner import BRIDGE_CONTROLLER, STUDENT_CONTROLLER
 from sim_bridge.px4_link import Px4HilLink
 from sim_bridge.reset import ResetHook, serve_reset
 from sim_bridge.sensors import synthesize_hil_gps, synthesize_hil_sensor
@@ -30,11 +31,19 @@ class SimBridge:
         )
         self.reset = ResetHook(self.config)
         self._stop = threading.Event()
-        self._last_controls = idle_controls()
+        self._held = HoldLastCommand()
+        if self.config.actuator_hz < MIN_ACTUATOR_HZ:
+            raise ValueError(f"actuator_hz must be >= {MIN_ACTUATOR_HZ}")
+        if self.config.speed_factor != 1.0:
+            raise ValueError("Unity bridge runs at speed factor 1")
 
     def run(self, connect_unity: bool = True) -> int:
         cap = current_player_capability()
         print(blocked_report(), flush=True)
+        print(
+            f"control_owner={BRIDGE_CONTROLLER} student={STUDENT_CONTROLLER} unused",
+            flush=True,
+        )
         print(
             f"sim_bridge listening for PX4 HIL on "
             f"{self.config.px4_hil_host}:{self.config.px4_hil_port}",
@@ -46,6 +55,12 @@ class SimBridge:
             daemon=True,
         )
         reset_thread.start()
+        clock_thread = threading.Thread(
+            target=serve_clock,
+            args=(self.clock, self.config.clock_host, self.config.clock_port, self._stop),
+            daemon=True,
+        )
+        clock_thread.start()
         self.px4.listen()
 
         if connect_unity:
@@ -70,9 +85,12 @@ class SimBridge:
                     self._connect_unity_with_retry()
 
             controls = self.px4.poll_actuators()
-            if controls is not None:
-                self._last_controls = hil_controls_to_unity(controls)
+            if controls is None:
+                held = self._held.on_px4_pause()
+            else:
+                held = self._held.update_from_hil(controls)
 
+            # HIL stamps come from the bridge clock, never Unity boot time.
             stamp = self.clock.now_usec()
             if now >= next_heartbeat:
                 self.px4.send_heartbeat()
@@ -92,7 +110,7 @@ class SimBridge:
                 self.px4.send_hil_gps(gps)
                 next_gps = now + gps_period
             if now >= next_actuator and self.unity.connected:
-                self.unity.send_controls(self._last_controls, stamp)
+                self.unity.send_controls(held, stamp)
                 next_actuator = now + actuator_period
 
             time.sleep(0.001)

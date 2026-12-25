@@ -36,8 +36,10 @@ RUN chmod +x /px4/ROMFS/px4fmu_common/init.d-posix/airframes/22010_mavlink_fcnd_
         /px4/ROMFS/px4fmu_common/init.d-posix/airframes/CMakeLists.txt
 
 WORKDIR /px4
-RUN make px4_sitl_default -j"$(nproc)" \
-    && rm -rf /px4/build/px4_sitl_default/external
+# nolockstep: Unity is asynchronous. boards/px4/sitl/nolockstep.cmake sets
+# ENABLE_LOCKSTEP_SCHEDULER=no so PX4 uses host time and does not wait on HIL.
+RUN make px4_sitl_nolockstep -j"$(nproc)" \
+    && rm -rf /px4/build/px4_sitl_nolockstep/external
 
 FROM ubuntu:${UBUNTU_TAG} AS runtime
 ENV DEBIAN_FRONTEND=noninteractive
@@ -46,13 +48,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates procps iproute2 python3 \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=build /px4/build/px4_sitl_default /px4/build/px4_sitl_default
+COPY --from=build /px4/build/px4_sitl_nolockstep /px4/build/px4_sitl_nolockstep
 COPY includes/px4_airframes/22010_mavlink_fcnd_plane \
-     /px4/build/px4_sitl_default/etc/init.d-posix/airframes/22010_mavlink_fcnd_plane
+     /px4/build/px4_sitl_nolockstep/etc/init.d-posix/airframes/22010_mavlink_fcnd_plane
 COPY docker/px4_sitl/entrypoint.sh /usr/local/bin/px4_entrypoint.sh
 COPY includes/px4_params/unity_plant.params /px4_params/unity_plant.params
 RUN chmod +x /usr/local/bin/px4_entrypoint.sh \
-        /px4/build/px4_sitl_default/etc/init.d-posix/airframes/22010_mavlink_fcnd_plane \
+        /px4/build/px4_sitl_nolockstep/etc/init.d-posix/airframes/22010_mavlink_fcnd_plane \
     && mkdir -p /artifacts
 
 # Leave PX4_SIMULATOR unset so startup falls through to mavlinksim.

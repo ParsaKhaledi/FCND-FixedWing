@@ -31,6 +31,9 @@ class UnityControls:
 
 # Channel order after the 22010 mixer. Signs stay +1 until a live flight
 # can check Unity surface sense. VTOL thrust and flaps are unused.
+# 4003 SIM_GZ_SV_FUNC* and FW_SPOILERS_LND do not apply to this plant.
+FLAP_CHANNELS_DROPPED = True
+MIN_ACTUATOR_HZ = 50.0
 AILERON_INDEX = 0
 ELEVATOR_INDEX = 1
 RUDDER_INDEX = 2
@@ -59,3 +62,25 @@ def hil_controls_to_unity(controls: list[float] | tuple[float, ...]) -> UnityCon
 
 def idle_controls() -> UnityControls:
     return UnityControls(0.0, 0.0, 0.0, 0.0)
+
+
+class HoldLastCommand:
+    """Keep the last Unity command when PX4 pauses or the HIL link goes quiet."""
+
+    def __init__(self) -> None:
+        self._last = idle_controls()
+        self._have_px4 = False
+
+    @property
+    def last(self) -> UnityControls:
+        return self._last
+
+    def update_from_hil(self, controls: list[float] | tuple[float, ...] | None) -> UnityControls:
+        if controls is None:
+            return self._last
+        self._last = hil_controls_to_unity(controls)
+        self._have_px4 = True
+        return self._last
+
+    def on_px4_pause(self) -> UnityControls:
+        return self._last

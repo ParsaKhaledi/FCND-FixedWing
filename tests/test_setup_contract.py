@@ -46,3 +46,12 @@ def test_px4_image_uses_custom_airframe_not_22001() -> None:
     assert "CA_SV_CS0_TYPE 15" in airframe
     assert "PX4_SIMULATOR:=" not in airframe
     assert "param set-default CA_SV_CS1_TYPE 3" in airframe
+    entry = (ROOT / "docker/px4_sitl/entrypoint.sh").read_text(encoding="utf-8")
+    assert "22010" in entry
+    assert "4560" in entry
+    assert "22001" in entry  # refused, not started
+    docker_text = (ROOT / "docker/px4_sitl/Dockerfile").read_text(encoding="utf-8")
+    assert "px4_sitl_nolockstep" in docker_text
+    compose = (ROOT / "docker/compose.yaml").read_text(encoding="utf-8")
+    assert 'PX4_SIM_SPEED_FACTOR: "1"' in compose
+    assert "CLOCK_PORT" in compose

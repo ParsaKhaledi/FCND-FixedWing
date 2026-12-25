@@ -13,6 +13,7 @@ import time
 from typing import Any
 
 from sim_bridge.actuators import UnityControls, idle_controls
+from sim_bridge.control_owner import BRIDGE_UNITY_MODE, FORBIDDEN_BRIDGE_MODES
 from sim_bridge.sensors import UnityState
 
 os.environ.setdefault("MAVLINK20", "1")
@@ -73,6 +74,10 @@ class UnityLink:
     def set_manual_mode(self) -> None:
         if self._conn is None:
             return
+        if BRIDGE_UNITY_MODE != "SUB_MODE_MANUAL":
+            raise RuntimeError("bridge Unity mode must stay SUB_MODE_MANUAL")
+        if any(mode == BRIDGE_UNITY_MODE for mode in FORBIDDEN_BRIDGE_MODES):
+            raise RuntimeError("mixed Unity modes are forbidden on the bridge")
         self._conn.mav.command_long_send(
             1,
             1,

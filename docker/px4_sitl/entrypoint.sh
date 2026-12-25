@@ -5,7 +5,7 @@ set -euo pipefail
 log() { printf '{"service":"px4_sitl","msg":"%s"}\n' "$*"; }
 
 PARAMS_FILE="${PX4_PARAMS_FILE:-/px4_params/unity_plant.params}"
-BUILD_DIR=/px4/build/px4_sitl_default
+BUILD_DIR=/px4/build/px4_sitl_nolockstep
 
 if [[ -f "${PARAMS_FILE}" ]]; then
   while read -r name value _; do
@@ -33,11 +33,19 @@ else
 fi
 
 export PX4_SYS_AUTOSTART="${PX4_SYS_AUTOSTART:-22010}"
+if [[ "${PX4_SYS_AUTOSTART}" == "22001" || "${PX4_SYS_AUTOSTART}" == "4003" ]]; then
+  log "refusing SYS_AUTOSTART=${PX4_SYS_AUTOSTART}; this image is the MAVLink HIL plane 22010"
+  exit 2
+fi
 # Unset so px4-rc.simulator uses mavlinksim. Do not start Gazebo.
 unset PX4_SIMULATOR || true
-# Compose talks to sim_bridge by hostname. Localhost uses -c 4560.
+# Speed factor stays 1. Unity has no documented speed-up.
+export PX4_SIM_SPEED_FACTOR="${PX4_SIM_SPEED_FACTOR:-1}"
+# Compose talks to sim_bridge by hostname (-h). Localhost uses -c 4560.
 if [[ -n "${PX4_SIM_HOSTNAME:-}" ]]; then
-  log "PX4_SIM_HOSTNAME=${PX4_SIM_HOSTNAME} (TCP 4560)"
+  log "PX4_SIM_HOSTNAME=${PX4_SIM_HOSTNAME} (TCP 4560, nolockstep)"
+else
+  log "simulator_mavlink TCP -c 4560 (nolockstep)"
 fi
 
 cd "${BUILD_DIR}"

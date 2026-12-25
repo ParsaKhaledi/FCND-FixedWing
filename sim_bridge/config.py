@@ -35,6 +35,9 @@ class BridgeConfig:
     unity_port: int = 5760
     reset_host: str = "0.0.0.0"
     reset_port: int = 4599
+    clock_host: str = "0.0.0.0"
+    clock_port: int = 4570
+    speed_factor: float = 1.0
     home_lat_deg: float = 47.397742
     home_lon_deg: float = 8.545594
     home_alt_m: float = 0.0
@@ -56,6 +59,9 @@ class BridgeConfig:
             unity_port=_env_int("UNITY_PORT", 5760),
             reset_host=os.environ.get("RESET_HOST", "0.0.0.0"),
             reset_port=_env_int("RESET_PORT", 4599),
+            clock_host=os.environ.get("CLOCK_HOST", "0.0.0.0"),
+            clock_port=_env_int("CLOCK_PORT", 4570),
+            speed_factor=_env_float("PX4_SIM_SPEED_FACTOR", 1.0),
             home_lat_deg=_env_float("PX4_HOME_LAT", 47.397742),
             home_lon_deg=_env_float("PX4_HOME_LON", 8.545594),
             home_alt_m=_env_float("PX4_HOME_ALT", 0.0),

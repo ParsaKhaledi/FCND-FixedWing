@@ -18,5 +18,5 @@ COPY includes /opt/sim_bridge/includes
 ENV PYTHONPATH=/opt/sim_bridge \
     PX4_HIL_PORT=4560 \
     UNITY_PORT=5760
-EXPOSE 4560 4599
+EXPOSE 4560 4599 4570
 CMD ["python3", "-m", "sim_bridge"]

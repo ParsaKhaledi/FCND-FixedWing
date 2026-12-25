@@ -11,6 +11,8 @@ x-common-env: &common-env
   PX4_HOME_LAT: ${PX4_HOME_LAT:-47.397742}
   PX4_HOME_LON: ${PX4_HOME_LON:-8.545594}
   PX4_HOME_ALT: ${PX4_HOME_ALT:-0}
+  PX4_SIM_SPEED_FACTOR: "1"
+  CLOCK_PORT: "4570"
 
 networks:
   simnet:
@@ -58,10 +60,12 @@ services:
       UNITY_HOST: fcnd_sim
       UNITY_PORT: "5760"
       RESET_PORT: "4599"
+      CLOCK_PORT: "4570"
     networks: [simnet]
     ports:
       - "4560:4560"
       - "4599:4599"
+      - "4570:4570"
     restart: on-failure:3
 
   px4_sitl:
@@ -80,6 +84,7 @@ services:
       XRCE_AGENT_HOST: micro_xrce_agent
       PX4_SYS_AUTOSTART: "22010"
       PX4_SIM_HOSTNAME: sim_bridge
+      PX4_SIM_SPEED_FACTOR: "1"
       PX4_PARAMS_FILE: /px4_params/unity_plant.params
       HEADLESS: "1"
     volumes:
