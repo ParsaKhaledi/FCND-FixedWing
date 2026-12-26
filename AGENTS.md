@@ -20,7 +20,8 @@ Read `docs/` first. Start at [docs/README.md](docs/README.md). Then read the gui
 ## PX4
 
 - The student controller still connects with `PX4=False`. Leave that path alone unless asked.
-- A PX4 HIL bridge lives in `sim_bridge/`. Read [docs/bridge.md](docs/bridge.md) before changing it.
+- A PX4 HIL bridge lives in `sim_bridge/`. It is the only link between PX4 and Unity. Read [docs/bridge.md](docs/bridge.md) before changing it.
+- Compose must build or pull every stack image. See [docs/compose.md](docs/compose.md).
 - Do not connect PX4 unless asked. Do not start PX4 SITL or retarget student commands to PX4 offboard setpoints on your own.
 - A pad landing flight is still blocked: the closed player has scenarios 0–13 only.
 

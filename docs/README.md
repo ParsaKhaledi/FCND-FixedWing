@@ -10,7 +10,9 @@ Short guides for agents working in this repository. Read these before changing c
 | [scenarios.md](scenarios.md) | Scenarios 0–13 that the closed Unity player already has |
 | [out-of-scope.md](out-of-scope.md) | New Unity scenarios, pad landing, and other work this repo cannot do |
 | [graphify.md](graphify.md) | When to run Graphify, where the graph lives, and the LLM-key split |
-| [bridge.md](bridge.md) | PX4 HIL bridge, Docker, CI, and what is still blocked |
+| [bridge.md](bridge.md) | PX4 HIL bridge. `sim_bridge` is the only link between PX4 and Unity |
+| [compose.md](compose.md) | Build or pull every Compose image |
+| [landing.md](landing.md) | Why the fixed-wing pad landing is blocked on player 0.2.1 |
 
 Agent rules: [../AGENTS.md](../AGENTS.md) and [../.cursor/rules/fcnd-fixedwing.mdc](../.cursor/rules/fcnd-fixedwing.mdc).
 

@@ -60,7 +60,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
 <div class="container">
 
 <h1>FCND-FixedWing — Complete Call Flow &amp; Architecture Documentation</h1>
-<p class="subtitle">Generated from graphify knowledge graph: 553 nodes, 988 edges, 36 communities. Commit: 9a59935</p>
+<p class="subtitle">Generated from graphify knowledge graph: 568 nodes, 1007 edges, 39 communities. Commit: 143e69b</p>
 
 <div class="nav">
     <a href="#overview">Architecture Overview</a>
@@ -70,14 +70,14 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
     <a href="#ingest-cache-update">Ingestion &amp; Updates</a>
     <a href="#serve-api">Serving API</a>
     <a href="#tests-fixtures">Tests &amp; Fixtures</a>
-    <a href="#sim-bridge-linkpy">Sim Bridge Linkpy</a>
     <a href="#docker-composeyaml-px4">Docker Composeyaml Px4</a>
+    <a href="#sim-bridge-linkpy">Sim Bridge Linkpy</a>
     <a href="#github-workflows-ciyml">Github Workflows Ciyml</a>
     <a href="#github-workflows-ciyml-99ac42">Github Workflows Ciyml</a>
-    <a href="#github-workflows-ciyml-2">Github Workflows Ciyml</a>
     <a href="#docker-composeyaml-px4-ffaf2a">Docker Composeyaml Px4</a>
-    <a href="#github-workflows-ciyml-3">Github Workflows Ciyml</a>
     <a href="#docker-composeyaml-depends">Docker Composeyaml Depends</a>
+    <a href="#github-workflows-ciyml-2">Github Workflows Ciyml</a>
+    <a href="#docker-composeyaml-networks">Docker Composeyaml Networks</a>
     <a href="#other">Other</a>
 </div>
 
@@ -94,42 +94,42 @@ flowchart LR
     class ANALYSIS_CLUSTERING_C79796DA module;
     CLI_SKILLS_9964CBB8("CLI &amp; Skill Installers<br/><small>63 nodes</small>")
     class CLI_SKILLS_9964CBB8 module;
-    INGEST_CACHE_UPDATE_FF457338("Ingestion &amp; Updates<br/><small>17 nodes</small>")
+    INGEST_CACHE_UPDATE_FF457338("Ingestion &amp; Updates<br/><small>19 nodes</small>")
     class INGEST_CACHE_UPDATE_FF457338 module;
     SERVE_API_35EC8E86("Serving API<br/><small>25 nodes</small>")
     class SERVE_API_35EC8E86 module;
-    TESTS_FIXTURES_B84B1DCC("Tests &amp; Fixtures<br/><small>241 nodes</small>")
+    TESTS_FIXTURES_B84B1DCC("Tests &amp; Fixtures<br/><small>253 nodes</small>")
     class TESTS_FIXTURES_B84B1DCC module;
-    SIM_BRIDGE_LINKPY_D1FFC340("Sim Bridge Linkpy<br/><small>28 nodes</small>")
-    class SIM_BRIDGE_LINKPY_D1FFC340 module;
     DOCKER_COMPOSEYAML_PX4_1459DC5F("Docker Composeyaml Px4<br/><small>28 nodes</small>")
     class DOCKER_COMPOSEYAML_PX4_1459DC5F module;
-    GITHUB_WORKFLOWS_CIYML_B0EF716A("Github Workflows Ciyml<br/><small>14 nodes</small>")
+    SIM_BRIDGE_LINKPY_D1FFC340("Sim Bridge Linkpy<br/><small>26 nodes</small>")
+    class SIM_BRIDGE_LINKPY_D1FFC340 module;
+    GITHUB_WORKFLOWS_CIYML_B0EF716A("Github Workflows Ciyml<br/><small>16 nodes</small>")
     class GITHUB_WORKFLOWS_CIYML_B0EF716A module;
-    GITHUB_WORKFLOWS_CIYML_99AC42_E14CE447("Github Workflows Ciyml<br/><small>12 nodes</small>")
+    GITHUB_WORKFLOWS_CIYML_99AC42_E14CE447("Github Workflows Ciyml<br/><small>9 nodes</small>")
     class GITHUB_WORKFLOWS_CIYML_99AC42_E14CE447 module;
-    GITHUB_WORKFLOWS_CIYML_2_E73FE373("Github Workflows Ciyml<br/><small>10 nodes</small>")
-    class GITHUB_WORKFLOWS_CIYML_2_E73FE373 module;
     DOCKER_COMPOSEYAML_PX4_FFAF2A_6CE2D069("Docker Composeyaml Px4<br/><small>8 nodes</small>")
     class DOCKER_COMPOSEYAML_PX4_FFAF2A_6CE2D069 module;
-    GITHUB_WORKFLOWS_CIYML_3_D2F91C63("Github Workflows Ciyml<br/><small>8 nodes</small>")
-    class GITHUB_WORKFLOWS_CIYML_3_D2F91C63 module;
     DOCKER_COMPOSEYAML_DEPENDS_B1BB75DE("Docker Composeyaml Depends<br/><small>7 nodes</small>")
     class DOCKER_COMPOSEYAML_DEPENDS_B1BB75DE module;
-    OTHER_D0941E68("Other<br/><small>52 nodes</small>")
+    GITHUB_WORKFLOWS_CIYML_2_E73FE373("Github Workflows Ciyml<br/><small>7 nodes</small>")
+    class GITHUB_WORKFLOWS_CIYML_2_E73FE373 module;
+    DOCKER_COMPOSEYAML_NETWORKS_5CDDB90A("Docker Composeyaml Networks<br/><small>6 nodes</small>")
+    class DOCKER_COMPOSEYAML_NETWORKS_5CDDB90A module;
+    OTHER_D0941E68("Other<br/><small>61 nodes</small>")
     class OTHER_D0941E68 module;
-    SIM_BRIDGE_LINKPY_D1FFC340 -->|calls x25| TESTS_FIXTURES_B84B1DCC
-    OTHER_D0941E68 -->|contains x12| GITHUB_WORKFLOWS_CIYML_99AC42_E14CE447
-    TESTS_FIXTURES_B84B1DCC -->|calls x10| SIM_BRIDGE_LINKPY_D1FFC340
+    SIM_BRIDGE_LINKPY_D1FFC340 -->|calls x20| TESTS_FIXTURES_B84B1DCC
+    TESTS_FIXTURES_B84B1DCC -->|method x13| SIM_BRIDGE_LINKPY_D1FFC340
+    OTHER_D0941E68 -->|contains x12| GITHUB_WORKFLOWS_CIYML_B0EF716A
     TESTS_FIXTURES_B84B1DCC -->|imports x9| CLI_SKILLS_9964CBB8
-    GITHUB_WORKFLOWS_CIYML_99AC42_E14CE447 -->|contains x4| INGEST_CACHE_UPDATE_FF457338
-    GITHUB_WORKFLOWS_CIYML_2_E73FE373 -->|contains x4| OTHER_D0941E68
-    OTHER_D0941E68 -->|contains x4| INGEST_CACHE_UPDATE_FF457338
-    OTHER_D0941E68 -->|contains x4| GITHUB_WORKFLOWS_CIYML_B0EF716A
+    GITHUB_WORKFLOWS_CIYML_99AC42_E14CE447 -->|contains x6| OTHER_D0941E68
+    OTHER_D0941E68 -->|contains x6| GITHUB_WORKFLOWS_CIYML_2_E73FE373
+    GITHUB_WORKFLOWS_CIYML_B0EF716A -->|contains x5| INGEST_CACHE_UPDATE_FF457338
     CLI_SKILLS_9964CBB8 -->|calls x3| TESTS_FIXTURES_B84B1DCC
-    GITHUB_WORKFLOWS_CIYML_2_E73FE373 -->|contains x3| GITHUB_WORKFLOWS_CIYML_B0EF716A
-    OTHER_D0941E68 -->|contains x3| CLI_SKILLS_9964CBB8
-    GITHUB_WORKFLOWS_CIYML_2_E73FE373 -->|contains x2| GITHUB_WORKFLOWS_CIYML_99AC42_E14CE447
+    DOCKER_COMPOSEYAML_NETWORKS_5CDDB90A -->|contains x3| CLI_SKILLS_9964CBB8
+    OTHER_D0941E68 -->|contains x3| INGEST_CACHE_UPDATE_FF457338
+    GITHUB_WORKFLOWS_CIYML_99AC42_E14CE447 -->|contains x2| GITHUB_WORKFLOWS_CIYML_B0EF716A
+    CLI_SKILLS_9964CBB8 -->|contains x2| DOCKER_COMPOSEYAML_PX4_1459DC5F
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -146,7 +146,7 @@ flowchart LR
     <h4>Architecture Layers</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>Layer</th><th>Nodes</th><th>Communities</th></tr>
-      <tr><td>Graph Build</td><td>36</td><td><code>8, 15, 33</code></td></tr><tr><td>Analysis &amp; Clustering</td><td>4</td><td><code>30</code></td></tr><tr><td>CLI &amp; Skill Installers</td><td>63</td><td><code>2, 18, 22, 26</code></td></tr><tr><td>Ingestion &amp; Updates</td><td>17</td><td><code>10</code></td></tr><tr><td>Serving API</td><td>25</td><td><code>9</code></td></tr><tr><td>Tests &amp; Fixtures</td><td>241</td><td><code>0, 1, 3, 4, 5, 11</code></td></tr><tr><td>Sim Bridge Linkpy</td><td>28</td><td><code>6</code></td></tr><tr><td>Docker Composeyaml Px4</td><td>28</td><td><code>7</code></td></tr><tr><td>Github Workflows Ciyml</td><td>14</td><td><code>12</code></td></tr><tr><td>Github Workflows Ciyml</td><td>12</td><td><code>13</code></td></tr><tr><td>Github Workflows Ciyml</td><td>10</td><td><code>14</code></td></tr><tr><td>Docker Composeyaml Px4</td><td>8</td><td><code>16</code></td></tr><tr><td>Github Workflows Ciyml</td><td>8</td><td><code>17</code></td></tr><tr><td>Docker Composeyaml Depends</td><td>7</td><td><code>19</code></td></tr><tr><td>Other</td><td>52</td><td><code>20, 21, 23, 24, 25, 27, 28, 29, 31, 32, 34, 35</code></td></tr>
+      <tr><td>Graph Build</td><td>36</td><td><code>8, 13, 36</code></td></tr><tr><td>Analysis &amp; Clustering</td><td>4</td><td><code>32</code></td></tr><tr><td>CLI &amp; Skill Installers</td><td>63</td><td><code>2, 17, 22, 28</code></td></tr><tr><td>Ingestion &amp; Updates</td><td>19</td><td><code>10</code></td></tr><tr><td>Serving API</td><td>25</td><td><code>9</code></td></tr><tr><td>Tests &amp; Fixtures</td><td>253</td><td><code>0, 1, 3, 4, 5, 12, 15</code></td></tr><tr><td>Docker Composeyaml Px4</td><td>28</td><td><code>6</code></td></tr><tr><td>Sim Bridge Linkpy</td><td>26</td><td><code>7</code></td></tr><tr><td>Github Workflows Ciyml</td><td>16</td><td><code>11</code></td></tr><tr><td>Github Workflows Ciyml</td><td>9</td><td><code>14</code></td></tr><tr><td>Docker Composeyaml Px4</td><td>8</td><td><code>16</code></td></tr><tr><td>Docker Composeyaml Depends</td><td>7</td><td><code>18</code></td></tr><tr><td>Github Workflows Ciyml</td><td>7</td><td><code>19</code></td></tr><tr><td>Docker Composeyaml Networks</td><td>6</td><td><code>20</code></td></tr><tr><td>Other</td><td>61</td><td><code>21, 23, 24, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38</code></td></tr>
     </table>
   </div>
   <div class="card">
@@ -158,11 +158,11 @@ flowchart LR
   <div class="card">
     <h4>Graph Report Highlights</h4>
     <ul>
-      <li>553 nodes · 988 edges · 36 communities (31 shown, 5 thin omitted)</li>
+      <li>568 nodes · 1007 edges · 39 communities (32 shown, 7 thin omitted)</li>
       <li>Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 87 edges (avg confidence: 0.87)</li>
       <li>Token cost: 0 input · 0 output</li>
       <li>1. `UnityState` - 28 edges</li>
-      <li>2. `with` - 24 edges</li>
+      <li>2. `with` - 26 edges</li>
       <li>3. `UnityLink` - 17 edges</li>
     </ul>
   </div>
@@ -951,14 +951,16 @@ flowchart LR
 
 <!-- ====== 5. Ingestion & Updates ====== -->
 <h2 id="ingest-cache-update">5. Ingestion &amp; Updates</h2>
-<p>Ingestion &amp; Updates groups implementation around github, workflows, ciyml, cache, mostly in .github/workflows/ci.yml. This section covers 17 nodes and 16 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Ingestion &amp; Updates groups implementation around github, workflows, ciyml, cache, mostly in .github/workflows/ci.yml. This section covers 19 nodes and 18 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Ingestion &amp; Updates (17 nodes, 16 edges)
+    %% Section: Ingestion &amp; Updates (19 nodes, 18 edges)
     github_workflows_ci_steps_with_cc9cbfa2("with<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_with_python_version_ff53e31f("python-version<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_with_fetch_depth_5134dcc6("fetch-depth<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_with_fetch_tags_8937a964("fetch-tags<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_with_registry_d713eab7("registry<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_with_username_c56dca37("username<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_with_password_5bf590d2("password<br/><small>.github/workflows/ci.yml</small>")
@@ -973,8 +975,9 @@ flowchart LR
     github_workflows_ci_with_tags_4e44f4fe("tags<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_with_build_args_dfd931eb("build-args<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_with_cache_from_f0186d3a("cache-from<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_with_cache_to_5e6cb016("cache-to<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_steps_with_cc9cbfa2 -->|contains| github_workflows_ci_with_python_version_ff53e31f
+    github_workflows_ci_steps_with_cc9cbfa2 -->|contains| github_workflows_ci_with_fetch_depth_5134dcc6
+    github_workflows_ci_steps_with_cc9cbfa2 -->|contains| github_workflows_ci_with_fetch_tags_8937a964
     github_workflows_ci_steps_with_cc9cbfa2 -->|contains| github_workflows_ci_with_registry_d713eab7
     github_workflows_ci_steps_with_cc9cbfa2 -->|contains| github_workflows_ci_with_username_c56dca37
     github_workflows_ci_steps_with_cc9cbfa2 -->|contains| github_workflows_ci_with_password_5bf590d2
@@ -989,9 +992,11 @@ flowchart LR
     github_workflows_ci_steps_with_cc9cbfa2 -->|contains| github_workflows_ci_with_tags_4e44f4fe
     github_workflows_ci_steps_with_cc9cbfa2 -->|contains| github_workflows_ci_with_build_args_dfd931eb
     github_workflows_ci_steps_with_cc9cbfa2 -->|contains| github_workflows_ci_with_cache_from_f0186d3a
-    github_workflows_ci_steps_with_cc9cbfa2 -->|contains| github_workflows_ci_with_cache_to_5e6cb016
+    %% Omitted for readability: 1 nodes, 0 edges
     class github_workflows_ci_steps_with_cc9cbfa2 function;
     class github_workflows_ci_with_python_version_ff53e31f function;
+    class github_workflows_ci_with_fetch_depth_5134dcc6 function;
+    class github_workflows_ci_with_fetch_tags_8937a964 function;
     class github_workflows_ci_with_registry_d713eab7 function;
     class github_workflows_ci_with_username_c56dca37 function;
     class github_workflows_ci_with_password_5bf590d2 function;
@@ -1006,7 +1011,6 @@ flowchart LR
     class github_workflows_ci_with_tags_4e44f4fe function;
     class github_workflows_ci_with_build_args_dfd931eb function;
     class github_workflows_ci_with_cache_from_f0186d3a function;
-    class github_workflows_ci_with_cache_to_5e6cb016 function;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -1078,6 +1082,22 @@ flowchart LR
 </tr>
 <tr>
   <td>7</td>
+  <td><code>fetch-depth</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>fetch-depth node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>fetch-tags</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>fetch-tags node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>9</td>
   <td><code>file</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1085,7 +1105,7 @@ flowchart LR
   <td>file node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>8</td>
+  <td>10</td>
   <td><code>load</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1093,7 +1113,7 @@ flowchart LR
   <td>load node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>9</td>
+  <td>11</td>
   <td><code>password</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1101,7 +1121,7 @@ flowchart LR
   <td>password node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>10</td>
+  <td>12</td>
   <td><code>platforms</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1109,7 +1129,7 @@ flowchart LR
   <td>platforms node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>11</td>
+  <td>13</td>
   <td><code>provenance</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1117,7 +1137,7 @@ flowchart LR
   <td>provenance node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>12</td>
+  <td>14</td>
   <td><code>push</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1125,7 +1145,7 @@ flowchart LR
   <td>push node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>13</td>
+  <td>15</td>
   <td><code>python-version</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1133,7 +1153,7 @@ flowchart LR
   <td>python-version node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>14</td>
+  <td>16</td>
   <td><code>registry</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1141,7 +1161,7 @@ flowchart LR
   <td>registry node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>15</td>
+  <td>17</td>
   <td><code>sbom</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1149,7 +1169,7 @@ flowchart LR
   <td>sbom node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>16</td>
+  <td>18</td>
   <td><code>tags</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1157,7 +1177,7 @@ flowchart LR
   <td>tags node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>17</td>
+  <td>19</td>
   <td><code>username</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1171,12 +1191,12 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>.github/workflows/ci.yml</code></td><td>17 nodes</td></tr>
+      <tr><td><code>.github/workflows/ci.yml</code></td><td>19 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x16. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x18. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -1483,12 +1503,12 @@ flowchart LR
 
 <!-- ====== 7. Tests & Fixtures ====== -->
 <h2 id="tests-fixtures">7. Tests &amp; Fixtures</h2>
-<p>Tests &amp; Fixtures groups implementation around test, bridge, sim, tests, mostly in tests/test_scenario_wiring.py, sim_bridge/sensors.py, sim_bridge/autotune.py. This section covers 241 nodes and 523 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Tests &amp; Fixtures groups implementation around test, bridge, sim, tests, mostly in tests/test_scenario_wiring.py, sim_bridge/sensors.py, sim_bridge/autotune.py. This section covers 253 nodes and 546 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Tests &amp; Fixtures (241 nodes, 523 edges)
+    %% Section: Tests &amp; Fixtures (253 nodes, 546 edges)
     subgraph tests_fixtures_tests_test_scenario_wiring_py_89f203ec["tests/test_scenario_wiring.py"]
         tests_test_scenario_wiring_4a592ba2("test_scenario_wiring.py")
         tests_test_scenario_wiring_cliscenarioparsetest_3aa6715c("CliScenarioParseTest<br/><small>tests/test_scenario_wiring.py</small>")
@@ -1519,7 +1539,7 @@ flowchart LR
     tests_test_scenario_wiring_fakeconnection_78cb635c -->|method| tests_test_scenario_wiring_fakeconnection_cmd_co_7371c886
     tests_test_scenario_wiring_4a592ba2 -->|imports| fixed_wing_project_1ff4c18b
     sim_bridge_bridge_c80e4280 -->|imports| sim_bridge_unity_link_bc476360
-    %% Omitted for readability: 223 nodes, 0 edges
+    %% Omitted for readability: 235 nodes, 0 edges
     class tests_test_scenario_wiring_4a592ba2 test;
     class tests_test_scenario_wiring_cliscenarioparsetest_3aa6715c test;
     class tests_test_scenario_wiring_cliscenarioparsetest_164e9b41 test;
@@ -1818,353 +1838,13 @@ flowchart LR
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: calls x152, contains x97, imports x97, imports x55. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x157, contains x104, imports x99, imports x56. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
 
-<!-- ====== 8. Sim Bridge Linkpy ====== -->
-<h2 id="sim-bridge-linkpy">8. Sim Bridge Linkpy</h2>
-<p>Sim Bridge Linkpy groups implementation around sim, bridge, linkpy, unity, mostly in sim_bridge/px4_link.py, sim_bridge/unity_link.py, sim_bridge/bridge.py. This section covers 28 nodes and 48 internal edges; the diagram shows only representative relationships to stay readable.</p>
-
-<div class="mermaid">
-%%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
-flowchart LR
-    %% Section: Sim Bridge Linkpy (28 nodes, 48 edges)
-    subgraph sim_bridge_linkpy_sim_bridge_px4_link_py_4166b925["sim_bridge/px4_link.py"]
-        sim_bridge_px4_link_px4hillink_c3280e7f("Px4HilLink<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_poll_actuators_e7db01dd("poll_actuators()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_init_d347be90("__init__()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_listen_dccc36aa("listen()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_accept_79926b70("accept()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_connected_f5783055("connected()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_close_49981717("close()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_send_heartbeat_d6ceb57b("send_heartbeat()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_send_hil_sensor_07ed6d38("send_hil_sensor()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_send_hil_gps_9db39e85("send_hil_gps()<br/><small>sim_bridge/px4_link.py</small>")
-    end
-    subgraph sim_bridge_linkpy_sim_bridge_bridge_py_0f9725ab["sim_bridge/bridge.py"]
-        sim_bridge_bridge_simbridge_run_2c8a2ea0("run()<br/><small>sim_bridge/bridge.py</small>")
-        sim_bridge_bridge_simbridge_370555b4("SimBridge<br/><small>sim_bridge/bridge.py</small>")
-        sim_bridge_bridge_simbridge_connect_unity_with_r_12089a50("_connect_unity_with_retry()<br/><small>sim_bridge/bridge.py</small>")
-        sim_bridge_bridge_simbridge_hil_source_26d9c4e6("_hil_source()<br/><small>sim_bridge/bridge.py</small>")
-        sim_bridge_bridge_simbridge_stop_523f9d25("stop()<br/><small>sim_bridge/bridge.py</small>")
-    end
-    subgraph sim_bridge_linkpy_sim_bridge_unity_link_py_9f4297cf["sim_bridge/unity_link.py"]
-        sim_bridge_unity_link_unitylink_86a3814f("UnityLink<br/><small>sim_bridge/unity_link.py</small>")
-        sim_bridge_unity_link_unitylink_poll_3c55431b("poll()<br/><small>sim_bridge/unity_link.py</small>")
-        sim_bridge_unity_link_unitylink_ingest_66cf9c51("_ingest()<br/><small>sim_bridge/unity_link.py</small>")
-    end
-    sim_bridge_bridge_simbridge_370555b4 -->|method| sim_bridge_bridge_simbridge_hil_source_26d9c4e6
-    sim_bridge_bridge_simbridge_370555b4 -->|method| sim_bridge_bridge_simbridge_stop_523f9d25
-    sim_bridge_bridge_simbridge_370555b4 -->|method| sim_bridge_bridge_simbridge_connect_unity_with_r_12089a50
-    sim_bridge_bridge_simbridge_370555b4 -->|method| sim_bridge_bridge_simbridge_run_2c8a2ea0
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_poll_actuators_e7db01dd
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_init_d347be90
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_listen_dccc36aa
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_accept_79926b70
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_connected_f5783055
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_close_49981717
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_send_heartbeat_d6ceb57b
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_send_hil_sensor_07ed6d38
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_send_hil_gps_9db39e85
-    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_poll_3c55431b
-    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_ingest_66cf9c51
-    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_bridge_simbridge_hil_source_26d9c4e6
-    sim_bridge_px4_link_px4hillink_accept_79926b70 -->|calls| sim_bridge_px4_link_px4hillink_listen_dccc36aa
-    sim_bridge_unity_link_unitylink_poll_3c55431b -->|calls| sim_bridge_unity_link_unitylink_ingest_66cf9c51
-    sim_bridge_bridge_simbridge_370555b4 -->|uses| sim_bridge_px4_link_px4hillink_c3280e7f
-    sim_bridge_bridge_simbridge_370555b4 -->|uses| sim_bridge_unity_link_unitylink_86a3814f
-    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_poll_actuators_e7db01dd
-    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_send_heartbeat_d6ceb57b
-    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_send_hil_sensor_07ed6d38
-    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_send_hil_gps_9db39e85
-    %% Omitted for readability: 10 nodes, 3 edges
-    class sim_bridge_px4_link_px4hillink_c3280e7f klass;
-    class sim_bridge_px4_link_px4hillink_poll_actuators_e7db01dd function;
-    class sim_bridge_px4_link_px4hillink_init_d347be90 function;
-    class sim_bridge_px4_link_px4hillink_listen_dccc36aa function;
-    class sim_bridge_px4_link_px4hillink_accept_79926b70 function;
-    class sim_bridge_px4_link_px4hillink_connected_f5783055 function;
-    class sim_bridge_px4_link_px4hillink_close_49981717 function;
-    class sim_bridge_px4_link_px4hillink_send_heartbeat_d6ceb57b function;
-    class sim_bridge_px4_link_px4hillink_send_hil_sensor_07ed6d38 function;
-    class sim_bridge_px4_link_px4hillink_send_hil_gps_9db39e85 function;
-    class sim_bridge_bridge_simbridge_run_2c8a2ea0 function;
-    class sim_bridge_bridge_simbridge_370555b4 klass;
-    class sim_bridge_bridge_simbridge_connect_unity_with_r_12089a50 function;
-    class sim_bridge_bridge_simbridge_hil_source_26d9c4e6 function;
-    class sim_bridge_bridge_simbridge_stop_523f9d25 function;
-    class sim_bridge_unity_link_unitylink_86a3814f klass;
-    class sim_bridge_unity_link_unitylink_poll_3c55431b function;
-    class sim_bridge_unity_link_unitylink_ingest_66cf9c51 function;
-    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
-    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
-    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
-    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
-    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
-    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
-    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
-    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
-    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
-</div>
-
-<h3>Call Details</h3>
-<table class="call-table">
-<tr>
-  <th style="width:5%">#</th>
-  <th style="width:28%">Node</th>
-  <th style="width:10%">Type</th>
-  <th style="width:17%">Caller</th>
-  <th style="width:20%">Callees</th>
-  <th style="width:20%">Description</th>
-</tr>
-<tr>
-  <td>1</td>
-  <td><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><span class="tag tag-class">Class</span></td>
-  <td><code>main()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><code>__init__()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>_hil_source()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br>+8 more</td>
-  <td>SimBridge node in sim_bridge/bridge.py.</td>
-</tr>
-<tr>
-  <td>2</td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-class">Class</span></td>
-  <td><code>__init__()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>bridge.py</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><code>__init__()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>accept()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>close()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br>+6 more</td>
-  <td>Px4HilLink node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>3</td>
-  <td><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-class">Class</span></td>
-  <td><code>__init__()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>bridge.py</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><code>__init__()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>arm()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br>+10 more</td>
-  <td>UnityLink node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>4</td>
-  <td><code>.connected()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.connected() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>5</td>
-  <td><code>.connected()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.connected() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>6</td>
-  <td><code>._connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><code>arm()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>close()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br>+1 more</td>
-  <td>._connect_unity_with_retry() node in sim_bridge/bridge.py.</td>
-</tr>
-<tr>
-  <td>7</td>
-  <td><code>._hil_source()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><code>pad_mapping_blocked_reason()</code><br><small style="color:var(--muted)">sim_bridge/origin.py</small><br><code>unity_origin_is_pad()</code><br><small style="color:var(--muted)">sim_bridge/origin.py</small></td>
-  <td>._hil_source() node in sim_bridge/bridge.py.</td>
-</tr>
-<tr>
-  <td>8</td>
-  <td><code>.run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>main()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><code>_hil_source()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>blocked_report()</code><br><small style="color:var(--muted)">sim_bridge/capability.py</small><br><code>close()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br>+16 more</td>
-  <td>.run() node in sim_bridge/bridge.py.</td>
-</tr>
-<tr>
-  <td>9</td>
-  <td><code>.stop()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.stop() node in sim_bridge/bridge.py.</td>
-</tr>
-<tr>
-  <td>10</td>
-  <td><code>.accept()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><code>listen()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td>.accept() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>11</td>
-  <td><code>.close()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.close() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>12</td>
-  <td><code>.__init__()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.__init__() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>13</td>
-  <td><code>.listen()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>accept()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.listen() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>14</td>
-  <td><code>.poll_actuators()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.poll_actuators() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>15</td>
-  <td><code>.send_heartbeat()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.send_heartbeat() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>16</td>
-  <td><code>.send_hil_gps()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.send_hil_gps() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>17</td>
-  <td><code>.send_hil_sensor()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.send_hil_sensor() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>18</td>
-  <td><code>.note()</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityState</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.note() node in sim_bridge/sensors.py.</td>
-</tr>
-<tr>
-  <td>19</td>
-  <td><code>.arm()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.arm() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>20</td>
-  <td><code>.close()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.close() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>21</td>
-  <td><code>.connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>send_gcs_heartbeat()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td>.connect() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>22</td>
-  <td><code>._ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><code>euler_to_quat()</code><br><small style="color:var(--muted)">sim_bridge/frames.py</small><br><code>mark_update()</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small><br><code>note()</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small><br>+1 more</td>
-  <td>Turns a local path or remote repository into analysis context.</td>
-</tr>
-<tr>
-  <td>23</td>
-  <td><code>.__init__()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><code>UnityState</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small></td>
-  <td>.__init__() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>24</td>
-  <td><code>.poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>send_gcs_heartbeat()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>set_manual_mode()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td>.poll() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>25</td>
-  <td><code>.send_gcs_heartbeat()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.send_gcs_heartbeat() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>26</td>
-  <td><code>.set_manual_mode()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.set_manual_mode() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>27</td>
-  <td><code>Any</code><br><small style="color:var(--muted)"></small></td>
-  <td><span class="tag tag-class">Class</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Any node in project.</td>
-</tr>
-<tr>
-  <td>28</td>
-  <td><code>Choose the HIL plant. Airborne Unity NED is never pad home.</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><span class="tag tag-func">Concept</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Design note for Choose the HIL plant. Airborne Unity NED is never pad home..</td>
-</tr>
-</table>
-
-<div class="grid">
-  <div class="card">
-    <h4>Key Files</h4>
-    <table style="width:100%;font-size:0.85rem;">
-      <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>sim_bridge/px4_link.py</code></td><td>10 nodes</td></tr>
-<tr><td><code>sim_bridge/unity_link.py</code></td><td>10 nodes</td></tr>
-<tr><td><code>sim_bridge/bridge.py</code></td><td>6 nodes</td></tr>
-<tr><td><code>sim_bridge/sensors.py</code></td><td>1 nodes</td></tr>
-    </table>
-  </div>
-  <div class="card">
-    <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: method x22, calls x20, references x3, uses x2. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
-  </div>
-</div>
-<hr>
-
-<!-- ====== 9. Docker Composeyaml Px4 ====== -->
-<h2 id="docker-composeyaml-px4">9. Docker Composeyaml Px4</h2>
+<!-- ====== 8. Docker Composeyaml Px4 ====== -->
+<h2 id="docker-composeyaml-px4">8. Docker Composeyaml Px4</h2>
 <p>Docker Composeyaml Px4 groups implementation around docker, composeyaml, px4, host, mostly in docker/compose.yaml. This section covers 28 nodes and 51 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
@@ -2494,56 +2174,81 @@ flowchart LR
 </div>
 <hr>
 
-<!-- ====== 10. Github Workflows Ciyml ====== -->
-<h2 id="github-workflows-ciyml">10. Github Workflows Ciyml</h2>
-<p>Github Workflows Ciyml groups implementation around github, workflows, ciyml, permissions, mostly in .github/workflows/ci.yml. This section covers 14 nodes and 14 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<!-- ====== 9. Sim Bridge Linkpy ====== -->
+<h2 id="sim-bridge-linkpy">9. Sim Bridge Linkpy</h2>
+<p>Sim Bridge Linkpy groups implementation around sim, bridge, linkpy, unity, mostly in sim_bridge/px4_link.py, sim_bridge/unity_link.py, sim_bridge/bridge.py. This section covers 26 nodes and 42 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Github Workflows Ciyml (14 nodes, 14 edges)
-    github_workflows_ci_jobs_retain_af9ae710("retain<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_build_permissions_3fe85c7e("permissions<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_retain_permissions_e8c209a1("permissions<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_autotune_dry_permissions_d0a7ae36("permissions<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_autotune_permissions_293b9905("permissions<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_e2e_rl_permissions_3de325d6("permissions<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_permissions_contents_c3d7bd6f("contents<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_permissions_packages_8b6aa248("packages<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_permissions_actions_3e98c313("actions<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_retain_needs_4c6c8abd("needs<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_retain_if_8c09af80("if<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_retain_runs_on_b4c2f651("runs-on<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_retain_timeout_minutes_2aeb23b1("timeout-minutes<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_retain_continue_on_error_49a4d415("continue-on-error<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_autotune_dry_permissions_d0a7ae36 -->|contains| github_workflows_ci_permissions_contents_c3d7bd6f
-    github_workflows_ci_autotune_permissions_293b9905 -->|contains| github_workflows_ci_permissions_contents_c3d7bd6f
-    github_workflows_ci_build_permissions_3fe85c7e -->|contains| github_workflows_ci_permissions_contents_c3d7bd6f
-    github_workflows_ci_build_permissions_3fe85c7e -->|contains| github_workflows_ci_permissions_packages_8b6aa248
-    github_workflows_ci_build_permissions_3fe85c7e -->|contains| github_workflows_ci_permissions_actions_3e98c313
-    github_workflows_ci_e2e_rl_permissions_3de325d6 -->|contains| github_workflows_ci_permissions_contents_c3d7bd6f
-    github_workflows_ci_jobs_retain_af9ae710 -->|contains| github_workflows_ci_retain_needs_4c6c8abd
-    github_workflows_ci_jobs_retain_af9ae710 -->|contains| github_workflows_ci_retain_if_8c09af80
-    github_workflows_ci_jobs_retain_af9ae710 -->|contains| github_workflows_ci_retain_runs_on_b4c2f651
-    github_workflows_ci_jobs_retain_af9ae710 -->|contains| github_workflows_ci_retain_timeout_minutes_2aeb23b1
-    github_workflows_ci_jobs_retain_af9ae710 -->|contains| github_workflows_ci_retain_continue_on_error_49a4d415
-    github_workflows_ci_jobs_retain_af9ae710 -->|contains| github_workflows_ci_retain_permissions_e8c209a1
-    github_workflows_ci_retain_permissions_e8c209a1 -->|contains| github_workflows_ci_permissions_contents_c3d7bd6f
-    github_workflows_ci_retain_permissions_e8c209a1 -->|contains| github_workflows_ci_permissions_packages_8b6aa248
-    class github_workflows_ci_jobs_retain_af9ae710 function;
-    class github_workflows_ci_build_permissions_3fe85c7e function;
-    class github_workflows_ci_retain_permissions_e8c209a1 function;
-    class github_workflows_ci_autotune_dry_permissions_d0a7ae36 function;
-    class github_workflows_ci_autotune_permissions_293b9905 function;
-    class github_workflows_ci_e2e_rl_permissions_3de325d6 function;
-    class github_workflows_ci_permissions_contents_c3d7bd6f function;
-    class github_workflows_ci_permissions_packages_8b6aa248 function;
-    class github_workflows_ci_permissions_actions_3e98c313 function;
-    class github_workflows_ci_retain_needs_4c6c8abd function;
-    class github_workflows_ci_retain_if_8c09af80 function;
-    class github_workflows_ci_retain_runs_on_b4c2f651 function;
-    class github_workflows_ci_retain_timeout_minutes_2aeb23b1 function;
-    class github_workflows_ci_retain_continue_on_error_49a4d415 function;
+    %% Section: Sim Bridge Linkpy (26 nodes, 42 edges)
+    subgraph sim_bridge_linkpy_sim_bridge_px4_link_py_4166b925["sim_bridge/px4_link.py"]
+        sim_bridge_px4_link_px4hillink_c3280e7f("Px4HilLink<br/><small>sim_bridge/px4_link.py</small>")
+        sim_bridge_px4_link_px4hillink_poll_actuators_e7db01dd("poll_actuators()<br/><small>sim_bridge/px4_link.py</small>")
+        sim_bridge_px4_link_px4hillink_init_d347be90("__init__()<br/><small>sim_bridge/px4_link.py</small>")
+        sim_bridge_px4_link_px4hillink_listen_dccc36aa("listen()<br/><small>sim_bridge/px4_link.py</small>")
+        sim_bridge_px4_link_px4hillink_accept_79926b70("accept()<br/><small>sim_bridge/px4_link.py</small>")
+        sim_bridge_px4_link_px4hillink_connected_f5783055("connected()<br/><small>sim_bridge/px4_link.py</small>")
+        sim_bridge_px4_link_px4hillink_close_49981717("close()<br/><small>sim_bridge/px4_link.py</small>")
+        sim_bridge_px4_link_px4hillink_send_heartbeat_d6ceb57b("send_heartbeat()<br/><small>sim_bridge/px4_link.py</small>")
+        sim_bridge_px4_link_px4hillink_send_hil_sensor_07ed6d38("send_hil_sensor()<br/><small>sim_bridge/px4_link.py</small>")
+        sim_bridge_px4_link_px4hillink_send_hil_gps_9db39e85("send_hil_gps()<br/><small>sim_bridge/px4_link.py</small>")
+    end
+    subgraph sim_bridge_linkpy_sim_bridge_unity_link_py_9f4297cf["sim_bridge/unity_link.py"]
+        sim_bridge_unity_link_unitylink_86a3814f("UnityLink<br/><small>sim_bridge/unity_link.py</small>")
+        sim_bridge_unity_link_unitylink_poll_3c55431b("poll()<br/><small>sim_bridge/unity_link.py</small>")
+        sim_bridge_unity_link_unitylink_connect_35669884("connect()<br/><small>sim_bridge/unity_link.py</small>")
+        sim_bridge_unity_link_unitylink_ingest_66cf9c51("_ingest()<br/><small>sim_bridge/unity_link.py</small>")
+        sim_bridge_unity_link_unitylink_init_dc2f6740("__init__()<br/><small>sim_bridge/unity_link.py</small>")
+        sim_bridge_unity_link_unitylink_connected_6cabae0b("connected()<br/><small>sim_bridge/unity_link.py</small>")
+    end
+    subgraph sim_bridge_linkpy_sim_bridge_bridge_py_0f9725ab["sim_bridge/bridge.py"]
+        sim_bridge_bridge_simbridge_run_2c8a2ea0("run()<br/><small>sim_bridge/bridge.py</small>")
+        sim_bridge_bridge_simbridge_connect_unity_with_r_12089a50("_connect_unity_with_retry()<br/><small>sim_bridge/bridge.py</small>")
+    end
+    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_poll_actuators_e7db01dd
+    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_init_d347be90
+    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_listen_dccc36aa
+    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_accept_79926b70
+    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_connected_f5783055
+    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_close_49981717
+    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_send_heartbeat_d6ceb57b
+    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_send_hil_sensor_07ed6d38
+    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_send_hil_gps_9db39e85
+    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_poll_3c55431b
+    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_ingest_66cf9c51
+    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_init_dc2f6740
+    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_connected_6cabae0b
+    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_connect_35669884
+    sim_bridge_px4_link_px4hillink_accept_79926b70 -->|calls| sim_bridge_px4_link_px4hillink_listen_dccc36aa
+    sim_bridge_unity_link_unitylink_connect_35669884 -->|calls| sim_bridge_unity_link_unitylink_ingest_66cf9c51
+    sim_bridge_unity_link_unitylink_poll_3c55431b -->|calls| sim_bridge_unity_link_unitylink_ingest_66cf9c51
+    sim_bridge_bridge_simbridge_connect_unity_with_r_12089a50 -->|calls| sim_bridge_unity_link_unitylink_connect_35669884
+    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_poll_actuators_e7db01dd
+    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_send_heartbeat_d6ceb57b
+    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_send_hil_sensor_07ed6d38
+    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_send_hil_gps_9db39e85
+    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_close_49981717
+    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_listen_dccc36aa
+    %% Omitted for readability: 8 nodes, 1 edges
+    class sim_bridge_px4_link_px4hillink_c3280e7f klass;
+    class sim_bridge_px4_link_px4hillink_poll_actuators_e7db01dd function;
+    class sim_bridge_px4_link_px4hillink_init_d347be90 function;
+    class sim_bridge_px4_link_px4hillink_listen_dccc36aa function;
+    class sim_bridge_px4_link_px4hillink_accept_79926b70 function;
+    class sim_bridge_px4_link_px4hillink_connected_f5783055 function;
+    class sim_bridge_px4_link_px4hillink_close_49981717 function;
+    class sim_bridge_px4_link_px4hillink_send_heartbeat_d6ceb57b function;
+    class sim_bridge_px4_link_px4hillink_send_hil_sensor_07ed6d38 function;
+    class sim_bridge_px4_link_px4hillink_send_hil_gps_9db39e85 function;
+    class sim_bridge_unity_link_unitylink_86a3814f klass;
+    class sim_bridge_unity_link_unitylink_poll_3c55431b function;
+    class sim_bridge_unity_link_unitylink_connect_35669884 function;
+    class sim_bridge_unity_link_unitylink_ingest_66cf9c51 function;
+    class sim_bridge_unity_link_unitylink_init_dc2f6740 function;
+    class sim_bridge_unity_link_unitylink_connected_6cabae0b function;
+    class sim_bridge_bridge_simbridge_run_2c8a2ea0 function;
+    class sim_bridge_bridge_simbridge_connect_unity_with_r_12089a50 function;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -2567,115 +2272,211 @@ flowchart LR
 </tr>
 <tr>
   <td>1</td>
-  <td><code>permissions</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>permissions node in .github/workflows/ci.yml.</td>
+  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td><code>__init__()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>bridge.py</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
+  <td><code>__init__()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>accept()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>close()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br>+6 more</td>
+  <td>Px4HilLink node in sim_bridge/px4_link.py.</td>
 </tr>
 <tr>
   <td>2</td>
-  <td><code>permissions</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>permissions node in .github/workflows/ci.yml.</td>
+  <td><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td><code>__init__()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>bridge.py</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
+  <td><code>__init__()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>arm()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br>+10 more</td>
+  <td>UnityLink node in sim_bridge/unity_link.py.</td>
 </tr>
 <tr>
   <td>3</td>
-  <td><code>permissions</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><code>.connected()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
+  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
   <td>No direct outbound edge</td>
-  <td>permissions node in .github/workflows/ci.yml.</td>
+  <td>.connected() node in sim_bridge/px4_link.py.</td>
 </tr>
 <tr>
   <td>4</td>
-  <td><code>permissions</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><code>.connected()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
+  <td><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
   <td>No direct outbound edge</td>
-  <td>permissions node in .github/workflows/ci.yml.</td>
+  <td>.connected() node in sim_bridge/unity_link.py.</td>
 </tr>
 <tr>
   <td>5</td>
-  <td><code>retain</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><code>._connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>retain node in .github/workflows/ci.yml.</td>
+  <td><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
+  <td><code>arm()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>close()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br>+1 more</td>
+  <td>._connect_unity_with_retry() node in sim_bridge/bridge.py.</td>
 </tr>
 <tr>
   <td>6</td>
-  <td><code>actions</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><code>._hil_source()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>actions node in .github/workflows/ci.yml.</td>
+  <td><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
+  <td><code>pad_mapping_blocked_reason()</code><br><small style="color:var(--muted)">sim_bridge/origin.py</small><br><code>unity_origin_is_pad()</code><br><small style="color:var(--muted)">sim_bridge/origin.py</small></td>
+  <td>._hil_source() node in sim_bridge/bridge.py.</td>
 </tr>
 <tr>
   <td>7</td>
-  <td><code>contents</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><code>.run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>contents node in .github/workflows/ci.yml.</td>
+  <td><code>main()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
+  <td><code>_hil_source()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>blocked_report()</code><br><small style="color:var(--muted)">sim_bridge/capability.py</small><br><code>close()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br>+16 more</td>
+  <td>.run() node in sim_bridge/bridge.py.</td>
 </tr>
 <tr>
   <td>8</td>
-  <td><code>packages</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><code>.accept()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>packages node in .github/workflows/ci.yml.</td>
+  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
+  <td><code>listen()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
+  <td>.accept() node in sim_bridge/px4_link.py.</td>
 </tr>
 <tr>
   <td>9</td>
-  <td><code>continue-on-error</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><code>.close()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
+  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
   <td>No direct outbound edge</td>
-  <td>continue-on-error node in .github/workflows/ci.yml.</td>
+  <td>.close() node in sim_bridge/px4_link.py.</td>
 </tr>
 <tr>
   <td>10</td>
-  <td><code>if</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><code>.__init__()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
+  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
   <td>No direct outbound edge</td>
-  <td>if node in .github/workflows/ci.yml.</td>
+  <td>.__init__() node in sim_bridge/px4_link.py.</td>
 </tr>
 <tr>
   <td>11</td>
-  <td><code>needs</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><code>.listen()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
+  <td><code>accept()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
   <td>No direct outbound edge</td>
-  <td>needs node in .github/workflows/ci.yml.</td>
+  <td>.listen() node in sim_bridge/px4_link.py.</td>
 </tr>
 <tr>
   <td>12</td>
-  <td><code>permissions</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><code>.poll_actuators()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
+  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
   <td>No direct outbound edge</td>
-  <td>permissions node in .github/workflows/ci.yml.</td>
+  <td>.poll_actuators() node in sim_bridge/px4_link.py.</td>
 </tr>
 <tr>
   <td>13</td>
-  <td><code>runs-on</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><code>.send_heartbeat()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
+  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
   <td>No direct outbound edge</td>
-  <td>runs-on node in .github/workflows/ci.yml.</td>
+  <td>.send_heartbeat() node in sim_bridge/px4_link.py.</td>
 </tr>
 <tr>
   <td>14</td>
-  <td><code>timeout-minutes</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><code>.send_hil_gps()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
+  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>.send_hil_gps() node in sim_bridge/px4_link.py.</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td><code>.send_hil_sensor()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>.send_hil_sensor() node in sim_bridge/px4_link.py.</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td><code>.note()</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityState</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>.note() node in sim_bridge/sensors.py.</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td><code>.arm()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>.arm() node in sim_bridge/unity_link.py.</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td><code>.close()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>.close() node in sim_bridge/unity_link.py.</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td><code>.connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>send_gcs_heartbeat()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td>.connect() node in sim_bridge/unity_link.py.</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td><code>._ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><code>euler_to_quat()</code><br><small style="color:var(--muted)">sim_bridge/frames.py</small><br><code>mark_update()</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small><br><code>note()</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small><br>+1 more</td>
+  <td>Turns a local path or remote repository into analysis context.</td>
+</tr>
+<tr>
+  <td>21</td>
+  <td><code>.__init__()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><code>UnityState</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small></td>
+  <td>.__init__() node in sim_bridge/unity_link.py.</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td><code>.poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>send_gcs_heartbeat()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>set_manual_mode()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td>.poll() node in sim_bridge/unity_link.py.</td>
+</tr>
+<tr>
+  <td>23</td>
+  <td><code>.send_gcs_heartbeat()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>.send_gcs_heartbeat() node in sim_bridge/unity_link.py.</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td><code>.set_manual_mode()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>.set_manual_mode() node in sim_bridge/unity_link.py.</td>
+</tr>
+<tr>
+  <td>25</td>
+  <td><code>Any</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-class">Class</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>timeout-minutes node in .github/workflows/ci.yml.</td>
+  <td>Any node in project.</td>
+</tr>
+<tr>
+  <td>26</td>
+  <td><code>Choose the HIL plant. Airborne Unity NED is never pad home.</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Choose the HIL plant. Airborne Unity NED is never pad home..</td>
 </tr>
 </table>
 
@@ -2684,34 +2485,41 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>.github/workflows/ci.yml</code></td><td>14 nodes</td></tr>
+      <tr><td><code>sim_bridge/px4_link.py</code></td><td>10 nodes</td></tr>
+<tr><td><code>sim_bridge/unity_link.py</code></td><td>10 nodes</td></tr>
+<tr><td><code>sim_bridge/bridge.py</code></td><td>4 nodes</td></tr>
+<tr><td><code>sim_bridge/sensors.py</code></td><td>1 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x14. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x20, method x18, references x3, explains x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
 
-<!-- ====== 11. Github Workflows Ciyml ====== -->
-<h2 id="github-workflows-ciyml-99ac42">11. Github Workflows Ciyml</h2>
-<p>Github Workflows Ciyml groups implementation around github, workflows, ciyml, steps, mostly in .github/workflows/ci.yml. This section covers 12 nodes and 18 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<!-- ====== 10. Github Workflows Ciyml ====== -->
+<h2 id="github-workflows-ciyml">10. Github Workflows Ciyml</h2>
+<p>Github Workflows Ciyml groups implementation around github, workflows, ciyml, steps, mostly in .github/workflows/ci.yml. This section covers 16 nodes and 24 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Github Workflows Ciyml (12 nodes, 18 edges)
+    %% Section: Github Workflows Ciyml (16 nodes, 24 edges)
     github_workflows_ci_build_steps_6214c6aa("steps<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_retain_steps_ac7dc4d1("steps<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_autotune_dry_steps_28d293ae("steps<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_e2e_rl_steps_fd1aff89("steps<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_e2e_steps_6fcc3927("steps<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_steps_env_b7b2ff41("env<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_jobs_autotune_dry_c07467f5("autotune-dry<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_autotune_dry_steps_28d293ae("steps<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_steps_uses_e84abccc("uses<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_steps_name_404cd4e3("name<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_steps_run_d85a849c("run<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_steps_if_aa19a4a0("if<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_steps_id_7cf4045c("id<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_steps_if_aa19a4a0("if<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_steps_env_b7b2ff41("env<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_autotune_dry_runs_on_f3e1ab4f("runs-on<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_autotune_dry_timeout_minutes_b469baea("timeout-minutes<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_env_docker_build_record_uplo_81d88350("DOCKER_BUILD_RECORD_UPLOAD<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_env_pythonpath_a920f7de("PYTHONPATH<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_autotune_dry_steps_28d293ae -->|contains| github_workflows_ci_steps_uses_e84abccc
@@ -2719,13 +2527,19 @@ flowchart LR
     github_workflows_ci_autotune_dry_steps_28d293ae -->|contains| github_workflows_ci_steps_run_d85a849c
     github_workflows_ci_build_steps_6214c6aa -->|contains| github_workflows_ci_steps_uses_e84abccc
     github_workflows_ci_build_steps_6214c6aa -->|contains| github_workflows_ci_steps_name_404cd4e3
+    github_workflows_ci_build_steps_6214c6aa -->|contains| github_workflows_ci_steps_id_7cf4045c
     github_workflows_ci_build_steps_6214c6aa -->|contains| github_workflows_ci_steps_run_d85a849c
     github_workflows_ci_build_steps_6214c6aa -->|contains| github_workflows_ci_steps_if_aa19a4a0
-    github_workflows_ci_build_steps_6214c6aa -->|contains| github_workflows_ci_steps_id_7cf4045c
     github_workflows_ci_build_steps_6214c6aa -->|contains| github_workflows_ci_steps_env_b7b2ff41
+    github_workflows_ci_e2e_rl_steps_fd1aff89 -->|contains| github_workflows_ci_steps_uses_e84abccc
+    github_workflows_ci_e2e_rl_steps_fd1aff89 -->|contains| github_workflows_ci_steps_name_404cd4e3
+    github_workflows_ci_e2e_rl_steps_fd1aff89 -->|contains| github_workflows_ci_steps_run_d85a849c
     github_workflows_ci_e2e_steps_6fcc3927 -->|contains| github_workflows_ci_steps_uses_e84abccc
     github_workflows_ci_e2e_steps_6fcc3927 -->|contains| github_workflows_ci_steps_name_404cd4e3
     github_workflows_ci_e2e_steps_6fcc3927 -->|contains| github_workflows_ci_steps_run_d85a849c
+    github_workflows_ci_jobs_autotune_dry_c07467f5 -->|contains| github_workflows_ci_autotune_dry_runs_on_f3e1ab4f
+    github_workflows_ci_jobs_autotune_dry_c07467f5 -->|contains| github_workflows_ci_autotune_dry_timeout_minutes_b469baea
+    github_workflows_ci_jobs_autotune_dry_c07467f5 -->|contains| github_workflows_ci_autotune_dry_steps_28d293ae
     github_workflows_ci_retain_steps_ac7dc4d1 -->|contains| github_workflows_ci_steps_uses_e84abccc
     github_workflows_ci_retain_steps_ac7dc4d1 -->|contains| github_workflows_ci_steps_name_404cd4e3
     github_workflows_ci_retain_steps_ac7dc4d1 -->|contains| github_workflows_ci_steps_env_b7b2ff41
@@ -2734,14 +2548,18 @@ flowchart LR
     github_workflows_ci_steps_env_b7b2ff41 -->|contains| github_workflows_ci_env_pythonpath_a920f7de
     class github_workflows_ci_build_steps_6214c6aa function;
     class github_workflows_ci_retain_steps_ac7dc4d1 function;
-    class github_workflows_ci_autotune_dry_steps_28d293ae function;
+    class github_workflows_ci_e2e_rl_steps_fd1aff89 function;
     class github_workflows_ci_e2e_steps_6fcc3927 function;
-    class github_workflows_ci_steps_env_b7b2ff41 function;
+    class github_workflows_ci_jobs_autotune_dry_c07467f5 function;
+    class github_workflows_ci_autotune_dry_steps_28d293ae function;
     class github_workflows_ci_steps_uses_e84abccc function;
     class github_workflows_ci_steps_name_404cd4e3 function;
     class github_workflows_ci_steps_run_d85a849c function;
-    class github_workflows_ci_steps_if_aa19a4a0 function;
     class github_workflows_ci_steps_id_7cf4045c function;
+    class github_workflows_ci_steps_if_aa19a4a0 function;
+    class github_workflows_ci_steps_env_b7b2ff41 function;
+    class github_workflows_ci_autotune_dry_runs_on_f3e1ab4f function;
+    class github_workflows_ci_autotune_dry_timeout_minutes_b469baea function;
     class github_workflows_ci_env_docker_build_record_uplo_81d88350 klass;
     class github_workflows_ci_env_pythonpath_a920f7de klass;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
@@ -2767,11 +2585,11 @@ flowchart LR
 </tr>
 <tr>
   <td>1</td>
-  <td><code>steps</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><code>runs-on</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>steps node in .github/workflows/ci.yml.</td>
+  <td>runs-on node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
   <td>2</td>
@@ -2783,6 +2601,14 @@ flowchart LR
 </tr>
 <tr>
   <td>3</td>
+  <td><code>timeout-minutes</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>timeout-minutes node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>4</td>
   <td><code>steps</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -2790,20 +2616,12 @@ flowchart LR
   <td>steps node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>4</td>
-  <td><code>DOCKER_BUILD_RECORD_UPLOAD</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-class">Class</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>DOCKER_BUILD_RECORD_UPLOAD node in .github/workflows/ci.yml.</td>
-</tr>
-<tr>
   <td>5</td>
-  <td><code>PYTHONPATH</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-class">Class</span></td>
+  <td><code>steps</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>PYTHONPATH node in .github/workflows/ci.yml.</td>
+  <td>steps node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
   <td>6</td>
@@ -2815,6 +2633,38 @@ flowchart LR
 </tr>
 <tr>
   <td>7</td>
+  <td><code>DOCKER_BUILD_RECORD_UPLOAD</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>DOCKER_BUILD_RECORD_UPLOAD node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>PYTHONPATH</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>PYTHONPATH node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>autotune-dry</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>autotune-dry node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>steps</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>steps node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>11</td>
   <td><code>env</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -2822,7 +2672,7 @@ flowchart LR
   <td>env node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>8</td>
+  <td>12</td>
   <td><code>id</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -2830,7 +2680,7 @@ flowchart LR
   <td>id node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>9</td>
+  <td>13</td>
   <td><code>if</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -2838,7 +2688,7 @@ flowchart LR
   <td>if node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>10</td>
+  <td>14</td>
   <td><code>name</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -2846,7 +2696,7 @@ flowchart LR
   <td>name node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>11</td>
+  <td>15</td>
   <td><code>run</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -2854,7 +2704,7 @@ flowchart LR
   <td>run node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>12</td>
+  <td>16</td>
   <td><code>uses</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -2868,53 +2718,50 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>.github/workflows/ci.yml</code></td><td>12 nodes</td></tr>
+      <tr><td><code>.github/workflows/ci.yml</code></td><td>16 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x18. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x24. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
 
-<!-- ====== 12. Github Workflows Ciyml ====== -->
-<h2 id="github-workflows-ciyml-2">12. Github Workflows Ciyml</h2>
-<p>Github Workflows Ciyml groups implementation around github, workflows, ciyml, runs, mostly in .github/workflows/ci.yml. This section covers 10 nodes and 9 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<!-- ====== 11. Github Workflows Ciyml ====== -->
+<h2 id="github-workflows-ciyml-99ac42">11. Github Workflows Ciyml</h2>
+<p>Github Workflows Ciyml groups implementation around github, workflows, ciyml, needs, mostly in .github/workflows/ci.yml. This section covers 9 nodes and 8 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Github Workflows Ciyml (10 nodes, 9 edges)
-    github_workflows_ci_jobs_e2e_b1fae1fa("e2e<br/><small>.github/workflows/ci.yml</small>")
+    %% Section: Github Workflows Ciyml (9 nodes, 8 edges)
+    github_workflows_ci_jobs_build_f206232e("build<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_build_strategy_a1e82d86("strategy<br/><small>.github/workflows/ci.yml</small>")
     github_workflows_ci_jobs_8033278d("jobs<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_jobs_autotune_dry_c07467f5("autotune-dry<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_autotune_dry_runs_on_f3e1ab4f("runs-on<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_autotune_dry_timeout_minutes_b469baea("timeout-minutes<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_e2e_needs_67b06e74("needs<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_e2e_runs_on_d06d43c0("runs-on<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_e2e_timeout_minutes_a96d10ef("timeout-minutes<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_e2e_continue_on_error_831a4cbb("continue-on-error<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_e2e_permissions_294d8759("permissions<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_jobs_8033278d -->|contains| github_workflows_ci_jobs_e2e_b1fae1fa
-    github_workflows_ci_jobs_8033278d -->|contains| github_workflows_ci_jobs_autotune_dry_c07467f5
-    github_workflows_ci_jobs_autotune_dry_c07467f5 -->|contains| github_workflows_ci_autotune_dry_runs_on_f3e1ab4f
-    github_workflows_ci_jobs_autotune_dry_c07467f5 -->|contains| github_workflows_ci_autotune_dry_timeout_minutes_b469baea
-    github_workflows_ci_jobs_e2e_b1fae1fa -->|contains| github_workflows_ci_e2e_needs_67b06e74
-    github_workflows_ci_jobs_e2e_b1fae1fa -->|contains| github_workflows_ci_e2e_runs_on_d06d43c0
-    github_workflows_ci_jobs_e2e_b1fae1fa -->|contains| github_workflows_ci_e2e_timeout_minutes_a96d10ef
-    github_workflows_ci_jobs_e2e_b1fae1fa -->|contains| github_workflows_ci_e2e_continue_on_error_831a4cbb
-    github_workflows_ci_jobs_e2e_b1fae1fa -->|contains| github_workflows_ci_e2e_permissions_294d8759
-    class github_workflows_ci_jobs_e2e_b1fae1fa function;
+    github_workflows_ci_strategy_matrix_2bf2c366("matrix<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_strategy_fail_fast_343d9c11("fail-fast<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_build_needs_f6d7f657("needs<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_build_runs_on_60f7e737("runs-on<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_build_timeout_minutes_9b29d1a7("timeout-minutes<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_matrix_image_95dc35db("image<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_build_strategy_a1e82d86 -->|contains| github_workflows_ci_strategy_fail_fast_343d9c11
+    github_workflows_ci_build_strategy_a1e82d86 -->|contains| github_workflows_ci_strategy_matrix_2bf2c366
+    github_workflows_ci_jobs_8033278d -->|contains| github_workflows_ci_jobs_build_f206232e
+    github_workflows_ci_jobs_build_f206232e -->|contains| github_workflows_ci_build_needs_f6d7f657
+    github_workflows_ci_jobs_build_f206232e -->|contains| github_workflows_ci_build_runs_on_60f7e737
+    github_workflows_ci_jobs_build_f206232e -->|contains| github_workflows_ci_build_timeout_minutes_9b29d1a7
+    github_workflows_ci_jobs_build_f206232e -->|contains| github_workflows_ci_build_strategy_a1e82d86
+    github_workflows_ci_strategy_matrix_2bf2c366 -->|contains| github_workflows_ci_matrix_image_95dc35db
+    class github_workflows_ci_jobs_build_f206232e function;
+    class github_workflows_ci_build_strategy_a1e82d86 function;
     class github_workflows_ci_jobs_8033278d function;
-    class github_workflows_ci_jobs_autotune_dry_c07467f5 function;
-    class github_workflows_ci_autotune_dry_runs_on_f3e1ab4f function;
-    class github_workflows_ci_autotune_dry_timeout_minutes_b469baea function;
-    class github_workflows_ci_e2e_needs_67b06e74 function;
-    class github_workflows_ci_e2e_runs_on_d06d43c0 function;
-    class github_workflows_ci_e2e_timeout_minutes_a96d10ef function;
-    class github_workflows_ci_e2e_continue_on_error_831a4cbb function;
-    class github_workflows_ci_e2e_permissions_294d8759 function;
+    class github_workflows_ci_strategy_matrix_2bf2c366 function;
+    class github_workflows_ci_strategy_fail_fast_343d9c11 function;
+    class github_workflows_ci_build_needs_f6d7f657 function;
+    class github_workflows_ci_build_runs_on_60f7e737 function;
+    class github_workflows_ci_build_timeout_minutes_9b29d1a7 function;
+    class github_workflows_ci_matrix_image_95dc35db function;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -2938,30 +2785,6 @@ flowchart LR
 </tr>
 <tr>
   <td>1</td>
-  <td><code>runs-on</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>runs-on node in .github/workflows/ci.yml.</td>
-</tr>
-<tr>
-  <td>2</td>
-  <td><code>timeout-minutes</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>timeout-minutes node in .github/workflows/ci.yml.</td>
-</tr>
-<tr>
-  <td>3</td>
-  <td><code>continue-on-error</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>continue-on-error node in .github/workflows/ci.yml.</td>
-</tr>
-<tr>
-  <td>4</td>
   <td><code>needs</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -2969,15 +2792,7 @@ flowchart LR
   <td>needs node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>5</td>
-  <td><code>permissions</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>permissions node in .github/workflows/ci.yml.</td>
-</tr>
-<tr>
-  <td>6</td>
+  <td>2</td>
   <td><code>runs-on</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -2985,7 +2800,15 @@ flowchart LR
   <td>runs-on node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>7</td>
+  <td>3</td>
+  <td><code>strategy</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>strategy node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>4</td>
   <td><code>timeout-minutes</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -2993,7 +2816,7 @@ flowchart LR
   <td>timeout-minutes node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>8</td>
+  <td>5</td>
   <td><code>jobs</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -3001,20 +2824,36 @@ flowchart LR
   <td>jobs node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>9</td>
-  <td><code>autotune-dry</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td>6</td>
+  <td><code>build</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>autotune-dry node in .github/workflows/ci.yml.</td>
+  <td>build node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
-  <td>10</td>
-  <td><code>e2e</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td>7</td>
+  <td><code>image</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>e2e node in .github/workflows/ci.yml.</td>
+  <td>image node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>fail-fast</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>fail-fast node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>matrix</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>matrix node in .github/workflows/ci.yml.</td>
 </tr>
 </table>
 
@@ -3023,18 +2862,18 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>.github/workflows/ci.yml</code></td><td>10 nodes</td></tr>
+      <tr><td><code>.github/workflows/ci.yml</code></td><td>9 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x9. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x8. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
 
-<!-- ====== 13. Docker Composeyaml Px4 ====== -->
-<h2 id="docker-composeyaml-px4-ffaf2a">13. Docker Composeyaml Px4</h2>
+<!-- ====== 12. Docker Composeyaml Px4 ====== -->
+<h2 id="docker-composeyaml-px4-ffaf2a">12. Docker Composeyaml Px4</h2>
 <p>Docker Composeyaml Px4 groups implementation around docker, composeyaml, px4, home, mostly in docker/compose.yaml. This section covers 8 nodes and 7 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
@@ -3166,141 +3005,8 @@ flowchart LR
 </div>
 <hr>
 
-<!-- ====== 14. Github Workflows Ciyml ====== -->
-<h2 id="github-workflows-ciyml-3">14. Github Workflows Ciyml</h2>
-<p>Github Workflows Ciyml groups implementation around github, workflows, ciyml, needs, mostly in .github/workflows/ci.yml. This section covers 8 nodes and 7 internal edges; the diagram shows only representative relationships to stay readable.</p>
-
-<div class="mermaid">
-%%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
-flowchart LR
-    %% Section: Github Workflows Ciyml (8 nodes, 7 edges)
-    github_workflows_ci_jobs_build_f206232e("build<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_build_strategy_a1e82d86("strategy<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_strategy_matrix_2bf2c366("matrix<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_strategy_fail_fast_343d9c11("fail-fast<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_build_needs_f6d7f657("needs<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_build_runs_on_60f7e737("runs-on<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_build_timeout_minutes_9b29d1a7("timeout-minutes<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_matrix_image_95dc35db("image<br/><small>.github/workflows/ci.yml</small>")
-    github_workflows_ci_build_strategy_a1e82d86 -->|contains| github_workflows_ci_strategy_fail_fast_343d9c11
-    github_workflows_ci_build_strategy_a1e82d86 -->|contains| github_workflows_ci_strategy_matrix_2bf2c366
-    github_workflows_ci_jobs_build_f206232e -->|contains| github_workflows_ci_build_needs_f6d7f657
-    github_workflows_ci_jobs_build_f206232e -->|contains| github_workflows_ci_build_runs_on_60f7e737
-    github_workflows_ci_jobs_build_f206232e -->|contains| github_workflows_ci_build_timeout_minutes_9b29d1a7
-    github_workflows_ci_jobs_build_f206232e -->|contains| github_workflows_ci_build_strategy_a1e82d86
-    github_workflows_ci_strategy_matrix_2bf2c366 -->|contains| github_workflows_ci_matrix_image_95dc35db
-    class github_workflows_ci_jobs_build_f206232e function;
-    class github_workflows_ci_build_strategy_a1e82d86 function;
-    class github_workflows_ci_strategy_matrix_2bf2c366 function;
-    class github_workflows_ci_strategy_fail_fast_343d9c11 function;
-    class github_workflows_ci_build_needs_f6d7f657 function;
-    class github_workflows_ci_build_runs_on_60f7e737 function;
-    class github_workflows_ci_build_timeout_minutes_9b29d1a7 function;
-    class github_workflows_ci_matrix_image_95dc35db function;
-    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
-    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
-    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
-    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
-    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
-    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
-    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
-    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
-    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
-</div>
-
-<h3>Call Details</h3>
-<table class="call-table">
-<tr>
-  <th style="width:5%">#</th>
-  <th style="width:28%">Node</th>
-  <th style="width:10%">Type</th>
-  <th style="width:17%">Caller</th>
-  <th style="width:20%">Callees</th>
-  <th style="width:20%">Description</th>
-</tr>
-<tr>
-  <td>1</td>
-  <td><code>needs</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>needs node in .github/workflows/ci.yml.</td>
-</tr>
-<tr>
-  <td>2</td>
-  <td><code>runs-on</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>runs-on node in .github/workflows/ci.yml.</td>
-</tr>
-<tr>
-  <td>3</td>
-  <td><code>strategy</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>strategy node in .github/workflows/ci.yml.</td>
-</tr>
-<tr>
-  <td>4</td>
-  <td><code>timeout-minutes</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>timeout-minutes node in .github/workflows/ci.yml.</td>
-</tr>
-<tr>
-  <td>5</td>
-  <td><code>build</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>build node in .github/workflows/ci.yml.</td>
-</tr>
-<tr>
-  <td>6</td>
-  <td><code>image</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>image node in .github/workflows/ci.yml.</td>
-</tr>
-<tr>
-  <td>7</td>
-  <td><code>fail-fast</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>fail-fast node in .github/workflows/ci.yml.</td>
-</tr>
-<tr>
-  <td>8</td>
-  <td><code>matrix</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>matrix node in .github/workflows/ci.yml.</td>
-</tr>
-</table>
-
-<div class="grid">
-  <div class="card">
-    <h4>Key Files</h4>
-    <table style="width:100%;font-size:0.85rem;">
-      <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>.github/workflows/ci.yml</code></td><td>8 nodes</td></tr>
-    </table>
-  </div>
-  <div class="card">
-    <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x7. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
-  </div>
-</div>
-<hr>
-
-<!-- ====== 15. Docker Composeyaml Depends ====== -->
-<h2 id="docker-composeyaml-depends">15. Docker Composeyaml Depends</h2>
+<!-- ====== 13. Docker Composeyaml Depends ====== -->
+<h2 id="docker-composeyaml-depends">13. Docker Composeyaml Depends</h2>
 <p>Docker Composeyaml Depends groups implementation around docker, composeyaml, depends, image, mostly in docker/compose.yaml. This section covers 7 nodes and 6 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
@@ -3421,56 +3127,153 @@ flowchart LR
 </div>
 <hr>
 
-<!-- ====== 16. Other ====== -->
-<h2 id="other">16. Other</h2>
-<p>Other groups implementation around docker, github, workflows, ciyml, mostly in .github/workflows/ci.yml, docker/compose.yaml, docker/px4_sitl/entrypoint.sh. This section covers 52 nodes and 43 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<!-- ====== 14. Github Workflows Ciyml ====== -->
+<h2 id="github-workflows-ciyml-2">14. Github Workflows Ciyml</h2>
+<p>Github Workflows Ciyml groups implementation around github, workflows, ciyml, permissions, mostly in .github/workflows/ci.yml. This section covers 7 nodes and 6 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Other (52 nodes, 43 edges)
-    subgraph other_github_workflows_ci_yml_94a83b5a[".github/workflows/ci.yml"]
-        github_workflows_ci_jobs_autotune_d5ef7992("autotune<br/><small>.github/workflows/ci.yml</small>")
-        github_workflows_ci_autotune_continue_on_error_949a1224("continue-on-error<br/><small>.github/workflows/ci.yml</small>")
-        github_workflows_ci_e2e_rl_continue_on_error_8ebb4561("continue-on-error<br/><small>.github/workflows/ci.yml</small>")
-        github_workflows_ci_jobs_e2e_rl_a275d988("e2e-rl<br/><small>.github/workflows/ci.yml</small>")
-        github_workflows_ci_jobs_lint_abac1adf("lint<br/><small>.github/workflows/ci.yml</small>")
-        github_workflows_ci_autotune_needs_29abff14("needs<br/><small>.github/workflows/ci.yml</small>")
-        github_workflows_ci_e2e_rl_needs_53414057("needs<br/><small>.github/workflows/ci.yml</small>")
-        github_workflows_ci_lint_permissions_d2471110("permissions<br/><small>.github/workflows/ci.yml</small>")
-        github_workflows_ci_unit_permissions_46facb6f("permissions<br/><small>.github/workflows/ci.yml</small>")
-        github_workflows_ci_autotune_runs_on_f7b4c8ba("runs-on<br/><small>.github/workflows/ci.yml</small>")
-        github_workflows_ci_e2e_rl_runs_on_8d06c8df("runs-on<br/><small>.github/workflows/ci.yml</small>")
-        github_workflows_ci_lint_runs_on_d3335d1b("runs-on<br/><small>.github/workflows/ci.yml</small>")
-        github_workflows_ci_unit_runs_on_70c8f7b6("runs-on<br/><small>.github/workflows/ci.yml</small>")
-        github_workflows_ci_autotune_steps_909d9ed0("steps<br/><small>.github/workflows/ci.yml</small>")
-        github_workflows_ci_e2e_rl_steps_fd1aff89("steps<br/><small>.github/workflows/ci.yml</small>")
-        github_workflows_ci_lint_steps_8bb48a3a("steps<br/><small>.github/workflows/ci.yml</small>")
-    end
-    subgraph other_docker_px4_sitl_entrypoint_sh_f512ba75["docker/px4_sitl/entrypoint.sh"]
-        docker_px4_sitl_entrypoint_sh_entry_53370c01("entrypoint.sh script<br/><small>docker/px4_sitl/entrypoint.sh</small>")
-        docker_px4_sitl_entrypoint_log_913d9eba("log()<br/><small>docker/px4_sitl/entrypoint.sh</small>")
-    end
-    docker_px4_sitl_entrypoint_sh_entry_53370c01 -->|calls| docker_px4_sitl_entrypoint_log_913d9eba
-    %% Omitted for readability: 34 nodes, 0 edges
-    class github_workflows_ci_jobs_autotune_d5ef7992 function;
-    class github_workflows_ci_autotune_continue_on_error_949a1224 function;
-    class github_workflows_ci_e2e_rl_continue_on_error_8ebb4561 function;
-    class github_workflows_ci_jobs_e2e_rl_a275d988 function;
-    class github_workflows_ci_jobs_lint_abac1adf function;
-    class github_workflows_ci_autotune_needs_29abff14 function;
-    class github_workflows_ci_e2e_rl_needs_53414057 function;
-    class github_workflows_ci_lint_permissions_d2471110 function;
-    class github_workflows_ci_unit_permissions_46facb6f function;
-    class github_workflows_ci_autotune_runs_on_f7b4c8ba function;
-    class github_workflows_ci_e2e_rl_runs_on_8d06c8df function;
-    class github_workflows_ci_lint_runs_on_d3335d1b function;
-    class github_workflows_ci_unit_runs_on_70c8f7b6 function;
-    class github_workflows_ci_autotune_steps_909d9ed0 function;
-    class github_workflows_ci_e2e_rl_steps_fd1aff89 function;
-    class github_workflows_ci_lint_steps_8bb48a3a function;
-    class docker_px4_sitl_entrypoint_sh_entry_53370c01 function;
-    class docker_px4_sitl_entrypoint_log_913d9eba function;
+    %% Section: Github Workflows Ciyml (7 nodes, 6 edges)
+    github_workflows_ci_build_permissions_3fe85c7e("permissions<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_autotune_dry_permissions_d0a7ae36("permissions<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_autotune_permissions_293b9905("permissions<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_retain_permissions_e8c209a1("permissions<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_permissions_contents_c3d7bd6f("contents<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_permissions_packages_8b6aa248("packages<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_permissions_actions_3e98c313("actions<br/><small>.github/workflows/ci.yml</small>")
+    github_workflows_ci_autotune_dry_permissions_d0a7ae36 -->|contains| github_workflows_ci_permissions_contents_c3d7bd6f
+    github_workflows_ci_autotune_permissions_293b9905 -->|contains| github_workflows_ci_permissions_contents_c3d7bd6f
+    github_workflows_ci_build_permissions_3fe85c7e -->|contains| github_workflows_ci_permissions_contents_c3d7bd6f
+    github_workflows_ci_build_permissions_3fe85c7e -->|contains| github_workflows_ci_permissions_packages_8b6aa248
+    github_workflows_ci_build_permissions_3fe85c7e -->|contains| github_workflows_ci_permissions_actions_3e98c313
+    github_workflows_ci_retain_permissions_e8c209a1 -->|contains| github_workflows_ci_permissions_contents_c3d7bd6f
+    class github_workflows_ci_build_permissions_3fe85c7e function;
+    class github_workflows_ci_autotune_dry_permissions_d0a7ae36 function;
+    class github_workflows_ci_autotune_permissions_293b9905 function;
+    class github_workflows_ci_retain_permissions_e8c209a1 function;
+    class github_workflows_ci_permissions_contents_c3d7bd6f function;
+    class github_workflows_ci_permissions_packages_8b6aa248 function;
+    class github_workflows_ci_permissions_actions_3e98c313 function;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>permissions</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>permissions node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>permissions</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>permissions node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>permissions</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>permissions node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>actions</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>actions node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>contents</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>contents node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>packages</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>packages node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>permissions</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>permissions node in .github/workflows/ci.yml.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>.github/workflows/ci.yml</code></td><td>7 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x6. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 15. Docker Composeyaml Networks ====== -->
+<h2 id="docker-composeyaml-networks">15. Docker Composeyaml Networks</h2>
+<p>Docker Composeyaml Networks groups implementation around docker, composeyaml, networks, simnet, mostly in docker/compose.yaml. This section covers 6 nodes and 5 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Docker Composeyaml Networks (6 nodes, 5 edges)
+    docker_compose_b3e2b485("docker/compose.yaml")
+    docker_compose_networks_simnet_332d693a("simnet<br/><small>docker/compose.yaml</small>")
+    docker_compose_networks_f4764313("networks<br/><small>docker/compose.yaml</small>")
+    docker_compose_services_3e2f8ac7("services<br/><small>docker/compose.yaml</small>")
+    docker_compose_simnet_name_031f7929("name<br/><small>docker/compose.yaml</small>")
+    docker_compose_simnet_driver_130ae82c("driver<br/><small>docker/compose.yaml</small>")
+    docker_compose_b3e2b485 -->|contains| docker_compose_networks_f4764313
+    docker_compose_b3e2b485 -->|contains| docker_compose_services_3e2f8ac7
+    docker_compose_networks_f4764313 -->|contains| docker_compose_networks_simnet_332d693a
+    docker_compose_networks_simnet_332d693a -->|contains| docker_compose_simnet_name_031f7929
+    docker_compose_networks_simnet_332d693a -->|contains| docker_compose_simnet_driver_130ae82c
+    class docker_compose_b3e2b485 function;
+    class docker_compose_networks_simnet_332d693a function;
+    class docker_compose_networks_f4764313 function;
+    class docker_compose_services_3e2f8ac7 function;
+    class docker_compose_simnet_name_031f7929 function;
+    class docker_compose_simnet_driver_130ae82c function;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -3540,8 +3343,99 @@ flowchart LR
   <td>No direct outbound edge</td>
   <td>name node in docker/compose.yaml.</td>
 </tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>docker/compose.yaml</code></td><td>6 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x5. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 16. Other ====== -->
+<h2 id="other">16. Other</h2>
+<p>Other groups implementation around github, workflows, ciyml, docker, mostly in .github/workflows/ci.yml, docker/compose.yaml, docker/px4_sitl/entrypoint.sh. This section covers 61 nodes and 49 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Other (61 nodes, 49 edges)
+    subgraph other_github_workflows_ci_yml_94a83b5a[".github/workflows/ci.yml"]
+        github_workflows_ci_jobs_autotune_d5ef7992("autotune<br/><small>.github/workflows/ci.yml</small>")
+        github_workflows_ci_autotune_continue_on_error_949a1224("continue-on-error<br/><small>.github/workflows/ci.yml</small>")
+        github_workflows_ci_e2e_continue_on_error_831a4cbb("continue-on-error<br/><small>.github/workflows/ci.yml</small>")
+        github_workflows_ci_e2e_rl_continue_on_error_8ebb4561("continue-on-error<br/><small>.github/workflows/ci.yml</small>")
+        github_workflows_ci_retain_continue_on_error_49a4d415("continue-on-error<br/><small>.github/workflows/ci.yml</small>")
+        github_workflows_ci_jobs_e2e_b1fae1fa("e2e<br/><small>.github/workflows/ci.yml</small>")
+        github_workflows_ci_jobs_e2e_rl_a275d988("e2e-rl<br/><small>.github/workflows/ci.yml</small>")
+        github_workflows_ci_retain_if_8c09af80("if<br/><small>.github/workflows/ci.yml</small>")
+        github_workflows_ci_jobs_lint_abac1adf("lint<br/><small>.github/workflows/ci.yml</small>")
+        github_workflows_ci_autotune_needs_29abff14("needs<br/><small>.github/workflows/ci.yml</small>")
+        github_workflows_ci_e2e_needs_67b06e74("needs<br/><small>.github/workflows/ci.yml</small>")
+        github_workflows_ci_e2e_rl_needs_53414057("needs<br/><small>.github/workflows/ci.yml</small>")
+        github_workflows_ci_retain_needs_4c6c8abd("needs<br/><small>.github/workflows/ci.yml</small>")
+        github_workflows_ci_e2e_permissions_294d8759("permissions<br/><small>.github/workflows/ci.yml</small>")
+    end
+    subgraph other_docker_px4_sitl_entrypoint_sh_f512ba75["docker/px4_sitl/entrypoint.sh"]
+        docker_px4_sitl_entrypoint_sh_entry_53370c01("entrypoint.sh script<br/><small>docker/px4_sitl/entrypoint.sh</small>")
+        docker_px4_sitl_entrypoint_log_913d9eba("log()<br/><small>docker/px4_sitl/entrypoint.sh</small>")
+    end
+    subgraph other_scripts_ci_image_tags_sh_aba34c37["scripts/ci_image_tags.sh"]
+        scripts_ci_image_tags_sh_entry_4a32fcce("ci_image_tags.sh script<br/><small>scripts/ci_image_tags.sh</small>")
+        scripts_ci_image_tags_add_tag_c0b9878d("add_tag()<br/><small>scripts/ci_image_tags.sh</small>")
+    end
+    docker_px4_sitl_entrypoint_sh_entry_53370c01 -->|calls| docker_px4_sitl_entrypoint_log_913d9eba
+    scripts_ci_image_tags_sh_entry_4a32fcce -->|calls| scripts_ci_image_tags_add_tag_c0b9878d
+    %% Omitted for readability: 43 nodes, 0 edges
+    class github_workflows_ci_jobs_autotune_d5ef7992 function;
+    class github_workflows_ci_autotune_continue_on_error_949a1224 function;
+    class github_workflows_ci_e2e_continue_on_error_831a4cbb function;
+    class github_workflows_ci_e2e_rl_continue_on_error_8ebb4561 function;
+    class github_workflows_ci_retain_continue_on_error_49a4d415 function;
+    class github_workflows_ci_jobs_e2e_b1fae1fa function;
+    class github_workflows_ci_jobs_e2e_rl_a275d988 function;
+    class github_workflows_ci_retain_if_8c09af80 function;
+    class github_workflows_ci_jobs_lint_abac1adf function;
+    class github_workflows_ci_autotune_needs_29abff14 function;
+    class github_workflows_ci_e2e_needs_67b06e74 function;
+    class github_workflows_ci_e2e_rl_needs_53414057 function;
+    class github_workflows_ci_retain_needs_4c6c8abd function;
+    class github_workflows_ci_e2e_permissions_294d8759 function;
+    class docker_px4_sitl_entrypoint_sh_entry_53370c01 function;
+    class docker_px4_sitl_entrypoint_log_913d9eba function;
+    class scripts_ci_image_tags_sh_entry_4a32fcce function;
+    class scripts_ci_image_tags_add_tag_c0b9878d function;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
 <tr>
-  <td>7</td>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
   <td><code>image</code><br><small style="color:var(--muted)">docker/compose.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -3549,7 +3443,7 @@ flowchart LR
   <td>image node in docker/compose.yaml.</td>
 </tr>
 <tr>
-  <td>8</td>
+  <td>2</td>
   <td><code>networks</code><br><small style="color:var(--muted)">docker/compose.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -3557,7 +3451,7 @@ flowchart LR
   <td>networks node in docker/compose.yaml.</td>
 </tr>
 <tr>
-  <td>9</td>
+  <td>3</td>
   <td><code>profiles</code><br><small style="color:var(--muted)">docker/compose.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -3565,7 +3459,7 @@ flowchart LR
   <td>profiles node in docker/compose.yaml.</td>
 </tr>
 <tr>
-  <td>10</td>
+  <td>4</td>
   <td><code>restart</code><br><small style="color:var(--muted)">docker/compose.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -3573,7 +3467,7 @@ flowchart LR
   <td>restart node in docker/compose.yaml.</td>
 </tr>
 <tr>
-  <td>11</td>
+  <td>5</td>
   <td><code>volumes</code><br><small style="color:var(--muted)">docker/compose.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -3581,7 +3475,7 @@ flowchart LR
   <td>volumes node in docker/compose.yaml.</td>
 </tr>
 <tr>
-  <td>12</td>
+  <td>6</td>
   <td><code>fcnd_sim</code><br><small style="color:var(--muted)">docker/compose.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -3589,7 +3483,7 @@ flowchart LR
   <td>fcnd_sim node in docker/compose.yaml.</td>
 </tr>
 <tr>
-  <td>13</td>
+  <td>7</td>
   <td><code>sim_bridge</code><br><small style="color:var(--muted)">docker/compose.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -3597,7 +3491,7 @@ flowchart LR
   <td>sim_bridge node in docker/compose.yaml.</td>
 </tr>
 <tr>
-  <td>14</td>
+  <td>8</td>
   <td><code>depends_on</code><br><small style="color:var(--muted)">docker/compose.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -3605,7 +3499,7 @@ flowchart LR
   <td>depends_on node in docker/compose.yaml.</td>
 </tr>
 <tr>
-  <td>15</td>
+  <td>9</td>
   <td><code>image</code><br><small style="color:var(--muted)">docker/compose.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -3613,7 +3507,7 @@ flowchart LR
   <td>image node in docker/compose.yaml.</td>
 </tr>
 <tr>
-  <td>16</td>
+  <td>10</td>
   <td><code>networks</code><br><small style="color:var(--muted)">docker/compose.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -3621,7 +3515,7 @@ flowchart LR
   <td>networks node in docker/compose.yaml.</td>
 </tr>
 <tr>
-  <td>17</td>
+  <td>11</td>
   <td><code>profiles</code><br><small style="color:var(--muted)">docker/compose.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -3629,12 +3523,60 @@ flowchart LR
   <td>profiles node in docker/compose.yaml.</td>
 </tr>
 <tr>
-  <td>18</td>
+  <td>12</td>
   <td><code>restart</code><br><small style="color:var(--muted)">docker/compose.yaml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
   <td>restart node in docker/compose.yaml.</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td><code>continue-on-error</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>continue-on-error node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td><code>needs</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>needs node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td><code>runs-on</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>runs-on node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td><code>steps</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>steps node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td><code>timeout-minutes</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>timeout-minutes node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td><code>autotune</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>autotune node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
   <td>19</td>
@@ -3654,19 +3596,19 @@ flowchart LR
 </tr>
 <tr>
   <td>21</td>
+  <td><code>permissions</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>permissions node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>22</td>
   <td><code>runs-on</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
   <td>runs-on node in .github/workflows/ci.yml.</td>
-</tr>
-<tr>
-  <td>22</td>
-  <td><code>steps</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>steps node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
   <td>23</td>
@@ -3678,11 +3620,11 @@ flowchart LR
 </tr>
 <tr>
   <td>24</td>
-  <td><code>autotune</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><code>e2e</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>autotune node in .github/workflows/ci.yml.</td>
+  <td>e2e node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
   <td>25</td>
@@ -3702,19 +3644,19 @@ flowchart LR
 </tr>
 <tr>
   <td>27</td>
+  <td><code>permissions</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>permissions node in .github/workflows/ci.yml.</td>
+</tr>
+<tr>
+  <td>28</td>
   <td><code>runs-on</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
   <td>runs-on node in .github/workflows/ci.yml.</td>
-</tr>
-<tr>
-  <td>28</td>
-  <td><code>steps</code><br><small style="color:var(--muted)">.github/workflows/ci.yml</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>steps node in .github/workflows/ci.yml.</td>
 </tr>
 <tr>
   <td>29</td>
@@ -3739,9 +3681,10 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>.github/workflows/ci.yml</code></td><td>22 nodes</td></tr>
-<tr><td><code>docker/compose.yaml</code></td><td>18 nodes</td></tr>
+      <tr><td><code>.github/workflows/ci.yml</code></td><td>34 nodes</td></tr>
+<tr><td><code>docker/compose.yaml</code></td><td>12 nodes</td></tr>
 <tr><td><code>docker/px4_sitl/entrypoint.sh</code></td><td>5 nodes</td></tr>
+<tr><td><code>scripts/ci_image_tags.sh</code></td><td>3 nodes</td></tr>
 <tr><td><code>includes/px4_airframes/22010_mavlink_fcnd_plane</code></td><td>2 nodes</td></tr>
 <tr><td><code>scripts/apply_fcnd_unity_patches.sh</code></td><td>2 nodes</td></tr>
 <tr><td><code>sim_bridge/__init__.py</code></td><td>2 nodes</td></tr>
@@ -3750,7 +3693,7 @@ flowchart LR
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x38, defines x3, calls x1, explains x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x42, defines x4, calls x2, explains x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -3761,17 +3704,17 @@ flowchart LR
   <div class="card">
     <h4>Graph</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>Nodes</td><td>553</td></tr>
-      <tr><td>Edges</td><td>988</td></tr>
+      <tr><td>Nodes</td><td>568</td></tr>
+      <tr><td>Edges</td><td>1007</td></tr>
       <tr><td>Hyperedges</td><td>0</td></tr>
-      <tr><td>Communities</td><td>36</td></tr>
+      <tr><td>Communities</td><td>39</td></tr>
       <tr><td>Documented Sections</td><td>15</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Edge Confidence</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>EXTRACTED</td><td>901</td></tr>
+      <tr><td>EXTRACTED</td><td>920</td></tr>
       <tr><td>INFERRED</td><td>87</td></tr>
       <tr><td>AMBIGUOUS</td><td>0</td></tr>
     </table>
@@ -3780,7 +3723,7 @@ flowchart LR
 
 <div style="text-align:center; padding:40px 0; color: var(--muted); font-size:0.9rem;">
   <p>FCND-FixedWing — Architecture Documentation</p>
-  <p>Generated: 2026-12-25 19:58 UTC · graphify callflow-html</p>
+  <p>Generated: 2026-12-26 10:44 UTC · graphify callflow-html</p>
 </div>
 
 </div><!-- .container -->

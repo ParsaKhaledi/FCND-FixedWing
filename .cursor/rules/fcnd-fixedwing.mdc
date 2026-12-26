@@ -8,7 +8,7 @@ alwaysApply: true
 Read `docs/` first, starting at `docs/README.md`. Follow `AGENTS.md`.
 
 - Do not invent Unity scenarios the closed player does not have. The player offers scenarios 0–13 only.
-- Do not connect PX4 unless asked. The student controller keeps `PX4=False`. The HIL bridge is in `sim_bridge/`; see `docs/bridge.md`.
+- Do not connect PX4 unless asked. The student controller keeps `PX4=False`. The HIL bridge is in `sim_bridge/` and is the only link between PX4 and Unity. See `docs/bridge.md`. Compose must build or pull every stack image. See `docs/compose.md`.
 - Fixed-wing uses one throttle in `[0, 1]`.
 - Student loops in `plane_control.py` may still be stubs that return zero.
 - CI and Docker are in this repo (`lint`, `unit`, `build`, dry autotune, Compose). Live flight jobs stay non-gating while Unity start is GUI-only.
