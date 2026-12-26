@@ -2,9 +2,9 @@
 
 Graphify is the codebase knowledge-graph CLI for this project. The PyPI package is [`graphifyy`](https://pypi.org/project/graphifyy/) (two y’s). The command is `graphify`.
 
-The graph lives in **`graphify-out/`**.
+The graph lives in **`graphify-out/`**, a folder inside this repository.
 
-This repository includes a code-only graph under `graphify-out/`. If `graphify-out/graph.json` is missing or stale after Python control files change, rebuild it. Do not invent graph contents.
+This repository includes a code-only graph under `graphify-out/`. If `graphify-out/graph.json` is missing or stale after Python control files change, rebuild it. Do not invent graph contents. A docs-only change does not require a rebuild. Rebuild anyway when a task asks to update Graphify.
 
 ## When to run it
 

@@ -1,6 +1,6 @@
 # Project overview
 
-FCND-FixedWing is the Udacity Flying Car Nanodegree fixed-wing lab. A Python controller talks to a Unity aircraft simulator over MAVLink. The student path keeps `PX4=False`. A separate HIL bridge in `sim_bridge/` can sit between PX4 and Unity; see [bridge.md](bridge.md).
+FCND-FixedWing is the Udacity Flying Car Nanodegree fixed-wing lab. A Python controller talks to a Unity aircraft simulator over MAVLink. The student path keeps `PX4=False`. A separate HIL bridge in `sim_bridge/` sits between PX4 and Unity. That bridge is the only link between those two programs. See [bridge.md](bridge.md).
 
 The Unity binary is **not** in this repository. Download it from [FCND-FixedWing releases](https://github.com/udacity/FCND-FixedWing/releases). Python needs Udacidrone **0.3.4 or later**.
 
@@ -14,10 +14,11 @@ The Unity binary is **not** in this repository. Download it from [FCND-FixedWing
 | `gains.txt` | Unity **Tune parameters** gains. All zeros in this checkout |
 | `README.md` | Setup, scenarios, success criteria, keyboard maps |
 | `Diagrams/` | Loop diagrams, tuning screenshots, 3D route plot |
-| `docs/` | Agent guides, including the PX4 bridge |
-| `graphify-out/` | Graphify knowledge graph of the Python control code |
-| `sim_bridge/` | PX4 Simulator MAVLink bridge to Unity |
-| `docker/` and `compose.yaml` | Compose images for PX4, the bridge, Unity, and ROS |
+| `docs/` | Agent guides, including the PX4 bridge, Compose images, and pad landing |
+| `graphify-out/` | Graphify knowledge graph. Rebuild with `graphify extract . --code-only` |
+| `sim_bridge/` | The only link between PX4 Simulator MAVLink and Unity |
+| `includes/px4_airframes/22010_mavlink_fcnd_plane` | PX4 fixed-wing airframe. One motor, aileron, elevator, rudder |
+| `docker/` and `compose.yaml` | Compose build or pull for every stack image |
 | `.github/workflows/manual.yml` | Udacity Jira ticket on pull request |
 | `.github/workflows/ci.yml` | Gated lint, unit, build, and dry autotune |
 
@@ -44,4 +45,4 @@ The fixed-wing path has **one throttle** in `[0, 1]`, plus aileron, elevator, an
 
 Airborne scenarios use airspeed **41 m/s** and altitude **450 m**. Controllers use `altitude = -local_position[2]` (positive up). Local NED origin for scenarios 2–12 is the scenario start.
 
-See [how-to-run.md](how-to-run.md), [inputs-and-outputs.md](inputs-and-outputs.md), [scenarios.md](scenarios.md), [bridge.md](bridge.md), and [out-of-scope.md](out-of-scope.md).
+See [how-to-run.md](how-to-run.md), [inputs-and-outputs.md](inputs-and-outputs.md), [scenarios.md](scenarios.md), [bridge.md](bridge.md), [compose.md](compose.md), [landing.md](landing.md), and [out-of-scope.md](out-of-scope.md).

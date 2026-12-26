@@ -1,12 +1,28 @@
 # FCND-SIM bridge
 
-Middle service between PX4 Simulator MAVLink TCP 4560 and Unity TCP 5760.
+`sim_bridge` sits between PX4 and Unity. It is the only link between those two programs.
 
-```
+```text
 PX4 SITL (airframe 22010, simulator_mavlink TCP 4560)
     <-> sim_bridge
     <-> Unity FCND-SIM TCP 5760
 ```
+
+Unity and PX4 stay separate. Unity 0.2.1 does not speak PX4 HIL. PX4 `simulator_mavlink` expects `HIL_SENSOR` and `HIL_GPS` in, and `HIL_ACTUATOR_CONTROLS` out. Unity expects FCND pose and attitude in, and surface commands out. The bridge translates those messages.
+
+Compose keeps ports 4560, 4570, and 4599 on `fcnd_simnet`. Those ports are not published on the host. PX4 reaches the bridge by Compose DNS name `sim_bridge`.
+
+## Two run paths
+
+**Student Python.** Start Unity, pick a scenario, click **Run Python code**, then connect to `tcp:127.0.0.1:5760` with `PX4=False`. This path never starts PX4 and never opens port 4560. See [how-to-run.md](how-to-run.md).
+
+**PX4 HIL.** PX4 connects to `sim_bridge` on TCP 4560. The bridge connects to Unity on TCP 5760 after **Run Python code**. The student files `plane_control.py`, `plane_drone.py`, and `fixed_wing_project.py` are not in this path. `sim_bridge/control_owner.py` forbids importing them.
+
+## Fixed-wing model
+
+PX4 boots airframe `22010`. That airframe is a plane. It has one motor, aileron, elevator, and rudder. The entrypoint refuses airframes `22001` and `4003`.
+
+The bridge maps `HIL_ACTUATOR_CONTROLS` to `[aileron, elevator, rudder, throttle]`. Throttle stays in `[0, 1]`. Scenario 13 VTOL thrust stays unused.
 
 ## README setup
 
@@ -41,22 +57,25 @@ HIL starts with a stationary placeholder so PX4 can boot while Unity TCP
 5760 is still closed. After Unity publishes a pose, stale samples are not
 reused. Missing `SCALED_IMU` uses gravity plus the velocity derivative.
 Current airborne scenarios are not mapped onto `PX4_HOME_ALT=0` as pad home.
-Baro altitude includes `PX4_HOME_ALT`. Compose does not publish 4560, 4570,
-or 4599 on the host.
+Baro altitude includes `PX4_HOME_ALT`.
 
 `HIL_ACTUATOR_CONTROLS` maps to `[aileron, elevator, rudder, throttle]` at
 50 Hz or faster. The last command is held if PX4 pauses. Flaps are dropped.
 Surface signs and throttle scale stay unverified until a first flight.
 
+## Docker Compose
+
+Every stack image has a Compose `image:` name and a `build:` block. Compose can build all five images locally. Compose can pull them when `IMAGE_REGISTRY` and `IMAGE_TAG` name published tags. See [compose.md](compose.md).
+
 ## What is blocked
 
-Release 0.2.1 has scenarios 0–13 only. There is no pad spawn, no pad reset,
+Release 0.2.1 has scenarios 0 through 13. There is no pad spawn, no pad reset,
 and no documented non-GUI **Run Python code**. The reset hook on TCP 4599
 answers `BLOCKED`. Live CI jobs `e2e`, `e2e-rl`, `autotune`, and `retain`
 are `continue-on-error` and report that block. They do not claim a flight
 passed.
 
-This repository cannot add a Unity scenario.
+This repository cannot add a Unity scenario. See [landing.md](landing.md).
 
 ## CI
 
@@ -75,5 +94,5 @@ Master builds push each image to `ghcr.io/parsakhaledi` with the full
 commit hash and the 7-character short hash. The newest master push also
 gets `latest`. If that commit has a git tag, the image gets that tag too.
 The retain job does not delete old image builds. GHCR container storage is
-currently free; see
+currently free. See
 [GitHub Packages billing](https://docs.github.com/en/billing/concepts/product-billing/github-packages).
