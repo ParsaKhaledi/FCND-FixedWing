@@ -1,7 +1,6 @@
 # FCND-SIM bridge CI.
-# Gating now: lint, unit, build, dry autotune.
-# Non-gating until Unity can start and reset the pad scenario without the GUI:
-# e2e, e2e-rl, retain, live autotune.
+# Gating jobs: lint, unit, build, dry autotune.
+# GUI flight jobs are not in this workflow. Unity start stays GUI-only.
 # README setup: Udacidrone from git, Unity Linux zip from release 0.2.1.
 
 name: ci
@@ -102,9 +101,23 @@ jobs:
           - ros_apps
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
       - name: Resolve image build inputs
         id: image
         run: scripts/ci_image_build.sh "${{ matrix.image }}"
+      - name: Resolve image tags
+        id: tags
+        run: |
+          set -euo pipefail
+          tags="$(scripts/ci_image_tags.sh "${{ matrix.image }}")"
+          {
+            echo "tags<<EOF"
+            printf '%s\n' "${tags}"
+            echo "EOF"
+          } >> "${GITHUB_OUTPUT}"
+          printf '%s\n' "${tags}"
       - name: Free disk for the PX4 compile
         if: matrix.image == 'px4_sitl'
         run: |
@@ -135,71 +148,7 @@ jobs:
           load: ${{ github.ref != 'refs/heads/master' && github.ref != 'refs/heads/main' }}
           provenance: false
           sbom: false
-          tags: ${{ env.IMAGE_REGISTRY }}/${{ matrix.image }}:${{ github.sha }}
+          tags: ${{ steps.tags.outputs.tags }}
           build-args: ${{ steps.image.outputs.build_args }}
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: type=gha,scope=${{ matrix.image }},mode=max,ignore-error=true
-
-  e2e:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    continue-on-error: true
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-      - name: Pad flight (blocked until Unity can start and reset without the GUI)
-        run: scripts/ci_live_blocked.sh e2e
-
-  e2e-rl:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    continue-on-error: true
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-      - name: RL pad flight (blocked until Unity can start and reset without the GUI)
-        run: scripts/ci_live_blocked.sh e2e-rl
-
-  autotune:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    continue-on-error: true
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-      - name: Live Autotune (blocked until pad scenario and non-GUI start exist)
-        run: scripts/ci_live_blocked.sh autotune
-
-  retain:
-    needs: e2e
-    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    continue-on-error: true
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-      - name: GHCR retain after green e2e
-        env:
-          PYTHONPATH: .
-        run: python3 scripts/ghcr_retain.py

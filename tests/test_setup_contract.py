@@ -33,11 +33,24 @@ def test_ci_unit_installs_udacidrone() -> None:
     assert "autotune-dry" in text or "dry autotune" in text.lower() or "ci_dry_autotune" in text
 
 
-def test_live_jobs_are_non_gating() -> None:
+def test_ci_keeps_non_gui_jobs_only() -> None:
     text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-    for job in ("e2e:", "e2e-rl:", "autotune:", "retain:"):
+    for job in ("lint:", "unit:", "autotune-dry:", "build:"):
         assert job in text
-    assert text.count("continue-on-error: true") >= 3
+    for job in ("\n  e2e:", "\n  e2e-rl:", "\n  autotune:", "\n  retain:"):
+        assert job not in text
+    assert "continue-on-error: true" not in text
+    assert "ci_live_blocked.sh" not in text
+    assert "ghcr_retain.py" not in text
+
+
+def test_ci_keeps_full_commit_image_tag() -> None:
+    text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    assert "scripts/ci_image_tags.sh" in text
+    tags = (ROOT / "scripts/ci_image_tags.sh").read_text(encoding="utf-8")
+    assert 'add_tag "${sha}"' in tags
+    assert 'add_tag "${short}"' in tags
+    assert 'add_tag "latest"' in tags
 
 
 def test_px4_image_uses_custom_airframe_not_22001() -> None:

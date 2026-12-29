@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Live e2e / autotune / retain helper. The current Unity player cannot start
-# or reset the pad scenario without the GUI, so this reports BLOCKED and
-# exits non-zero. It never claims a flight passed.
+# Local live-flight helper. CI does not run GUI flight jobs. The current
+# Unity player cannot start or reset the pad scenario without the GUI, so
+# this reports BLOCKED and exits non-zero. It never claims a flight passed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 job="${1:-live}"
