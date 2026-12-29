@@ -23,6 +23,7 @@ Read `docs/` first. Start at [docs/README.md](docs/README.md). Then read the gui
 - A PX4 HIL bridge lives in `sim_bridge/`. Read [docs/bridge.md](docs/bridge.md) before changing it.
 - Do not connect PX4 unless asked. Do not start PX4 SITL or retarget student commands to PX4 offboard setpoints on your own.
 - A pad landing flight is still blocked: the closed player has scenarios 0–13 only.
+- To connect the RL landing service, follow [docs/rl-service.md](docs/rl-service.md) and [.cursor/rules/rl-service-connect.mdc](.cursor/rules/rl-service-connect.mdc). The RL service joins through `px4_sitl`, `micro_xrce_agent`, `sim_bridge`, and `fcnd_sim`. `sim_bridge` stays the only PX4-Unity link.
 
 ## CI and Docker
 

@@ -11,7 +11,8 @@ Short guides for agents working in this repository. Read these before changing c
 | [out-of-scope.md](out-of-scope.md) | New Unity scenarios, pad landing, and other work this repo cannot do |
 | [graphify.md](graphify.md) | When to run Graphify, where the graph lives, and the LLM-key split |
 | [bridge.md](bridge.md) | PX4 HIL bridge, Docker, CI, and what is still blocked |
+| [rl-service.md](rl-service.md) | How the RL landing service connects through PX4, XRCE, the bridge, and Unity |
 
-Agent rules: [../AGENTS.md](../AGENTS.md) and [../.cursor/rules/fcnd-fixedwing.mdc](../.cursor/rules/fcnd-fixedwing.mdc).
+Agent rules: [../AGENTS.md](../AGENTS.md), [../.cursor/rules/fcnd-fixedwing.mdc](../.cursor/rules/fcnd-fixedwing.mdc), and [../.cursor/rules/rl-service-connect.mdc](../.cursor/rules/rl-service-connect.mdc).
 
 The original Udacity lab text is still [../README.md](../README.md). These guides do not replace it.

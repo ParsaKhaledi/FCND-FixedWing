@@ -16,6 +16,8 @@ Unity plane sub-modes (`SUB_MODE_MANUAL/LONGITUDE/LATERAL/STABILIZED` and VTOL 9
 
 The HIL bridge in `sim_bridge/` sits between PX4 and Unity. See [bridge.md](bridge.md). Do not start PX4 SITL unless asked.
 
+The RL landing service is not defined in this Compose file. How it would join through the existing PX4, XRCE, bridge, and Unity services is in [rl-service.md](rl-service.md). Unity 0.2.1 still cannot run that pad landing or reset.
+
 ## Unity scenarios the player does not have
 
 The closed Unity player offers scenarios 0–13. This repo has no Unity project, scene files, or simulator binary.
@@ -38,7 +40,7 @@ Scenario 13 flying-car callbacks are `pass`. VTOL helpers in `plane_drone.py` st
 
 ## Live flight CI
 
-CI and Docker are in this repo. Gating jobs are `lint`, `unit`, `build`, and dry autotune. Live `e2e`, `e2e-rl`, `retain`, and live autotune cannot gate while Unity start stays GUI-only and no pad scenario exists.
+CI and Docker are in this repo. Gating jobs are `lint`, `unit`, `build`, and dry autotune. Live `e2e`, `e2e-rl`, `retain`, and live autotune cannot gate while Unity start stays GUI-only and no pad scenario exists. `e2e-rl` is the RL pad flight job; it reports the same Unity block. See [rl-service.md](rl-service.md).
 
 ## Other non-goals unless asked
 

@@ -44,4 +44,4 @@ The fixed-wing path has **one throttle** in `[0, 1]`, plus aileron, elevator, an
 
 Airborne scenarios use airspeed **41 m/s** and altitude **450 m**. Controllers use `altitude = -local_position[2]` (positive up). Local NED origin for scenarios 2–12 is the scenario start.
 
-See [how-to-run.md](how-to-run.md), [inputs-and-outputs.md](inputs-and-outputs.md), [scenarios.md](scenarios.md), [bridge.md](bridge.md), and [out-of-scope.md](out-of-scope.md).
+See [how-to-run.md](how-to-run.md), [inputs-and-outputs.md](inputs-and-outputs.md), [scenarios.md](scenarios.md), [bridge.md](bridge.md), [rl-service.md](rl-service.md), and [out-of-scope.md](out-of-scope.md).

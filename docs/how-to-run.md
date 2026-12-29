@@ -60,4 +60,4 @@ Filling `plane_control.py` is required before scenarios 2–12 can pass. With th
 
 Unity grades the flight from its true aircraft state. Async MAVLink means repeat runs can differ.
 
-The student controller is not the PX4 path. For the HIL bridge, Docker, and CI, see [bridge.md](bridge.md). Pad landing is still blocked; see [out-of-scope.md](out-of-scope.md).
+The student controller is not the PX4 path. For the HIL bridge, Docker, and CI, see [bridge.md](bridge.md). To connect the RL landing service, see [rl-service.md](rl-service.md). Pad landing is still blocked; see [out-of-scope.md](out-of-scope.md).

@@ -58,6 +58,8 @@ passed.
 
 This repository cannot add a Unity scenario.
 
+The RL landing service is not in this Compose file. Connection through `px4_sitl`, `micro_xrce_agent`, `sim_bridge`, and `fcnd_sim` is in [rl-service.md](rl-service.md).
+
 ## CI
 
 | Job | Gates? |
