@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Keep GHCR image builds.
 
-GitHub Container Registry storage is currently free, so this job does not
-delete or prune packages. Live e2e is still blocked, and the job stays
-non-gating.
+GitHub Container Registry storage is currently free, so this helper does
+not delete or prune packages. CI does not run a retain job.
 """
 
 from __future__ import annotations

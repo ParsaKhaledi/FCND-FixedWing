@@ -10,20 +10,14 @@ Workflow `.github/workflows/ci.yml` runs on push to `master` or `main`, on pull 
 | `unit` | yes | Udacidrone install, then `scripts/ci_unit.sh` |
 | `autotune-dry` | yes | `scripts/ci_dry_autotune.sh` |
 | `build` | yes | Builds `px4_sitl`, `micro_xrce_agent`, `sim_bridge`, `fcnd_sim`, `ros_apps` |
-| `e2e` | no | `scripts/ci_live_blocked.sh e2e` |
-| `e2e-rl` | no | `scripts/ci_live_blocked.sh e2e-rl` |
-| `autotune` | no | `scripts/ci_live_blocked.sh autotune` |
-| `retain` | no | `python3 scripts/ghcr_retain.py` after `e2e`, on master or main |
 
-Live jobs set `continue-on-error: true`. They report the Unity block. They do not claim a flight passed.
+CI runs those non-GUI checks only. GUI flight jobs are not in the workflow while Unity start stays GUI-only. A skipped flight is not a passed flight.
 
 `build` needs `lint`, `unit`, and `autotune-dry`. Pull requests load images locally. Master and main push to GHCR.
 
 ## Image tags
 
-On `master` at `ca0ead9`, the build job tags `${IMAGE_REGISTRY}/${image}:${github.sha}`.
-
-On `cursor/fcnd-landing-mission`, `scripts/ci_image_tags.sh` prints the full hash and the 7-character short hash. A master or main push also gets `latest`. Git tags that point at HEAD are added. The retain job no longer requests `packages: write` and does not delete images.
+`scripts/ci_image_tags.sh` prints the full hash and the 7-character short hash. A master or main push also gets `latest`. Git tags that point at HEAD are added. CI does not delete images.
 
 ## Lint contents
 
@@ -35,23 +29,9 @@ On `cursor/fcnd-landing-mission`, `scripts/ci_image_tags.sh` prints the full has
 - `shellcheck` on `scripts` and `docker` shell files
 - `hadolint` on Dockerfiles when `hadolint` is installed
 
-## Unit tests on master
+## Unit tests
 
-`tests/` on `master` contains:
-
-- `test_actuators.py`
-- `test_autotune.py`
-- `test_capability.py`
-- `test_clock.py`
-- `test_control_owner.py`
-- `test_reset.py`
-- `test_scenario_wiring.py`
-- `test_sensors.py`
-- `test_setup_contract.py`
-
-Host run on this checkout: 47 passed.
-
-`cursor/fcnd-landing-mission` adds `tests/test_image_tags.py` and extra setup-contract checks.
+`tests/` contains the bridge, wiring, setup-contract, and image-tag tests. Run them with `scripts/ci_unit.sh`.
 
 ## Other workflow
 
@@ -64,7 +44,6 @@ scripts/ci_lint.sh
 scripts/ci_unit.sh
 scripts/ci_dry_autotune.sh
 scripts/ci_build.sh
-scripts/ci_live_blocked.sh e2e
 ```
 
-`scripts/ci_build.sh` needs Docker. Live blocked scripts need Python and `sim_bridge`. They exit 2.
+`scripts/ci_build.sh` needs Docker. `scripts/ci_live_blocked.sh` is a local helper. It needs Python and `sim_bridge`, records `flight=skipped`, and exits 2.

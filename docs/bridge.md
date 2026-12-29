@@ -71,9 +71,8 @@ Every stack image has a Compose `image:` name and a `build:` block. Compose can 
 
 Release 0.2.1 has scenarios 0 through 13. There is no pad spawn, no pad reset,
 and no documented non-GUI **Run Python code**. The reset hook on TCP 4599
-answers `BLOCKED`. Live CI jobs `e2e`, `e2e-rl`, `autotune`, and `retain`
-are `continue-on-error` and report that block. They do not claim a flight
-passed.
+answers `BLOCKED`. CI runs the non-GUI checks only. GUI flight jobs are
+not in the workflow. A skipped flight is not a passed flight.
 
 This repository cannot add a Unity scenario. See [landing.md](landing.md).
 
@@ -85,14 +84,10 @@ This repository cannot add a Unity scenario. See [landing.md](landing.md).
 | `unit` | yes |
 | `autotune-dry` | yes |
 | `build` | yes |
-| `e2e` | no |
-| `e2e-rl` | no |
-| `autotune` | no |
-| `retain` | no |
 
 Master builds push each image to `ghcr.io/parsakhaledi` with the full
 commit hash and the 7-character short hash. The newest master push also
 gets `latest`. If that commit has a git tag, the image gets that tag too.
-The retain job does not delete old image builds. GHCR container storage is
+CI does not delete old image builds. GHCR container storage is
 currently free. See
 [GitHub Packages billing](https://docs.github.com/en/billing/concepts/product-billing/github-packages).

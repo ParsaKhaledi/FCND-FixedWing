@@ -38,7 +38,7 @@ Compose cannot start Gazebo. PX4 uses `simulator_mavlink` and airframe 22010. Th
 
 ## CI and Graphify
 
-Live `e2e`, `e2e-rl`, `autotune`, and `retain` cannot gate while Unity start stays GUI-only and no pad scenario exists.
+GUI flight jobs are not in CI while Unity start stays GUI-only and no pad scenario exists.
 
 Graphify `--code-only` cannot extract `README.md` scenario text or `Diagrams/` topology. A full extract of those files needs an LLM key. The code graph does not replace reading `docs/` or this handbook.
 

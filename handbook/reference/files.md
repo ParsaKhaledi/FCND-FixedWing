@@ -25,7 +25,7 @@ Class chain: `FixedWingProject` inherits `Udaciplane`, which inherits Udacidrone
 | `.cursor/rules/fcnd-fixedwing.mdc` | Always-applied workspace rule |
 | `handbook/` | This complete handbook |
 
-On `cursor/fcnd-landing-mission`, `docs/` also contains `compose.md` and `landing.md`.
+`docs/` also contains `compose.md` and `landing.md`.
 
 ## PX4 HIL stack
 
@@ -48,22 +48,22 @@ On `cursor/fcnd-landing-mission`, `docs/` also contains `compose.md` and `landin
 
 | Path | Role |
 | --- | --- |
-| `.github/workflows/ci.yml` | Gated lint, unit, build, dry autotune. Live jobs non-gating |
+| `.github/workflows/ci.yml` | Gated lint, unit, build, dry autotune. No GUI flight jobs |
 | `.github/workflows/manual.yml` | Udacity Jira ticket on pull request |
 | `scripts/install_udacidrone.sh` | Udacidrone install for Python 3.12 |
 | `scripts/ci_lint.sh` | Ruff, py_compile, shellcheck, optional hadolint |
 | `scripts/ci_unit.sh` | `pytest tests` |
 | `scripts/ci_build.sh` | `docker compose --profile cpu build` |
 | `scripts/ci_dry_autotune.sh` | Dry autotune merge. No SITL |
-| `scripts/ci_live_blocked.sh` | Live job helper. Records `flight=skipped` |
+| `scripts/ci_live_blocked.sh` | Local live-flight helper. Records `flight=skipped` |
 | `scripts/ci_live_autotune.py` | Live autotune command used by `fw_autotune` |
-| `scripts/ghcr_retain.py` | Retain job. Skips while live flight is blocked |
+| `scripts/ghcr_retain.py` | Local helper. Keeps GHCR images and does not delete packages |
 | `scripts/apply_fcnd_unity_patches.sh` | Applies Unity sidecar patches |
 | `scripts/ci_image_build.sh` | Resolves Dockerfile and build args for CI |
 | `tests/` | Unit tests for the bridge, wiring, and setup contract |
 | `pyproject.toml` | Python 3.12, Ruff, pytest |
 
-On `cursor/fcnd-landing-mission`, `scripts/ci_image_tags.sh` and `tests/test_image_tags.py` also exist.
+`scripts/ci_image_tags.sh` and `tests/test_image_tags.py` define the GHCR tag rules.
 
 ## Graphify
 
@@ -71,6 +71,6 @@ On `cursor/fcnd-landing-mission`, `scripts/ci_image_tags.sh` and `tests/test_ima
 | --- | --- |
 | `GRAPHIFY.md` | Short rebuild note |
 | `docs/graphify.md` | When to run Graphify and where output lives |
-| `graphify-out/` | Graph files |
+| `docs/graphify-out/` | Graph files |
 
 See [graphify.md](graphify.md) for node counts on this checkout.

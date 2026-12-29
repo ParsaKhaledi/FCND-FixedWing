@@ -14,7 +14,7 @@ These pages explain how the pieces fit and why the limits exist.
 | [explanation/two-run-paths.md](explanation/two-run-paths.md) | Student Python versus PX4 HIL |
 | [explanation/pad-landing-blocked.md](explanation/pad-landing-blocked.md) | Why pad landing and reset stay blocked on player 0.2.1 |
 | [explanation/what-this-repo-cannot-do.md](explanation/what-this-repo-cannot-do.md) | Work this repository cannot perform |
-| [explanation/master-and-landing-mission.md](explanation/master-and-landing-mission.md) | What `master` has, and what `cursor/fcnd-landing-mission` adds |
+| [explanation/master-and-landing-mission.md](explanation/master-and-landing-mission.md) | What `master` had, and what the v0.1.0 merge adds |
 
 ## How-to
 

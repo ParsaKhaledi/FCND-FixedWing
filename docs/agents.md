@@ -7,7 +7,7 @@ Read this page before you change code, launch the simulator, or connect PX4. Sta
 1. Read [README.md](README.md).
 2. Read the guide that matches the task.
 3. Read [../README.md](../README.md) for Udacity scenario gates and keyboard maps.
-4. Query `graphify-out/graph.json` when you need the control-wiring map. If that file is missing, rebuild it. Do not invent graph contents.
+4. Query `docs/graphify-out/graph.json` when you need the control-wiring map. If that file is missing, rebuild it. Do not invent graph contents.
 
 ## Keep the vehicle a fixed wing
 
@@ -70,22 +70,23 @@ Do not launch Unity, fly, or change the Unity scenario unless the task asks.
 
 ## Graphify
 
-The graph lives in `graphify-out/`. The rule is in [graphify.md](graphify.md).
+The graph lives in `docs/graphify-out/`. The rule is in [graphify-rule.md](graphify-rule.md) and [graphify.md](graphify.md).
 
-Run Graphify when you need the control-wiring map, after Python control files change, or when `graphify-out/` is missing or stale.
+Run Graphify when you need the control-wiring map, after Python control files change, or when `docs/graphify-out/` is missing or stale.
 
 Code-only rebuild, no LLM key:
 
 ```bash
+export GRAPHIFY_OUT=docs/graphify-out
 graphify extract . --code-only
-graphify cluster-only . --no-label
+graphify cluster-only . --no-label --graph docs/graphify-out/graph.json
 ```
 
 A full extract of `README.md` and `Diagrams/` needs an LLM key. Without a key, use `--code-only` plus `docs/`, `handbook/`, and `README.md`.
 
 A docs-only change does not require a rebuild. Graphify does not replace reading `docs/`.
 
-On `master` at `ca0ead9`, `GRAPH_REPORT.md` lists 553 nodes, 988 edges, and 36 communities, built from commit `9a59935b`. Confirm counts in `graphify-out/` on your checkout. Do not copy stale counts after a rebuild.
+Confirm counts in `docs/graphify-out/GRAPH_REPORT.md` on your checkout. Do not copy stale counts after a rebuild.
 
 ## Student loops
 
@@ -106,7 +107,7 @@ When Unity cannot run, a test is every check that host can run:
 
 A Unity flight is a test only when the player is on that host and the task asks you to fly. If you skip the flight, say so in the commit, pull request, or handoff. Do not treat a skipped flight as a passed flight.
 
-Live CI jobs `e2e`, `e2e-rl`, `autotune`, and `retain` stay non-gating. `scripts/ci_live_blocked.sh` records `flight=skipped`.
+CI runs `lint`, `unit`, `autotune-dry`, and `build`. GUI flight jobs are not in the workflow. `scripts/ci_live_blocked.sh` is a local helper that records `flight=skipped`.
 
 ## Out of scope unless asked
 

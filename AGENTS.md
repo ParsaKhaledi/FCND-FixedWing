@@ -28,7 +28,7 @@ Read `docs/` first. Start at [docs/README.md](docs/README.md). Then read the gui
 ## CI and Docker
 
 - CI and Docker match `px4-fixwing-autoland`: `lint`, `unit`, `build`, dry autotune, Compose images, plus `.github/workflows/manual.yml`.
-- Live `e2e`, `e2e-rl`, `retain`, and live autotune stay non-gating until Unity can start and reset a pad scenario without the GUI.
+- CI runs those non-GUI checks only. GUI flight jobs are not in the workflow while Unity start stays GUI-only.
 - Do not add extra Compose, Dockerfiles, or landing-stack CI unless asked.
 
 ## Graphify

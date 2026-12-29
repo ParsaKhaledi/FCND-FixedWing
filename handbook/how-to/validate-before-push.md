@@ -54,7 +54,7 @@ scripts/ci_dry_autotune.sh
 scripts/ci_build.sh
 ```
 
-3. Do not treat a live `e2e` skip as a pass.
+3. Do not treat a skipped flight as a pass. GUI flight jobs are not in CI. A local probe can still record the Unity block:
 
 ```bash
 scripts/ci_live_blocked.sh e2e

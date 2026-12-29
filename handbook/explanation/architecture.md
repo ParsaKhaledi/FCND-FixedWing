@@ -42,6 +42,6 @@ The fixed-wing path has one throttle in `[0, 1]`. Aileron, elevator, and rudder 
 
 ## Runtime limits that shape the design
 
-Player 0.2.1 has scenarios 0 through 13. None of those items is a fixed-wing pad start. Reset is a Unity GUI action. TCP 5760 opens after **Run Python code**. The reset hook on TCP 4599 answers `BLOCKED`. Live CI jobs stay non-gating for that reason.
+Player 0.2.1 has scenarios 0 through 13. None of those items is a fixed-wing pad start. Reset is a Unity GUI action. TCP 5760 opens after **Run Python code**. The reset hook on TCP 4599 answers `BLOCKED`. GUI flight jobs are not in CI for that reason.
 
 See [two-run-paths.md](two-run-paths.md), [pad-landing-blocked.md](pad-landing-blocked.md), and [../reference/sim-bridge.md](../reference/sim-bridge.md).

@@ -45,6 +45,6 @@ Airborne Unity origins must not be treated as pad home. Scenario 12 starts near 
 
 ## CI consequence
 
-Gating jobs are `lint`, `unit`, `build`, and dry autotune. Live jobs `e2e`, `e2e-rl`, `autotune`, and `retain` use `continue-on-error`. `scripts/ci_live_blocked.sh` records `flight=skipped` and exits 2. A skipped flight is not a passed flight.
+Gating jobs are `lint`, `unit`, `build`, and dry autotune. GUI flight jobs are not in CI. `scripts/ci_live_blocked.sh` is a local helper that records `flight=skipped` and exits 2. A skipped flight is not a passed flight.
 
 See [what-this-repo-cannot-do.md](what-this-repo-cannot-do.md) and [../reference/unity-player.md](../reference/unity-player.md).

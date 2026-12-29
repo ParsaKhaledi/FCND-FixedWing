@@ -11,7 +11,7 @@ Read `docs/` first, starting at `docs/README.md`. Follow `docs/agents.md` and `A
 - Do not connect PX4 unless asked. The student controller keeps `PX4=False`. The HIL bridge is in `sim_bridge/` and is the only link between PX4 and Unity. See `docs/bridge.md`. Compose must build or pull every stack image. See `docs/compose.md`.
 - Fixed-wing uses one throttle in `[0, 1]`.
 - Student loops in `plane_control.py` may still be stubs that return zero.
-- CI and Docker are in this repo (`lint`, `unit`, `build`, dry autotune, Compose). Live flight jobs stay non-gating while Unity start is GUI-only.
+- CI and Docker are in this repo (`lint`, `unit`, `build`, dry autotune, Compose). GUI flight jobs are not in CI while Unity start is GUI-only.
 - Graphify: follow `docs/graphify-rule.md`. Run it when you need the control-wiring map, after Python control files change, or when `docs/graphify-out/` is missing or stale. The graph lives in `docs/graphify-out/`. Set `GRAPHIFY_OUT=docs/graphify-out`. Code-only extract needs no LLM key. A full extract of `README.md` and `Diagrams/` needs an LLM key. See `docs/graphify.md`.
 - Before push, validate the change by testing it on your own accessible host, and only then push. When Unity cannot run, a test is the checks that host can run (syntax/import of changed Python, unit tests if present, docs/rules consistency, Graphify rebuild if control files changed). If a flight test is skipped, state that. Do not treat a skipped flight as a passed flight.
 - Do not change the Unity scenario or fly unless the task asks.

@@ -97,13 +97,12 @@ def test_git_tag_on_commit_is_an_image_tag(tmp_path: Path) -> None:
     assert "ghcr.io/parsakhaledi/fcnd_sim:v0.2.1" in tags
 
 
-def test_ci_build_uses_resolved_tags_and_retain_does_not_delete() -> None:
+def test_ci_build_uses_resolved_tags_and_does_not_delete_images() -> None:
     workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     retain = (ROOT / "scripts/ghcr_retain.py").read_text(encoding="utf-8")
     assert "scripts/ci_image_tags.sh" in workflow
     assert "steps.tags.outputs.tags" in workflow
     assert "packages: write" in workflow
-    retain_job = workflow.split("retain:", 1)[1]
-    assert "packages: write" not in retain_job
+    assert "\n  retain:" not in workflow
     assert "delete" not in retain.lower() or "does not" in retain.lower()
     assert "no packages are deleted" in retain

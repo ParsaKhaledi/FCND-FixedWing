@@ -38,7 +38,7 @@ Scenario 13 flying-car callbacks are `pass`. VTOL helpers in `plane_drone.py` st
 
 ## Live flight CI
 
-CI and Docker are in this repo. Gating jobs are `lint`, `unit`, `build`, and dry autotune. Live `e2e`, `e2e-rl`, `retain`, and live autotune cannot gate while Unity start stays GUI-only and no pad scenario exists.
+CI and Docker are in this repo. Gating jobs are `lint`, `unit`, `build`, and dry autotune. GUI flight jobs are not in CI while Unity start stays GUI-only and no pad scenario exists.
 
 ## Other non-goals unless asked
 
