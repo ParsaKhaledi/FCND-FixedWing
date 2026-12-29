@@ -1,6 +1,6 @@
 # Inputs and outputs
 
-The student controller talks to Unity through Udacidrone. The PX4 HIL path is in `sim_bridge/` and is documented in [bridge.md](bridge.md).
+The student controller talks to Unity through Udacidrone. The PX4 HIL path uses `sim_bridge/` as the only link between PX4 and Unity. See [bridge.md](bridge.md).
 
 ## Telemetry in
 

@@ -45,4 +45,4 @@ Reset today is GUI-only: pick the scenario again, or retry from the result windo
 
 Python can later add an enum value and callbacks. Next unused integer after 13 is 14, but Unity must publish that same integer and spawn the matching world. From this repo alone, Unity cannot be given a new menu item, start pose, runway, or success gate.
 
-Do not invent a pad, runway, landing, or PX4 scenario that the closed player does not have. See [out-of-scope.md](out-of-scope.md).
+Do not invent a pad, runway, landing, or PX4 scenario that the closed player does not have. Scenario 13 is the flying-car VTOL task. It is not a fixed-wing pad landing. See [landing.md](landing.md) and [out-of-scope.md](out-of-scope.md).

@@ -831,4 +831,4 @@ If this is the case here are some tips to help get a consistent result:
 
 ## Graphify knowledge graph ##
 
-A Graphify map of the Python control code lives in `graphify-out/`. Open `graphify-out/graph.html` in a browser, or read `graphify-out/GRAPH_REPORT.md`. Rebuild steps are in `GRAPHIFY.md`.
+A Graphify map of the Python control code lives in `docs/graphify-out/`. Open `docs/graphify-out/graph.html` in a browser, or read `docs/graphify-out/GRAPH_REPORT.md`. The agent rule is `docs/graphify-rule.md`. Rebuild steps are in `GRAPHIFY.md`.

@@ -14,7 +14,7 @@ Do not set `PX4=True` or change student command helpers to PX4 offboard setpoint
 
 Unity plane sub-modes (`SUB_MODE_MANUAL/LONGITUDE/LATERAL/STABILIZED` and VTOL 9/10) are a Unity/Udacidrone convention. PX4 will not interpret them.
 
-The HIL bridge in `sim_bridge/` sits between PX4 and Unity. See [bridge.md](bridge.md). Do not start PX4 SITL unless asked.
+The HIL bridge in `sim_bridge/` is the only link between PX4 and Unity. See [bridge.md](bridge.md). Do not start PX4 SITL unless asked.
 
 ## Unity scenarios the player does not have
 
@@ -28,7 +28,7 @@ Do not invent:
 - A runway about 1743 m east
 - A MAVLink or headless reset onto a pad
 
-Python cannot spawn the aircraft, draw a runway, detect wheels-on-ground, or show a new menu item. Downloading the existing release binary still only offers 0–13. The bridge reset hook answers `BLOCKED` until a player can respawn on the pad.
+Python cannot spawn the aircraft, draw a runway, detect wheels-on-ground, or show a new menu item. Downloading the existing release binary still offers 0 through 13. The bridge reset hook answers `BLOCKED` until a player can respawn on the pad. See [landing.md](landing.md).
 
 ## Student loops and flying-car
 
