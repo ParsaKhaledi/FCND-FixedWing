@@ -78,7 +78,7 @@ Do not start landing airframe `4003` or Gazebo `gz_rc_cessna` on this stack.
 
 Release 0.2.1 has scenarios 0–13 only. There is no pad spawn, no pad reset, and no documented non-GUI **Run Python code**. A live RL pad landing cannot run on this player. See [out-of-scope.md](out-of-scope.md) and [scenarios.md](scenarios.md).
 
-CI job `e2e-rl` runs `scripts/ci_live_blocked.sh e2e-rl`. That script prints `BLOCKED`, records `flight=skipped`, and exits 2. A skipped flight is not a passed flight.
+CI runs the non-GUI checks only: `lint`, `unit`, `autotune-dry`, and `build`. GUI flight jobs are not in the workflow. `scripts/ci_live_blocked.sh` is a local helper that prints `BLOCKED`, records `flight=skipped`, and exits 2. A skipped flight is not a passed flight.
 
 `python3 -m sim_bridge --probe-capability` is the host check for that block.
 
