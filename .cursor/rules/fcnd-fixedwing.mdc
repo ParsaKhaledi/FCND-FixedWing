@@ -5,7 +5,7 @@ alwaysApply: true
 
 # FCND-FixedWing
 
-Read `docs/` first, starting at `docs/README.md`. Follow `AGENTS.md`.
+Read `docs/` first, starting at `docs/README.md`. Follow `docs/agents.md` and `AGENTS.md`.
 
 - Do not invent Unity scenarios the closed player does not have. The player offers scenarios 0–13 only.
 - Do not connect PX4 unless asked. The student controller keeps `PX4=False`. The HIL bridge is in `sim_bridge/`; see `docs/bridge.md`.

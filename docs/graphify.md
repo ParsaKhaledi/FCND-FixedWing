@@ -2,9 +2,9 @@
 
 Graphify is the codebase knowledge-graph CLI for this project. The PyPI package is [`graphifyy`](https://pypi.org/project/graphifyy/) (two y’s). The command is `graphify`.
 
-The graph lives in **`graphify-out/`**.
+The graph lives in **`graphify-out/`**, a folder inside this repository.
 
-This repository includes a code-only graph under `graphify-out/`. If `graphify-out/graph.json` is missing or stale after Python control files change, rebuild it. Do not invent graph contents.
+This repository includes a code-only graph under `graphify-out/`. If `graphify-out/graph.json` is missing or stale after Python control files change, rebuild it. Do not invent graph contents. A docs-only change does not require a rebuild.
 
 ## When to run it
 
@@ -63,3 +63,20 @@ graphify explain "Udaciplane"
 God nodes on the code graph are `Udaciplane`, `LateralAutoPilot`, `FixedWingProject`, and `LongitudinalAutoPilot`. GitHub workflow YAML keys can also rank high because that file is small. Treat those YAML nodes as tooling, not flight control.
 
 Call edges from callbacks into autopilot methods may be marked INFERRED. Confirm against the Python source.
+
+## Output on this checkout
+
+These counts come from `graphify-out/GRAPH_REPORT.md` on `master` at `ca0ead9`. Re-read that report after a rebuild. Do not copy these numbers if the report has changed.
+
+| Field | Value |
+| --- | --- |
+| Nodes | 553 |
+| Edges | 988 |
+| Communities | 36 |
+| Built from commit | `9a59935b` |
+
+`graph.json` exists on this checkout. `graph.html` loads vis-network from a CDN.
+
+On branch `cursor/fcnd-landing-mission`, the rebuilt report lists 568 nodes, 1007 edges, and 39 communities, built from commit `143e69bc`.
+
+Agent working rules, including this Graphify rule, are in [agents.md](agents.md).
