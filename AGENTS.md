@@ -1,6 +1,6 @@
 # Agent rules for FCND-FixedWing
 
-Read `docs/` first. Start at [docs/README.md](docs/README.md). Then read the guide that matches the task. The Udacity lab text is [README.md](README.md).
+Read `docs/` first. Start at [docs/README.md](docs/README.md). Then read the guide that matches the task. How an agent works here is [docs/agents.md](docs/agents.md). The complete handbook is [handbook/README.md](handbook/README.md). The Udacity lab text is [README.md](README.md).
 
 ## How to use this project
 

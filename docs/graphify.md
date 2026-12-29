@@ -66,3 +66,18 @@ graphify explain "Udaciplane" --graph docs/graphify-out/graph.json
 God nodes on the code graph are `Udaciplane`, `LateralAutoPilot`, `FixedWingProject`, and `LongitudinalAutoPilot`. GitHub workflow YAML keys can also rank high because that file is small. Treat those YAML nodes as tooling, not flight control.
 
 Call edges from callbacks into autopilot methods may be marked INFERRED. Confirm against the Python source.
+
+## Output on this checkout
+
+These counts come from `docs/graphify-out/GRAPH_REPORT.md`. Re-read that report after a rebuild. Do not copy these numbers if the report has changed.
+
+| Field | Value |
+| --- | --- |
+| Nodes | 569 |
+| Edges | 1007 |
+| Communities | 39 |
+| Built from commit | `a602cdab` |
+
+`graph.json` exists on this checkout. `graph.html` loads vis-network from a CDN.
+
+Agent working rules, including this Graphify rule, are in [agents.md](agents.md).
