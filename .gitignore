@@ -17,9 +17,10 @@ TLog.txt
 gains_new.txt
 
 # Graphify local rebuild artifacts. Keep graph.json, GRAPH_REPORT.md,
-# graph.html, the call-flow HTML, and manifest.json with the project.
-graphify-out/cache/
-graphify-out/.graphify_*
+# graph.html, the call-flow HTML, and manifest.json in docs/graphify-out/.
+docs/graphify-out/cache/
+docs/graphify-out/.graphify_*
+/graphify-out/
 
 # Bridge, Docker, and CI
 artifacts/

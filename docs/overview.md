@@ -15,7 +15,8 @@ The Unity binary is **not** in this repository. Download it from [FCND-FixedWing
 | `README.md` | Setup, scenarios, success criteria, keyboard maps |
 | `Diagrams/` | Loop diagrams, tuning screenshots, 3D route plot |
 | `docs/` | Agent guides, including the PX4 bridge, Compose images, and pad landing |
-| `graphify-out/` | Graphify knowledge graph. Rebuild with `graphify extract . --code-only` |
+| `docs/graphify-rule.md` | Agent rule for Graphify runs and output location |
+| `docs/graphify-out/` | Graphify knowledge graph. Rebuild with `GRAPHIFY_OUT=docs/graphify-out graphify extract . --code-only` |
 | `sim_bridge/` | The only link between PX4 Simulator MAVLink and Unity |
 | `includes/px4_airframes/22010_mavlink_fcnd_plane` | PX4 fixed-wing airframe. One motor, aileron, elevator, rudder |
 | `docker/` and `compose.yaml` | Compose build or pull for every stack image |

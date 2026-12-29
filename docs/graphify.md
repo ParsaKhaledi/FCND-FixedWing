@@ -2,9 +2,11 @@
 
 Graphify is the codebase knowledge-graph CLI for this project. The PyPI package is [`graphifyy`](https://pypi.org/project/graphifyy/) (two y’s). The command is `graphify`.
 
-The graph lives in **`graphify-out/`**, a folder inside this repository.
+The agent rule is [graphify-rule.md](graphify-rule.md). The graph lives in **`docs/graphify-out/`**.
 
-This repository includes a code-only graph under `graphify-out/`. If `graphify-out/graph.json` is missing or stale after Python control files change, rebuild it. Do not invent graph contents. A docs-only change does not require a rebuild. Rebuild anyway when a task asks to update Graphify.
+This repository includes a code-only graph under `docs/graphify-out/`. If `docs/graphify-out/graph.json` is missing or stale after Python control files change, rebuild it. Do not invent graph contents. A docs-only change does not require a rebuild. Rebuild anyway when a task asks to update Graphify.
+
+Set `GRAPHIFY_OUT=docs/graphify-out` before Graphify commands. Query with `--graph docs/graphify-out/graph.json`.
 
 ## When to run it
 
@@ -14,7 +16,7 @@ Typical times:
 
 - After filling or changing `plane_control.py`, `fixed_wing_project.py`, or `plane_drone.py`
 - When tracing how attitude, velocity, or position callbacks reach elevator, aileron, rudder, or throttle commands
-- When `graphify-out/` is missing or stale relative to the Python files
+- When `docs/graphify-out/` is missing or stale relative to the Python files
 
 Do **not** run Graphify as a substitute for reading [overview.md](overview.md) and the other guides in `docs/`. Do not run it to invent Unity scenarios, connect PX4, or fly.
 
@@ -37,27 +39,28 @@ From the repository root:
 
 ```bash
 uv tool install graphifyy   # or: pip install graphifyy
+export GRAPHIFY_OUT=docs/graphify-out
 graphify extract . --code-only
-graphify cluster-only . --no-label
-graphify export html
-graphify export callflow-html
+graphify cluster-only . --no-label --graph docs/graphify-out/graph.json
+graphify export html --graph docs/graphify-out/graph.json
+graphify export callflow-html --graph docs/graphify-out/graph.json --output docs/graphify-out/FCND-FixedWing-callflow.html
 ```
 
 ## Where the graph lives
 
 | File | Role |
 | --- | --- |
-| `graphify-out/graph.json` | Queryable graph for `graphify query`, `path`, and `explain` |
-| `graphify-out/GRAPH_REPORT.md` | Hubs, communities, suggested questions |
-| `graphify-out/graph.html` | Interactive graph. Loads vis-network from a CDN |
-| `graphify-out/FCND-FixedWing-callflow.html` | Call-flow diagrams |
+| `docs/graphify-out/graph.json` | Queryable graph for `graphify query`, `path`, and `explain` |
+| `docs/graphify-out/GRAPH_REPORT.md` | Hubs, communities, suggested questions |
+| `docs/graphify-out/graph.html` | Interactive graph. Loads vis-network from a CDN |
+| `docs/graphify-out/FCND-FixedWing-callflow.html` | Call-flow diagrams |
 
 Query examples, after a graph exists:
 
 ```bash
-graphify query "How do attitude callbacks reach elevator and aileron commands?"
-graphify path "FixedWingProject" "cmd_controls"
-graphify explain "Udaciplane"
+graphify query "How do attitude callbacks reach elevator and aileron commands?" --graph docs/graphify-out/graph.json
+graphify path "FixedWingProject" "cmd_controls" --graph docs/graphify-out/graph.json
+graphify explain "Udaciplane" --graph docs/graphify-out/graph.json
 ```
 
 God nodes on the code graph are `Udaciplane`, `LateralAutoPilot`, `FixedWingProject`, and `LongitudinalAutoPilot`. GitHub workflow YAML keys can also rank high because that file is small. Treat those YAML nodes as tooling, not flight control.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FCND-FixedWing — Complete Call Flow &amp; Architecture Documentation</title>
+<title>docs — Complete Call Flow &amp; Architecture Documentation</title>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <style>
 :root {
@@ -59,8 +59,8 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
 <body>
 <div class="container">
 
-<h1>FCND-FixedWing — Complete Call Flow &amp; Architecture Documentation</h1>
-<p class="subtitle">Generated from graphify knowledge graph: 568 nodes, 1007 edges, 39 communities. Commit: 143e69b</p>
+<h1>docs — Complete Call Flow &amp; Architecture Documentation</h1>
+<p class="subtitle">Generated from graphify knowledge graph: 569 nodes, 1007 edges, 39 communities. Commit: a602cda</p>
 
 <div class="nav">
     <a href="#overview">Architecture Overview</a>
@@ -71,8 +71,8 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
     <a href="#serve-api">Serving API</a>
     <a href="#tests-fixtures">Tests &amp; Fixtures</a>
     <a href="#docker-composeyaml-px4">Docker Composeyaml Px4</a>
-    <a href="#sim-bridge-linkpy">Sim Bridge Linkpy</a>
     <a href="#github-workflows-ciyml">Github Workflows Ciyml</a>
+    <a href="#sim-bridge-unity">Sim Bridge Unity</a>
     <a href="#github-workflows-ciyml-99ac42">Github Workflows Ciyml</a>
     <a href="#docker-composeyaml-px4-ffaf2a">Docker Composeyaml Px4</a>
     <a href="#docker-composeyaml-depends">Docker Composeyaml Depends</a>
@@ -92,20 +92,20 @@ flowchart LR
     class BUILD_GRAPH_321CBB04 module;
     ANALYSIS_CLUSTERING_C79796DA("Analysis &amp; Clustering<br/><small>4 nodes</small>")
     class ANALYSIS_CLUSTERING_C79796DA module;
-    CLI_SKILLS_9964CBB8("CLI &amp; Skill Installers<br/><small>63 nodes</small>")
+    CLI_SKILLS_9964CBB8("CLI &amp; Skill Installers<br/><small>70 nodes</small>")
     class CLI_SKILLS_9964CBB8 module;
     INGEST_CACHE_UPDATE_FF457338("Ingestion &amp; Updates<br/><small>19 nodes</small>")
     class INGEST_CACHE_UPDATE_FF457338 module;
     SERVE_API_35EC8E86("Serving API<br/><small>25 nodes</small>")
     class SERVE_API_35EC8E86 module;
-    TESTS_FIXTURES_B84B1DCC("Tests &amp; Fixtures<br/><small>253 nodes</small>")
+    TESTS_FIXTURES_B84B1DCC("Tests &amp; Fixtures<br/><small>261 nodes</small>")
     class TESTS_FIXTURES_B84B1DCC module;
     DOCKER_COMPOSEYAML_PX4_1459DC5F("Docker Composeyaml Px4<br/><small>28 nodes</small>")
     class DOCKER_COMPOSEYAML_PX4_1459DC5F module;
-    SIM_BRIDGE_LINKPY_D1FFC340("Sim Bridge Linkpy<br/><small>26 nodes</small>")
-    class SIM_BRIDGE_LINKPY_D1FFC340 module;
     GITHUB_WORKFLOWS_CIYML_B0EF716A("Github Workflows Ciyml<br/><small>16 nodes</small>")
     class GITHUB_WORKFLOWS_CIYML_B0EF716A module;
+    SIM_BRIDGE_UNITY_266137D9("Sim Bridge Unity<br/><small>12 nodes</small>")
+    class SIM_BRIDGE_UNITY_266137D9 module;
     GITHUB_WORKFLOWS_CIYML_99AC42_E14CE447("Github Workflows Ciyml<br/><small>9 nodes</small>")
     class GITHUB_WORKFLOWS_CIYML_99AC42_E14CE447 module;
     DOCKER_COMPOSEYAML_PX4_FFAF2A_6CE2D069("Docker Composeyaml Px4<br/><small>8 nodes</small>")
@@ -118,14 +118,14 @@ flowchart LR
     class DOCKER_COMPOSEYAML_NETWORKS_5CDDB90A module;
     OTHER_D0941E68("Other<br/><small>61 nodes</small>")
     class OTHER_D0941E68 module;
-    SIM_BRIDGE_LINKPY_D1FFC340 -->|calls x20| TESTS_FIXTURES_B84B1DCC
-    TESTS_FIXTURES_B84B1DCC -->|method x13| SIM_BRIDGE_LINKPY_D1FFC340
     OTHER_D0941E68 -->|contains x12| GITHUB_WORKFLOWS_CIYML_B0EF716A
+    SIM_BRIDGE_UNITY_266137D9 -->|calls x9| TESTS_FIXTURES_B84B1DCC
     TESTS_FIXTURES_B84B1DCC -->|imports x9| CLI_SKILLS_9964CBB8
+    TESTS_FIXTURES_B84B1DCC -->|calls x8| SIM_BRIDGE_UNITY_266137D9
     GITHUB_WORKFLOWS_CIYML_99AC42_E14CE447 -->|contains x6| OTHER_D0941E68
     OTHER_D0941E68 -->|contains x6| GITHUB_WORKFLOWS_CIYML_2_E73FE373
     GITHUB_WORKFLOWS_CIYML_B0EF716A -->|contains x5| INGEST_CACHE_UPDATE_FF457338
-    CLI_SKILLS_9964CBB8 -->|calls x3| TESTS_FIXTURES_B84B1DCC
+    CLI_SKILLS_9964CBB8 -->|calls x4| TESTS_FIXTURES_B84B1DCC
     DOCKER_COMPOSEYAML_NETWORKS_5CDDB90A -->|contains x3| CLI_SKILLS_9964CBB8
     OTHER_D0941E68 -->|contains x3| INGEST_CACHE_UPDATE_FF457338
     GITHUB_WORKFLOWS_CIYML_99AC42_E14CE447 -->|contains x2| GITHUB_WORKFLOWS_CIYML_B0EF716A
@@ -146,7 +146,7 @@ flowchart LR
     <h4>Architecture Layers</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>Layer</th><th>Nodes</th><th>Communities</th></tr>
-      <tr><td>Graph Build</td><td>36</td><td><code>8, 13, 36</code></td></tr><tr><td>Analysis &amp; Clustering</td><td>4</td><td><code>32</code></td></tr><tr><td>CLI &amp; Skill Installers</td><td>63</td><td><code>2, 17, 22, 28</code></td></tr><tr><td>Ingestion &amp; Updates</td><td>19</td><td><code>10</code></td></tr><tr><td>Serving API</td><td>25</td><td><code>9</code></td></tr><tr><td>Tests &amp; Fixtures</td><td>253</td><td><code>0, 1, 3, 4, 5, 12, 15</code></td></tr><tr><td>Docker Composeyaml Px4</td><td>28</td><td><code>6</code></td></tr><tr><td>Sim Bridge Linkpy</td><td>26</td><td><code>7</code></td></tr><tr><td>Github Workflows Ciyml</td><td>16</td><td><code>11</code></td></tr><tr><td>Github Workflows Ciyml</td><td>9</td><td><code>14</code></td></tr><tr><td>Docker Composeyaml Px4</td><td>8</td><td><code>16</code></td></tr><tr><td>Docker Composeyaml Depends</td><td>7</td><td><code>18</code></td></tr><tr><td>Github Workflows Ciyml</td><td>7</td><td><code>19</code></td></tr><tr><td>Docker Composeyaml Networks</td><td>6</td><td><code>20</code></td></tr><tr><td>Other</td><td>61</td><td><code>21, 23, 24, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38</code></td></tr>
+      <tr><td>Graph Build</td><td>36</td><td><code>8, 13, 36</code></td></tr><tr><td>Analysis &amp; Clustering</td><td>4</td><td><code>32</code></td></tr><tr><td>CLI &amp; Skill Installers</td><td>70</td><td><code>2, 17, 22, 28</code></td></tr><tr><td>Ingestion &amp; Updates</td><td>19</td><td><code>10</code></td></tr><tr><td>Serving API</td><td>25</td><td><code>9</code></td></tr><tr><td>Tests &amp; Fixtures</td><td>261</td><td><code>0, 1, 3, 4, 5, 6, 15</code></td></tr><tr><td>Docker Composeyaml Px4</td><td>28</td><td><code>7</code></td></tr><tr><td>Github Workflows Ciyml</td><td>16</td><td><code>11</code></td></tr><tr><td>Sim Bridge Unity</td><td>12</td><td><code>12</code></td></tr><tr><td>Github Workflows Ciyml</td><td>9</td><td><code>14</code></td></tr><tr><td>Docker Composeyaml Px4</td><td>8</td><td><code>16</code></td></tr><tr><td>Docker Composeyaml Depends</td><td>7</td><td><code>18</code></td></tr><tr><td>Github Workflows Ciyml</td><td>7</td><td><code>19</code></td></tr><tr><td>Docker Composeyaml Networks</td><td>6</td><td><code>20</code></td></tr><tr><td>Other</td><td>61</td><td><code>21, 23, 24, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38</code></td></tr>
     </table>
   </div>
   <div class="card">
@@ -158,7 +158,7 @@ flowchart LR
   <div class="card">
     <h4>Graph Report Highlights</h4>
     <ul>
-      <li>568 nodes · 1007 edges · 39 communities (32 shown, 7 thin omitted)</li>
+      <li>569 nodes · 1007 edges · 39 communities (32 shown, 7 thin omitted)</li>
       <li>Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 87 edges (avg confidence: 0.87)</li>
       <li>Token cost: 0 input · 0 output</li>
       <li>1. `UnityState` - 28 edges</li>
@@ -597,12 +597,12 @@ flowchart LR
 
 <!-- ====== 4. CLI & Skill Installers ====== -->
 <h2 id="cli-skills">4. CLI &amp; Skill Installers</h2>
-<p>CLI &amp; Skill Installers groups implementation around plane, dronepy, docker, composeyaml, mostly in plane_drone.py, docker/compose.yaml, plane_control.py. This section covers 63 nodes and 81 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>CLI &amp; Skill Installers groups implementation around plane, dronepy, docker, composeyaml, mostly in plane_drone.py, docker/compose.yaml, plane_control.py. This section covers 70 nodes and 89 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: CLI &amp; Skill Installers (63 nodes, 81 edges)
+    %% Section: CLI &amp; Skill Installers (70 nodes, 89 edges)
     subgraph cli_skills_plane_control_py_0d622dda["plane_control.py"]
         plane_control_lateralautopilot_292fc9c7("LateralAutoPilot<br/><small>plane_control.py</small>")
         plane_control_longitudinalautopilot_d525c2e2("LongitudinalAutoPilot<br/><small>plane_control.py</small>")
@@ -649,7 +649,7 @@ flowchart LR
     fixed_wing_project_fixedwingproject_attitude_cal_28fa91c3 -->|calls| plane_control_lateralautopilot_roll_attitude_hol_4b67e308
     fixed_wing_project_fixedwingproject_attitude_cal_28fa91c3 -->|calls| plane_control_lateralautopilot_yaw_hold_loop_e5d4cedd
     fixed_wing_project_fixedwingproject_local_positi_06b601ce -->|calls| plane_control_lateralautopilot_straight_line_gui_6af7f17b
-    %% Omitted for readability: 45 nodes, 2 edges
+    %% Omitted for readability: 52 nodes, 2 edges
     class plane_control_lateralautopilot_292fc9c7 klass;
     class plane_control_longitudinalautopilot_d525c2e2 klass;
     class plane_control_lateralautopilot_init_dee0b0ca function;
@@ -715,6 +715,14 @@ flowchart LR
 </tr>
 <tr>
   <td>4</td>
+  <td><code>PlaneMode</code><br><small style="color:var(--muted)">plane_drone.py</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>PlaneMode node in plane_drone.py.</td>
+</tr>
+<tr>
+  <td>5</td>
   <td><code>Udaciplane</code><br><small style="color:var(--muted)">plane_drone.py</small></td>
   <td><span class="tag tag-class">Class</span></td>
   <td><code>fixed_wing_project.py</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
@@ -722,7 +730,7 @@ flowchart LR
   <td>Udaciplane node in plane_drone.py.</td>
 </tr>
 <tr>
-  <td>5</td>
+  <td>6</td>
   <td><code>.airspeed_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>FixedWingProject</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
@@ -730,7 +738,7 @@ flowchart LR
   <td>.airspeed_callback() node in fixed_wing_project.py.</td>
 </tr>
 <tr>
-  <td>6</td>
+  <td>7</td>
   <td><code>.attitude_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>FixedWingProject</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
@@ -738,7 +746,7 @@ flowchart LR
   <td>.attitude_callback() node in fixed_wing_project.py.</td>
 </tr>
 <tr>
-  <td>7</td>
+  <td>8</td>
   <td><code>.__init__()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>FixedWingProject</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
@@ -746,7 +754,7 @@ flowchart LR
   <td>.__init__() node in fixed_wing_project.py.</td>
 </tr>
 <tr>
-  <td>8</td>
+  <td>9</td>
   <td><code>.init_scenario()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>FixedWingProject</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>run_scenario()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>state_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
@@ -754,7 +762,7 @@ flowchart LR
   <td>.init_scenario() node in fixed_wing_project.py.</td>
 </tr>
 <tr>
-  <td>9</td>
+  <td>10</td>
   <td><code>.local_position_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>FixedWingProject</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
@@ -762,7 +770,7 @@ flowchart LR
   <td>.local_position_callback() node in fixed_wing_project.py.</td>
 </tr>
 <tr>
-  <td>10</td>
+  <td>11</td>
   <td><code>.run_scenario()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>FixedWingProject</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
@@ -770,7 +778,7 @@ flowchart LR
   <td>.run_scenario() node in fixed_wing_project.py.</td>
 </tr>
 <tr>
-  <td>11</td>
+  <td>12</td>
   <td><code>.state_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>FixedWingProject</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
@@ -778,7 +786,7 @@ flowchart LR
   <td>.state_callback() node in fixed_wing_project.py.</td>
 </tr>
 <tr>
-  <td>12</td>
+  <td>13</td>
   <td><code>.coordinated_turn_ff()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>LateralAutoPilot</code><br><small style="color:var(--muted)">plane_control.py</small><br><code>local_position_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
@@ -786,7 +794,7 @@ flowchart LR
   <td>.coordinated_turn_ff() node in plane_control.py.</td>
 </tr>
 <tr>
-  <td>13</td>
+  <td>14</td>
   <td><code>.__init__()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>LateralAutoPilot</code><br><small style="color:var(--muted)">plane_control.py</small></td>
@@ -794,7 +802,7 @@ flowchart LR
   <td>.__init__() node in plane_control.py.</td>
 </tr>
 <tr>
-  <td>14</td>
+  <td>15</td>
   <td><code>.orbit_guidance()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>LateralAutoPilot</code><br><small style="color:var(--muted)">plane_control.py</small><br><code>local_position_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
@@ -802,7 +810,7 @@ flowchart LR
   <td>.orbit_guidance() node in plane_control.py.</td>
 </tr>
 <tr>
-  <td>15</td>
+  <td>16</td>
   <td><code>.path_manager()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>LateralAutoPilot</code><br><small style="color:var(--muted)">plane_control.py</small><br><code>local_position_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
@@ -810,7 +818,7 @@ flowchart LR
   <td>.path_manager() node in plane_control.py.</td>
 </tr>
 <tr>
-  <td>16</td>
+  <td>17</td>
   <td><code>.roll_attitude_hold_loop()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>attitude_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>LateralAutoPilot</code><br><small style="color:var(--muted)">plane_control.py</small></td>
@@ -818,7 +826,7 @@ flowchart LR
   <td>.roll_attitude_hold_loop() node in plane_control.py.</td>
 </tr>
 <tr>
-  <td>17</td>
+  <td>18</td>
   <td><code>.sideslip_hold_loop()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>airspeed_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>LateralAutoPilot</code><br><small style="color:var(--muted)">plane_control.py</small></td>
@@ -826,7 +834,7 @@ flowchart LR
   <td>.sideslip_hold_loop() node in plane_control.py.</td>
 </tr>
 <tr>
-  <td>18</td>
+  <td>19</td>
   <td><code>.straight_line_guidance()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>LateralAutoPilot</code><br><small style="color:var(--muted)">plane_control.py</small><br><code>local_position_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
@@ -834,7 +842,7 @@ flowchart LR
   <td>.straight_line_guidance() node in plane_control.py.</td>
 </tr>
 <tr>
-  <td>19</td>
+  <td>20</td>
   <td><code>.waypoint_follower()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>LateralAutoPilot</code><br><small style="color:var(--muted)">plane_control.py</small><br><code>local_position_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
@@ -842,7 +850,7 @@ flowchart LR
   <td>.waypoint_follower() node in plane_control.py.</td>
 </tr>
 <tr>
-  <td>20</td>
+  <td>21</td>
   <td><code>.yaw_hold_loop()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>attitude_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>LateralAutoPilot</code><br><small style="color:var(--muted)">plane_control.py</small></td>
@@ -850,7 +858,7 @@ flowchart LR
   <td>.yaw_hold_loop() node in plane_control.py.</td>
 </tr>
 <tr>
-  <td>21</td>
+  <td>22</td>
   <td><code>.airspeed_loop()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>airspeed_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>LongitudinalAutoPilot</code><br><small style="color:var(--muted)">plane_control.py</small></td>
@@ -858,7 +866,7 @@ flowchart LR
   <td>.airspeed_loop() node in plane_control.py.</td>
 </tr>
 <tr>
-  <td>22</td>
+  <td>23</td>
   <td><code>.airspeed_pitch_loop()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>airspeed_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>LongitudinalAutoPilot</code><br><small style="color:var(--muted)">plane_control.py</small></td>
@@ -866,7 +874,7 @@ flowchart LR
   <td>.airspeed_pitch_loop() node in plane_control.py.</td>
 </tr>
 <tr>
-  <td>23</td>
+  <td>24</td>
   <td><code>.altitude_loop()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>local_position_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>LongitudinalAutoPilot</code><br><small style="color:var(--muted)">plane_control.py</small></td>
@@ -874,7 +882,7 @@ flowchart LR
   <td>.altitude_loop() node in plane_control.py.</td>
 </tr>
 <tr>
-  <td>24</td>
+  <td>25</td>
   <td><code>.__init__()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>LongitudinalAutoPilot</code><br><small style="color:var(--muted)">plane_control.py</small></td>
@@ -882,7 +890,7 @@ flowchart LR
   <td>.__init__() node in plane_control.py.</td>
 </tr>
 <tr>
-  <td>25</td>
+  <td>26</td>
   <td><code>.longitudinal_loop()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>airspeed_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>LongitudinalAutoPilot</code><br><small style="color:var(--muted)">plane_control.py</small></td>
@@ -890,7 +898,7 @@ flowchart LR
   <td>Turns a local path or remote repository into analysis context.</td>
 </tr>
 <tr>
-  <td>26</td>
+  <td>27</td>
   <td><code>.pitch_loop()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>attitude_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>LongitudinalAutoPilot</code><br><small style="color:var(--muted)">plane_control.py</small></td>
@@ -898,7 +906,7 @@ flowchart LR
   <td>.pitch_loop() node in plane_control.py.</td>
 </tr>
 <tr>
-  <td>27</td>
+  <td>28</td>
   <td><code>.cmd_controls()</code><br><small style="color:var(--muted)">plane_drone.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>attitude_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>Udaciplane</code><br><small style="color:var(--muted)">plane_drone.py</small></td>
@@ -906,7 +914,7 @@ flowchart LR
   <td>.cmd_controls() node in plane_drone.py.</td>
 </tr>
 <tr>
-  <td>28</td>
+  <td>29</td>
   <td><code>.cmd_hybrid()</code><br><small style="color:var(--muted)">plane_drone.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>Udaciplane</code><br><small style="color:var(--muted)">plane_drone.py</small></td>
@@ -914,20 +922,12 @@ flowchart LR
   <td>.cmd_hybrid() node in plane_drone.py.</td>
 </tr>
 <tr>
-  <td>29</td>
+  <td>30</td>
   <td><code>.cmd_lateral_mode()</code><br><small style="color:var(--muted)">plane_drone.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>attitude_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>Udaciplane</code><br><small style="color:var(--muted)">plane_drone.py</small></td>
   <td>No direct outbound edge</td>
   <td>.cmd_lateral_mode() node in plane_drone.py.</td>
-</tr>
-<tr>
-  <td>30</td>
-  <td><code>.cmd_longitude_mode()</code><br><small style="color:var(--muted)">plane_drone.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>airspeed_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>attitude_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>Udaciplane</code><br><small style="color:var(--muted)">plane_drone.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>Turns a local path or remote repository into analysis context.</td>
 </tr>
 </table>
 
@@ -936,7 +936,7 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>plane_drone.py</code></td><td>19 nodes</td></tr>
+      <tr><td><code>plane_drone.py</code></td><td>22 nodes</td></tr>
 <tr><td><code>docker/compose.yaml</code></td><td>18 nodes</td></tr>
 <tr><td><code>plane_control.py</code></td><td>17 nodes</td></tr>
 <tr><td><code>fixed_wing_project.py</code></td><td>8 nodes</td></tr>
@@ -944,7 +944,7 @@ flowchart LR
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: method x31, calls x22, contains x15, explains x9. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: method x31, calls x22, contains x17, explains x10. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -1503,12 +1503,12 @@ flowchart LR
 
 <!-- ====== 7. Tests & Fixtures ====== -->
 <h2 id="tests-fixtures">7. Tests &amp; Fixtures</h2>
-<p>Tests &amp; Fixtures groups implementation around test, bridge, sim, tests, mostly in tests/test_scenario_wiring.py, sim_bridge/sensors.py, sim_bridge/autotune.py. This section covers 253 nodes and 546 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Tests &amp; Fixtures groups implementation around test, bridge, sim, tests, mostly in tests/test_scenario_wiring.py, sim_bridge/sensors.py, sim_bridge/autotune.py. This section covers 261 nodes and 576 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Tests &amp; Fixtures (253 nodes, 546 edges)
+    %% Section: Tests &amp; Fixtures (261 nodes, 576 edges)
     subgraph tests_fixtures_tests_test_scenario_wiring_py_89f203ec["tests/test_scenario_wiring.py"]
         tests_test_scenario_wiring_4a592ba2("test_scenario_wiring.py")
         tests_test_scenario_wiring_cliscenarioparsetest_3aa6715c("CliScenarioParseTest<br/><small>tests/test_scenario_wiring.py</small>")
@@ -1524,10 +1524,12 @@ flowchart LR
         tests_test_scenario_wiring_fakeconnection_cmd_co_7371c886("cmd_controls()<br/><small>tests/test_scenario_wiring.py</small>")
         tests_test_scenario_wiring_scenario12waypointwir_cfc97ae1("Scenario12WaypointWiringTest<br/><small>tests/test_scenario_wiring.py</small>")
     end
-    fixed_wing_project_1ff4c18b("fixed_wing_project.py")
-    sim_bridge_bridge_c80e4280("bridge.py")
+    subgraph tests_fixtures_sim_bridge_bridge_py_852d5022["sim_bridge/bridge.py"]
+        sim_bridge_bridge_c80e4280("bridge.py")
+        sim_bridge_bridge_simbridge_run_2c8a2ea0("run()<br/><small>sim_bridge/bridge.py</small>")
+        sim_bridge_bridge_simbridge_370555b4("SimBridge<br/><small>sim_bridge/bridge.py</small>")
+    end
     sim_bridge_unity_link_bc476360("unity_link.py")
-    tests_test_autotune_2bafa9db("test_autotune.py")
     tests_test_sensors_fcc19301("test_sensors.py")
     tests_test_scenario_wiring_cliscenarioparsetest_3aa6715c -->|method| tests_test_scenario_wiring_cliscenarioparsetest_164e9b41
     tests_test_scenario_wiring_cliscenarioparsetest_3aa6715c -->|method| tests_test_scenario_wiring_cliscenarioparsetest_1a09c0d8
@@ -1537,9 +1539,9 @@ flowchart LR
     tests_test_scenario_wiring_fakeconnection_78cb635c -->|method| tests_test_scenario_wiring_fakeconnection_set_su_1b015c4e
     tests_test_scenario_wiring_fakeconnection_78cb635c -->|method| tests_test_scenario_wiring_fakeconnection_cmd_mo_c8824c43
     tests_test_scenario_wiring_fakeconnection_78cb635c -->|method| tests_test_scenario_wiring_fakeconnection_cmd_co_7371c886
-    tests_test_scenario_wiring_4a592ba2 -->|imports| fixed_wing_project_1ff4c18b
+    sim_bridge_bridge_simbridge_370555b4 -->|method| sim_bridge_bridge_simbridge_run_2c8a2ea0
     sim_bridge_bridge_c80e4280 -->|imports| sim_bridge_unity_link_bc476360
-    %% Omitted for readability: 235 nodes, 0 edges
+    %% Omitted for readability: 243 nodes, 0 edges
     class tests_test_scenario_wiring_4a592ba2 test;
     class tests_test_scenario_wiring_cliscenarioparsetest_3aa6715c test;
     class tests_test_scenario_wiring_cliscenarioparsetest_164e9b41 test;
@@ -1553,10 +1555,10 @@ flowchart LR
     class tests_test_scenario_wiring_fakeconnection_cmd_mo_c8824c43 test;
     class tests_test_scenario_wiring_fakeconnection_cmd_co_7371c886 test;
     class tests_test_scenario_wiring_scenario12waypointwir_cfc97ae1 test;
-    class fixed_wing_project_1ff4c18b module;
     class sim_bridge_bridge_c80e4280 module;
+    class sim_bridge_bridge_simbridge_run_2c8a2ea0 function;
+    class sim_bridge_bridge_simbridge_370555b4 klass;
     class sim_bridge_unity_link_bc476360 module;
-    class tests_test_autotune_2bafa9db test;
     class tests_test_sensors_fcc19301 test;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
@@ -1589,14 +1591,6 @@ flowchart LR
 </tr>
 <tr>
   <td>2</td>
-  <td><code>PlaneMode</code><br><small style="color:var(--muted)">plane_drone.py</small></td>
-  <td><span class="tag tag-class">Class</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>PlaneMode node in plane_drone.py.</td>
-</tr>
-<tr>
-  <td>3</td>
   <td><code>CliScenarioParseTest</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td>External entry / no inbound edge</td>
@@ -1604,7 +1598,7 @@ flowchart LR
   <td>Verifies imports, entry points, or version behavior.</td>
 </tr>
 <tr>
-  <td>4</td>
+  <td>3</td>
   <td><code>EulerTransposePairTest</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td>External entry / no inbound edge</td>
@@ -1612,7 +1606,7 @@ flowchart LR
   <td>Verifies imports, entry points, or version behavior.</td>
 </tr>
 <tr>
-  <td>5</td>
+  <td>4</td>
   <td><code>FakeConnection</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td><code>make_project()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
@@ -1620,7 +1614,7 @@ flowchart LR
   <td>FakeConnection node in tests/test_scenario_wiring.py.</td>
 </tr>
 <tr>
-  <td>6</td>
+  <td>5</td>
   <td><code>Scenario12WaypointWiringTest</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td>External entry / no inbound edge</td>
@@ -1628,7 +1622,7 @@ flowchart LR
   <td>Verifies imports, entry points, or version behavior.</td>
 </tr>
 <tr>
-  <td>7</td>
+  <td>6</td>
   <td><code>Scenario3AltitudeWiringTest</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td>External entry / no inbound edge</td>
@@ -1636,7 +1630,7 @@ flowchart LR
   <td>Verifies imports, entry points, or version behavior.</td>
 </tr>
 <tr>
-  <td>8</td>
+  <td>7</td>
   <td><code>Scenario7AirspeedCmdTest</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td>External entry / no inbound edge</td>
@@ -1644,7 +1638,7 @@ flowchart LR
   <td>Verifies imports, entry points, or version behavior.</td>
 </tr>
 <tr>
-  <td>9</td>
+  <td>8</td>
   <td><code>cli_scenario_or_sandbox()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
   <td><span class="tag tag-cmd">Entry</span></td>
   <td><code>test_bad_cli_token_falls_back_to_sandbox()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small><br><code>test_scenario_wiring.py</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
@@ -1652,7 +1646,7 @@ flowchart LR
   <td>cli_scenario_or_sandbox() node in fixed_wing_project.py.</td>
 </tr>
 <tr>
-  <td>10</td>
+  <td>9</td>
   <td><code>parse_cli_scenario()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small></td>
   <td><span class="tag tag-cmd">Entry</span></td>
   <td><code>cli_scenario_or_sandbox()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>test_flag_parses_as_int_enum_value()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small><br><code>test_missing_flag_defaults_to_sandbox()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small><br>+2 more</td>
@@ -1660,7 +1654,7 @@ flowchart LR
   <td>parse_cli_scenario() node in fixed_wing_project.py.</td>
 </tr>
 <tr>
-  <td>11</td>
+  <td>10</td>
   <td><code>euler2RM()</code><br><small style="color:var(--muted)">plane_control.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>airspeed_callback()</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>fixed_wing_project.py</code><br><small style="color:var(--muted)">fixed_wing_project.py</small><br><code>test_euler2rm_still_returns_transpose()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small><br>+1 more</td>
@@ -1668,7 +1662,7 @@ flowchart LR
   <td>euler2RM() node in plane_control.py.</td>
 </tr>
 <tr>
-  <td>12</td>
+  <td>11</td>
   <td><code>.test_bad_cli_token_falls_back_to_sandbox()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td><code>CliScenarioParseTest</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
@@ -1676,7 +1670,7 @@ flowchart LR
   <td>Verifies imports, entry points, or version behavior.</td>
 </tr>
 <tr>
-  <td>13</td>
+  <td>12</td>
   <td><code>.test_flag_parses_as_int_enum_value()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td><code>CliScenarioParseTest</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
@@ -1684,7 +1678,7 @@ flowchart LR
   <td>Verifies imports, entry points, or version behavior.</td>
 </tr>
 <tr>
-  <td>14</td>
+  <td>13</td>
   <td><code>.test_missing_flag_defaults_to_sandbox()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td><code>CliScenarioParseTest</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
@@ -1692,7 +1686,7 @@ flowchart LR
   <td>Verifies imports, entry points, or version behavior.</td>
 </tr>
 <tr>
-  <td>15</td>
+  <td>14</td>
   <td><code>.test_parser_returns_int_rather_than_float()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td><code>CliScenarioParseTest</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
@@ -1700,7 +1694,7 @@ flowchart LR
   <td>Verifies imports, entry points, or version behavior.</td>
 </tr>
 <tr>
-  <td>16</td>
+  <td>15</td>
   <td><code>.test_euler2rm_still_returns_transpose()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td><code>EulerTransposePairTest</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
@@ -1708,7 +1702,7 @@ flowchart LR
   <td>Verifies imports, entry points, or version behavior.</td>
 </tr>
 <tr>
-  <td>17</td>
+  <td>16</td>
   <td><code>.cmd_controls()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td><code>FakeConnection</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
@@ -1716,7 +1710,7 @@ flowchart LR
   <td>.cmd_controls() node in tests/test_scenario_wiring.py.</td>
 </tr>
 <tr>
-  <td>18</td>
+  <td>17</td>
   <td><code>.cmd_moment()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td><code>FakeConnection</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
@@ -1724,7 +1718,7 @@ flowchart LR
   <td>.cmd_moment() node in tests/test_scenario_wiring.py.</td>
 </tr>
 <tr>
-  <td>19</td>
+  <td>18</td>
   <td><code>.set_sub_mode()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td><code>FakeConnection</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
@@ -1732,7 +1726,7 @@ flowchart LR
   <td>.set_sub_mode() node in tests/test_scenario_wiring.py.</td>
 </tr>
 <tr>
-  <td>20</td>
+  <td>19</td>
   <td><code>fire_local_position()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td><code>test_airspeed_hold_updates_pitch_cmd_from_altitude_error()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small><br><code>test_altitude_hold_still_updates_pitch_cmd()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small><br><code>test_waypoint_cycle_commands_the_next_gate_altitude()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small><br>+1 more</td>
@@ -1740,7 +1734,7 @@ flowchart LR
   <td>fire_local_position() node in tests/test_scenario_wiring.py.</td>
 </tr>
 <tr>
-  <td>21</td>
+  <td>20</td>
   <td><code>_install_udacidrone_stubs()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td>External entry / no inbound edge</td>
@@ -1748,7 +1742,7 @@ flowchart LR
   <td>_install_udacidrone_stubs() node in tests/test_scenario_wiring.py.</td>
 </tr>
 <tr>
-  <td>22</td>
+  <td>21</td>
   <td><code>arm()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td>External entry / no inbound edge</td>
@@ -1756,7 +1750,7 @@ flowchart LR
   <td>arm() node in tests/test_scenario_wiring.py.</td>
 </tr>
 <tr>
-  <td>23</td>
+  <td>22</td>
   <td><code>__init__()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td>External entry / no inbound edge</td>
@@ -1764,7 +1758,7 @@ flowchart LR
   <td>__init__() node in tests/test_scenario_wiring.py.</td>
 </tr>
 <tr>
-  <td>24</td>
+  <td>23</td>
   <td><code>register_callback()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td>External entry / no inbound edge</td>
@@ -1772,7 +1766,7 @@ flowchart LR
   <td>register_callback() node in tests/test_scenario_wiring.py.</td>
 </tr>
 <tr>
-  <td>25</td>
+  <td>24</td>
   <td><code>start()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td>External entry / no inbound edge</td>
@@ -1780,7 +1774,7 @@ flowchart LR
   <td>start() node in tests/test_scenario_wiring.py.</td>
 </tr>
 <tr>
-  <td>26</td>
+  <td>25</td>
   <td><code>stop()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td>External entry / no inbound edge</td>
@@ -1788,7 +1782,7 @@ flowchart LR
   <td>stop() node in tests/test_scenario_wiring.py.</td>
 </tr>
 <tr>
-  <td>27</td>
+  <td>26</td>
   <td><code>take_control()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td>External entry / no inbound edge</td>
@@ -1796,7 +1790,7 @@ flowchart LR
   <td>take_control() node in tests/test_scenario_wiring.py.</td>
 </tr>
 <tr>
-  <td>28</td>
+  <td>27</td>
   <td><code>make_project()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td><code>test_airspeed_hold_updates_pitch_cmd_from_altitude_error()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small><br><code>test_altitude_hold_still_updates_pitch_cmd()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small><br><code>test_coordinated_turn_writes_airspeed_cmd()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small><br>+3 more</td>
@@ -1804,7 +1798,7 @@ flowchart LR
   <td>make_project() node in tests/test_scenario_wiring.py.</td>
 </tr>
 <tr>
-  <td>29</td>
+  <td>28</td>
   <td><code>.test_first_leg_holds_gate_1_altitude_at_start()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td><code>Scenario12WaypointWiringTest</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
@@ -1812,12 +1806,20 @@ flowchart LR
   <td>Verifies imports, entry points, or version behavior.</td>
 </tr>
 <tr>
-  <td>30</td>
+  <td>29</td>
   <td><code>.test_waypoint_cycle_commands_the_next_gate_altitude()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><span class="tag tag-func">Test</span></td>
   <td><code>Scenario12WaypointWiringTest</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td><code>fire_local_position()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small><br><code>make_project()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small><br><code>waypoint_follower()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
   <td>Verifies imports, entry points, or version behavior.</td>
+</tr>
+<tr>
+  <td>30</td>
+  <td><code>waypoint_follower()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
+  <td><span class="tag tag-func">Test</span></td>
+  <td><code>test_waypoint_cycle_commands_the_next_gate_altitude()</code><br><small style="color:var(--muted)">tests/test_scenario_wiring.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>waypoint_follower() node in tests/test_scenario_wiring.py.</td>
 </tr>
 </table>
 
@@ -1831,14 +1833,14 @@ flowchart LR
 <tr><td><code>sim_bridge/sensors.py</code></td><td>17 nodes</td></tr>
 <tr><td><code>sim_bridge/actuators.py</code></td><td>14 nodes</td></tr>
 <tr><td><code>sim_bridge/clock.py</code></td><td>12 nodes</td></tr>
+<tr><td><code>sim_bridge/px4_link.py</code></td><td>12 nodes</td></tr>
+<tr><td><code>sim_bridge/bridge.py</code></td><td>10 nodes</td></tr>
 <tr><td><code>sim_bridge/frames.py</code></td><td>10 nodes</td></tr>
-<tr><td><code>tests/test_sensors.py</code></td><td>10 nodes</td></tr>
-<tr><td><code>sim_bridge/reset.py</code></td><td>9 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: calls x157, contains x104, imports x99, imports x56. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x177, contains x104, imports x97, method x55. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -2174,332 +2176,8 @@ flowchart LR
 </div>
 <hr>
 
-<!-- ====== 9. Sim Bridge Linkpy ====== -->
-<h2 id="sim-bridge-linkpy">9. Sim Bridge Linkpy</h2>
-<p>Sim Bridge Linkpy groups implementation around sim, bridge, linkpy, unity, mostly in sim_bridge/px4_link.py, sim_bridge/unity_link.py, sim_bridge/bridge.py. This section covers 26 nodes and 42 internal edges; the diagram shows only representative relationships to stay readable.</p>
-
-<div class="mermaid">
-%%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
-flowchart LR
-    %% Section: Sim Bridge Linkpy (26 nodes, 42 edges)
-    subgraph sim_bridge_linkpy_sim_bridge_px4_link_py_4166b925["sim_bridge/px4_link.py"]
-        sim_bridge_px4_link_px4hillink_c3280e7f("Px4HilLink<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_poll_actuators_e7db01dd("poll_actuators()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_init_d347be90("__init__()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_listen_dccc36aa("listen()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_accept_79926b70("accept()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_connected_f5783055("connected()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_close_49981717("close()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_send_heartbeat_d6ceb57b("send_heartbeat()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_send_hil_sensor_07ed6d38("send_hil_sensor()<br/><small>sim_bridge/px4_link.py</small>")
-        sim_bridge_px4_link_px4hillink_send_hil_gps_9db39e85("send_hil_gps()<br/><small>sim_bridge/px4_link.py</small>")
-    end
-    subgraph sim_bridge_linkpy_sim_bridge_unity_link_py_9f4297cf["sim_bridge/unity_link.py"]
-        sim_bridge_unity_link_unitylink_86a3814f("UnityLink<br/><small>sim_bridge/unity_link.py</small>")
-        sim_bridge_unity_link_unitylink_poll_3c55431b("poll()<br/><small>sim_bridge/unity_link.py</small>")
-        sim_bridge_unity_link_unitylink_connect_35669884("connect()<br/><small>sim_bridge/unity_link.py</small>")
-        sim_bridge_unity_link_unitylink_ingest_66cf9c51("_ingest()<br/><small>sim_bridge/unity_link.py</small>")
-        sim_bridge_unity_link_unitylink_init_dc2f6740("__init__()<br/><small>sim_bridge/unity_link.py</small>")
-        sim_bridge_unity_link_unitylink_connected_6cabae0b("connected()<br/><small>sim_bridge/unity_link.py</small>")
-    end
-    subgraph sim_bridge_linkpy_sim_bridge_bridge_py_0f9725ab["sim_bridge/bridge.py"]
-        sim_bridge_bridge_simbridge_run_2c8a2ea0("run()<br/><small>sim_bridge/bridge.py</small>")
-        sim_bridge_bridge_simbridge_connect_unity_with_r_12089a50("_connect_unity_with_retry()<br/><small>sim_bridge/bridge.py</small>")
-    end
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_poll_actuators_e7db01dd
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_init_d347be90
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_listen_dccc36aa
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_accept_79926b70
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_connected_f5783055
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_close_49981717
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_send_heartbeat_d6ceb57b
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_send_hil_sensor_07ed6d38
-    sim_bridge_px4_link_px4hillink_c3280e7f -->|method| sim_bridge_px4_link_px4hillink_send_hil_gps_9db39e85
-    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_poll_3c55431b
-    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_ingest_66cf9c51
-    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_init_dc2f6740
-    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_connected_6cabae0b
-    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_connect_35669884
-    sim_bridge_px4_link_px4hillink_accept_79926b70 -->|calls| sim_bridge_px4_link_px4hillink_listen_dccc36aa
-    sim_bridge_unity_link_unitylink_connect_35669884 -->|calls| sim_bridge_unity_link_unitylink_ingest_66cf9c51
-    sim_bridge_unity_link_unitylink_poll_3c55431b -->|calls| sim_bridge_unity_link_unitylink_ingest_66cf9c51
-    sim_bridge_bridge_simbridge_connect_unity_with_r_12089a50 -->|calls| sim_bridge_unity_link_unitylink_connect_35669884
-    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_poll_actuators_e7db01dd
-    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_send_heartbeat_d6ceb57b
-    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_send_hil_sensor_07ed6d38
-    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_send_hil_gps_9db39e85
-    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_close_49981717
-    sim_bridge_bridge_simbridge_run_2c8a2ea0 -->|calls| sim_bridge_px4_link_px4hillink_listen_dccc36aa
-    %% Omitted for readability: 8 nodes, 1 edges
-    class sim_bridge_px4_link_px4hillink_c3280e7f klass;
-    class sim_bridge_px4_link_px4hillink_poll_actuators_e7db01dd function;
-    class sim_bridge_px4_link_px4hillink_init_d347be90 function;
-    class sim_bridge_px4_link_px4hillink_listen_dccc36aa function;
-    class sim_bridge_px4_link_px4hillink_accept_79926b70 function;
-    class sim_bridge_px4_link_px4hillink_connected_f5783055 function;
-    class sim_bridge_px4_link_px4hillink_close_49981717 function;
-    class sim_bridge_px4_link_px4hillink_send_heartbeat_d6ceb57b function;
-    class sim_bridge_px4_link_px4hillink_send_hil_sensor_07ed6d38 function;
-    class sim_bridge_px4_link_px4hillink_send_hil_gps_9db39e85 function;
-    class sim_bridge_unity_link_unitylink_86a3814f klass;
-    class sim_bridge_unity_link_unitylink_poll_3c55431b function;
-    class sim_bridge_unity_link_unitylink_connect_35669884 function;
-    class sim_bridge_unity_link_unitylink_ingest_66cf9c51 function;
-    class sim_bridge_unity_link_unitylink_init_dc2f6740 function;
-    class sim_bridge_unity_link_unitylink_connected_6cabae0b function;
-    class sim_bridge_bridge_simbridge_run_2c8a2ea0 function;
-    class sim_bridge_bridge_simbridge_connect_unity_with_r_12089a50 function;
-    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
-    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
-    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
-    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
-    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
-    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
-    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
-    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
-    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
-</div>
-
-<h3>Call Details</h3>
-<table class="call-table">
-<tr>
-  <th style="width:5%">#</th>
-  <th style="width:28%">Node</th>
-  <th style="width:10%">Type</th>
-  <th style="width:17%">Caller</th>
-  <th style="width:20%">Callees</th>
-  <th style="width:20%">Description</th>
-</tr>
-<tr>
-  <td>1</td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-class">Class</span></td>
-  <td><code>__init__()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>bridge.py</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><code>__init__()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>accept()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>close()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br>+6 more</td>
-  <td>Px4HilLink node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>2</td>
-  <td><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-class">Class</span></td>
-  <td><code>__init__()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>bridge.py</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><code>__init__()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>arm()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br>+10 more</td>
-  <td>UnityLink node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>3</td>
-  <td><code>.connected()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.connected() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>4</td>
-  <td><code>.connected()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.connected() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>5</td>
-  <td><code>._connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><code>arm()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>close()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br>+1 more</td>
-  <td>._connect_unity_with_retry() node in sim_bridge/bridge.py.</td>
-</tr>
-<tr>
-  <td>6</td>
-  <td><code>._hil_source()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><code>pad_mapping_blocked_reason()</code><br><small style="color:var(--muted)">sim_bridge/origin.py</small><br><code>unity_origin_is_pad()</code><br><small style="color:var(--muted)">sim_bridge/origin.py</small></td>
-  <td>._hil_source() node in sim_bridge/bridge.py.</td>
-</tr>
-<tr>
-  <td>7</td>
-  <td><code>.run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>main()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><code>_hil_source()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>blocked_report()</code><br><small style="color:var(--muted)">sim_bridge/capability.py</small><br><code>close()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br>+16 more</td>
-  <td>.run() node in sim_bridge/bridge.py.</td>
-</tr>
-<tr>
-  <td>8</td>
-  <td><code>.accept()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><code>listen()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td>.accept() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>9</td>
-  <td><code>.close()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.close() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>10</td>
-  <td><code>.__init__()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.__init__() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>11</td>
-  <td><code>.listen()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>accept()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.listen() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>12</td>
-  <td><code>.poll_actuators()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.poll_actuators() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>13</td>
-  <td><code>.send_heartbeat()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.send_heartbeat() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>14</td>
-  <td><code>.send_hil_gps()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.send_hil_gps() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>15</td>
-  <td><code>.send_hil_sensor()</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>Px4HilLink</code><br><small style="color:var(--muted)">sim_bridge/px4_link.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.send_hil_sensor() node in sim_bridge/px4_link.py.</td>
-</tr>
-<tr>
-  <td>16</td>
-  <td><code>.note()</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityState</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.note() node in sim_bridge/sensors.py.</td>
-</tr>
-<tr>
-  <td>17</td>
-  <td><code>.arm()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.arm() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>18</td>
-  <td><code>.close()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.close() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>19</td>
-  <td><code>.connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>send_gcs_heartbeat()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td>.connect() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>20</td>
-  <td><code>._ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><code>euler_to_quat()</code><br><small style="color:var(--muted)">sim_bridge/frames.py</small><br><code>mark_update()</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small><br><code>note()</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small><br>+1 more</td>
-  <td>Turns a local path or remote repository into analysis context.</td>
-</tr>
-<tr>
-  <td>21</td>
-  <td><code>.__init__()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><code>UnityState</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small></td>
-  <td>.__init__() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>22</td>
-  <td><code>.poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>send_gcs_heartbeat()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>set_manual_mode()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td>.poll() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>23</td>
-  <td><code>.send_gcs_heartbeat()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.send_gcs_heartbeat() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>24</td>
-  <td><code>.set_manual_mode()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>.set_manual_mode() node in sim_bridge/unity_link.py.</td>
-</tr>
-<tr>
-  <td>25</td>
-  <td><code>Any</code><br><small style="color:var(--muted)"></small></td>
-  <td><span class="tag tag-class">Class</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Any node in project.</td>
-</tr>
-<tr>
-  <td>26</td>
-  <td><code>Choose the HIL plant. Airborne Unity NED is never pad home.</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
-  <td><span class="tag tag-func">Concept</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Design note for Choose the HIL plant. Airborne Unity NED is never pad home..</td>
-</tr>
-</table>
-
-<div class="grid">
-  <div class="card">
-    <h4>Key Files</h4>
-    <table style="width:100%;font-size:0.85rem;">
-      <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>sim_bridge/px4_link.py</code></td><td>10 nodes</td></tr>
-<tr><td><code>sim_bridge/unity_link.py</code></td><td>10 nodes</td></tr>
-<tr><td><code>sim_bridge/bridge.py</code></td><td>4 nodes</td></tr>
-<tr><td><code>sim_bridge/sensors.py</code></td><td>1 nodes</td></tr>
-    </table>
-  </div>
-  <div class="card">
-    <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: calls x20, method x18, references x3, explains x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
-  </div>
-</div>
-<hr>
-
-<!-- ====== 10. Github Workflows Ciyml ====== -->
-<h2 id="github-workflows-ciyml">10. Github Workflows Ciyml</h2>
+<!-- ====== 9. Github Workflows Ciyml ====== -->
+<h2 id="github-workflows-ciyml">9. Github Workflows Ciyml</h2>
 <p>Github Workflows Ciyml groups implementation around github, workflows, ciyml, steps, mostly in .github/workflows/ci.yml. This section covers 16 nodes and 24 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
@@ -2724,6 +2402,194 @@ flowchart LR
   <div class="card">
     <h4>Design Notes</h4>
     <p>This section comes from graphify community clustering. Relationship summary: contains x24. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 10. Sim Bridge Unity ====== -->
+<h2 id="sim-bridge-unity">10. Sim Bridge Unity</h2>
+<p>Sim Bridge Unity groups implementation around sim, bridge, unity, linkpy, mostly in sim_bridge/unity_link.py, sim_bridge/bridge.py, sim_bridge/sensors.py. This section covers 12 nodes and 19 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "maxTextSize": 250000, "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Sim Bridge Unity (12 nodes, 19 edges)
+    subgraph sim_bridge_unity_sim_bridge_unity_link_py_6c880e20["sim_bridge/unity_link.py"]
+        sim_bridge_unity_link_unitylink_86a3814f("UnityLink<br/><small>sim_bridge/unity_link.py</small>")
+        sim_bridge_unity_link_unitylink_poll_3c55431b("poll()<br/><small>sim_bridge/unity_link.py</small>")
+        sim_bridge_unity_link_unitylink_connect_35669884("connect()<br/><small>sim_bridge/unity_link.py</small>")
+        sim_bridge_unity_link_unitylink_ingest_66cf9c51("_ingest()<br/><small>sim_bridge/unity_link.py</small>")
+        sim_bridge_unity_link_unitylink_init_dc2f6740("__init__()<br/><small>sim_bridge/unity_link.py</small>")
+        sim_bridge_unity_link_unitylink_close_eff60dda("close()<br/><small>sim_bridge/unity_link.py</small>")
+        sim_bridge_unity_link_unitylink_send_gcs_heartbe_aef76fd4("send_gcs_heartbeat()<br/><small>sim_bridge/unity_link.py</small>")
+        sim_bridge_unity_link_unitylink_set_manual_mode_1457b84b("set_manual_mode()<br/><small>sim_bridge/unity_link.py</small>")
+        sim_bridge_unity_link_unitylink_arm_e99cea4e("arm()<br/><small>sim_bridge/unity_link.py</small>")
+    end
+    any_c5fe0200("Any")
+    sim_bridge_bridge_simbridge_connect_unity_with_r_12089a50("_connect_unity_with_retry()<br/><small>sim_bridge/bridge.py</small>")
+    sim_bridge_sensors_unitystate_note_305f5e8f("note()<br/><small>sim_bridge/sensors.py</small>")
+    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_poll_3c55431b
+    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_ingest_66cf9c51
+    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_init_dc2f6740
+    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_connect_35669884
+    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_close_eff60dda
+    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_send_gcs_heartbe_aef76fd4
+    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_set_manual_mode_1457b84b
+    sim_bridge_unity_link_unitylink_86a3814f -->|method| sim_bridge_unity_link_unitylink_arm_e99cea4e
+    sim_bridge_unity_link_unitylink_connect_35669884 -->|calls| sim_bridge_unity_link_unitylink_send_gcs_heartbe_aef76fd4
+    sim_bridge_unity_link_unitylink_connect_35669884 -->|calls| sim_bridge_unity_link_unitylink_ingest_66cf9c51
+    sim_bridge_unity_link_unitylink_poll_3c55431b -->|calls| sim_bridge_unity_link_unitylink_send_gcs_heartbe_aef76fd4
+    sim_bridge_unity_link_unitylink_poll_3c55431b -->|calls| sim_bridge_unity_link_unitylink_set_manual_mode_1457b84b
+    sim_bridge_unity_link_unitylink_poll_3c55431b -->|calls| sim_bridge_unity_link_unitylink_ingest_66cf9c51
+    sim_bridge_bridge_simbridge_connect_unity_with_r_12089a50 -->|calls| sim_bridge_unity_link_unitylink_connect_35669884
+    sim_bridge_bridge_simbridge_connect_unity_with_r_12089a50 -->|calls| sim_bridge_unity_link_unitylink_set_manual_mode_1457b84b
+    sim_bridge_bridge_simbridge_connect_unity_with_r_12089a50 -->|calls| sim_bridge_unity_link_unitylink_arm_e99cea4e
+    sim_bridge_bridge_simbridge_connect_unity_with_r_12089a50 -->|calls| sim_bridge_unity_link_unitylink_close_eff60dda
+    sim_bridge_unity_link_unitylink_ingest_66cf9c51 -->|calls| sim_bridge_sensors_unitystate_note_305f5e8f
+    class sim_bridge_unity_link_unitylink_86a3814f klass;
+    class sim_bridge_unity_link_unitylink_poll_3c55431b function;
+    class sim_bridge_unity_link_unitylink_connect_35669884 function;
+    class sim_bridge_unity_link_unitylink_ingest_66cf9c51 function;
+    class sim_bridge_unity_link_unitylink_init_dc2f6740 function;
+    class sim_bridge_unity_link_unitylink_close_eff60dda function;
+    class sim_bridge_unity_link_unitylink_send_gcs_heartbe_aef76fd4 function;
+    class sim_bridge_unity_link_unitylink_set_manual_mode_1457b84b function;
+    class sim_bridge_unity_link_unitylink_arm_e99cea4e function;
+    class any_c5fe0200 klass;
+    class sim_bridge_bridge_simbridge_connect_unity_with_r_12089a50 function;
+    class sim_bridge_sensors_unitystate_note_305f5e8f function;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td><code>__init__()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>bridge.py</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
+  <td><code>__init__()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>arm()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br>+10 more</td>
+  <td>UnityLink node in sim_bridge/unity_link.py.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>._connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>SimBridge</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small></td>
+  <td><code>arm()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>close()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br>+1 more</td>
+  <td>._connect_unity_with_retry() node in sim_bridge/bridge.py.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>.note()</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityState</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>.note() node in sim_bridge/sensors.py.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>.arm()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>.arm() node in sim_bridge/unity_link.py.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>.close()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>.close() node in sim_bridge/unity_link.py.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>.connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>send_gcs_heartbeat()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td>.connect() node in sim_bridge/unity_link.py.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>._ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><code>euler_to_quat()</code><br><small style="color:var(--muted)">sim_bridge/frames.py</small><br><code>mark_update()</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small><br><code>note()</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small><br>+1 more</td>
+  <td>Turns a local path or remote repository into analysis context.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>.__init__()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><code>UnityState</code><br><small style="color:var(--muted)">sim_bridge/sensors.py</small></td>
+  <td>.__init__() node in sim_bridge/unity_link.py.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>.poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>run()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><code>_ingest()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>send_gcs_heartbeat()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>set_manual_mode()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td>.poll() node in sim_bridge/unity_link.py.</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>.send_gcs_heartbeat()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>connect()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>.send_gcs_heartbeat() node in sim_bridge/unity_link.py.</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td><code>.set_manual_mode()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_connect_unity_with_retry()</code><br><small style="color:var(--muted)">sim_bridge/bridge.py</small><br><code>poll()</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small><br><code>UnityLink</code><br><small style="color:var(--muted)">sim_bridge/unity_link.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>.set_manual_mode() node in sim_bridge/unity_link.py.</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td><code>Any</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Any node in project.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>sim_bridge/unity_link.py</code></td><td>9 nodes</td></tr>
+<tr><td><code>sim_bridge/bridge.py</code></td><td>1 nodes</td></tr>
+<tr><td><code>sim_bridge/sensors.py</code></td><td>1 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x10, method x8, references x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -3704,7 +3570,7 @@ flowchart LR
   <div class="card">
     <h4>Graph</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>Nodes</td><td>568</td></tr>
+      <tr><td>Nodes</td><td>569</td></tr>
       <tr><td>Edges</td><td>1007</td></tr>
       <tr><td>Hyperedges</td><td>0</td></tr>
       <tr><td>Communities</td><td>39</td></tr>
@@ -3722,8 +3588,8 @@ flowchart LR
 </div>
 
 <div style="text-align:center; padding:40px 0; color: var(--muted); font-size:0.9rem;">
-  <p>FCND-FixedWing — Architecture Documentation</p>
-  <p>Generated: 2026-12-26 10:44 UTC · graphify callflow-html</p>
+  <p>docs — Architecture Documentation</p>
+  <p>Generated: 2026-12-29 19:15 UTC · graphify callflow-html</p>
 </div>
 
 </div><!-- .container -->

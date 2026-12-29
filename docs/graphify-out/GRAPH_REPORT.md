@@ -1,15 +1,15 @@
-# Graph Report - FCND-FixedWing  (2026-12-26)
+# Graph Report - FCND-FixedWing  (2026-12-29)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
 
 ## Summary
-- 568 nodes · 1007 edges · 39 communities (32 shown, 7 thin omitted)
+- 569 nodes · 1007 edges · 39 communities (32 shown, 7 thin omitted)
 - Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 87 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `143e69bc`
+- Built from commit: `a602cdab`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -83,15 +83,15 @@
 
 ### Community 0 - "Community 0"
 Cohesion: 0.06
-Nodes (14): cli_scenario_or_sandbox(), parse_cli_scenario(), Scenario, euler2RM(), PlaneMode, CliScenarioParseTest, EulerTransposePairTest, FakeConnection (+6 more)
+Nodes (13): cli_scenario_or_sandbox(), parse_cli_scenario(), Scenario, euler2RM(), CliScenarioParseTest, EulerTransposePairTest, FakeConnection, fire_local_position() (+5 more)
 
 ### Community 1 - "Community 1"
 Cohesion: 0.09
 Nodes (17): main(), SimBridge, MonotonicClock, serve_clock(), BridgeConfig, _env_float(), _env_int(), _handle() (+9 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.07
-Nodes (4): FixedWingProject, LateralAutoPilot, LongitudinalAutoPilot, Udaciplane
+Cohesion: 0.06
+Nodes (5): FixedWingProject, LateralAutoPilot, LongitudinalAutoPilot, PlaneMode, Udaciplane
 
 ### Community 3 - "Community 3"
 Cohesion: 0.12
@@ -106,6 +106,10 @@ Cohesion: 0.11
 Nodes (12): _clamp(), hil_controls_to_unity(), HoldLastCommand, idle_controls(), UnityControls, test_actuator_rate_is_at_least_50_hz(), test_clamps_surfaces_and_throttle(), test_flaps_are_dropped() (+4 more)
 
 ### Community 6 - "Community 6"
+Cohesion: 0.12
+Nodes (7): main(), blocked_report(), current_player_capability(), PlayerCapability, Px4HilLink, test_blocked_report_does_not_claim_a_pass(), test_current_player_cannot_fly_the_pad_mission()
+
+### Community 7 - "Community 7"
 Cohesion: 0.13
 Nodes (28): AUTOTUNE_ALT_M, CLOCK_HOST, CLOCK_PORT, DISPLAY, FCND_CLOCK_STATE, HEADLESS, LIBGL_ALWAYS_SOFTWARE, LOG_LEVEL (+20 more)
 
@@ -124,10 +128,6 @@ Nodes (19): with, build-args, cache-from, cache-to, context, driver, fetch-depth
 ### Community 11 - "Community 11"
 Cohesion: 0.20
 Nodes (16): runs-on, steps, timeout-minutes, steps, steps, steps, DOCKER_BUILD_RECORD_UPLOAD, PYTHONPATH (+8 more)
-
-### Community 12 - "Community 12"
-Cohesion: 0.25
-Nodes (6): main(), blocked_report(), current_player_capability(), PlayerCapability, test_blocked_report_does_not_claim_a_pass(), test_current_player_cannot_fly_the_pad_mission()
 
 ### Community 13 - "Community 13"
 Cohesion: 0.33
@@ -211,7 +211,7 @@ Nodes (3): include, path, name
 
 ## Knowledge Gaps
 - **3 isolated node(s):** `PX4_SIM_SPEED_FACTOR`, `PX4_SYS_AUTOSTART`, `fcnd-sim-bridge`
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 247 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 249 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -224,10 +224,10 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `PX4_SIM_SPEED_FACTOR`, `PX4_SYS_AUTOSTART`, `fcnd-sim-bridge` to the rest of the system?**
   _3 weakly-connected nodes found - possible missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.05649717514124294 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06429070580013976 - nodes in this community are weakly interconnected._
 - **Why does `Udaciplane` connect `Community 2` to `Community 0`?**
   _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `UnityLink` (e.g. with `SimBridge` and `UnityControls`) actually correct?**
   _`UnityLink` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.09014675052410902 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09216255442670537 - nodes in this community are weakly interconnected._

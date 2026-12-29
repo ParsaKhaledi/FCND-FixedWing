@@ -9,6 +9,7 @@ Short guides for agents working in this repository. Read these before changing c
 | [inputs-and-outputs.md](inputs-and-outputs.md) | Telemetry in, commands out, frames, and logs |
 | [scenarios.md](scenarios.md) | Scenarios 0–13 that the closed Unity player already has |
 | [out-of-scope.md](out-of-scope.md) | New Unity scenarios, pad landing, and other work this repo cannot do |
+| [graphify-rule.md](graphify-rule.md) | Agent rule: run Graphify and keep the output in `docs/graphify-out/` |
 | [graphify.md](graphify.md) | When to run Graphify, where the graph lives, and the LLM-key split |
 | [bridge.md](bridge.md) | PX4 HIL bridge. `sim_bridge` is the only link between PX4 and Unity |
 | [compose.md](compose.md) | Build or pull every Compose image |
