@@ -28,6 +28,8 @@ PX4 SITL (airframe 22010)
 
 `sim_bridge` is the only link between PX4 and Unity. The student controller stays on `PX4=False` and is not in this path. The vehicle model is the fixed wing. Airframe `22010` is a plane with one motor, aileron, elevator, and rudder.
 
+The RL landing service is not in this Compose file. How it would join this plant is in [rl-service.md](rl-service.md).
+
 Compose can still build or pull every stack image. See [compose.md](compose.md).
 
 A live pad flight stays skipped until a Unity player can start on the pad and reset onto the pad. A skipped flight is not a passed flight.

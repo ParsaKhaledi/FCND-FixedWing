@@ -1,0 +1,17 @@
+---
+description: How agents connect the RL landing service to the FCND-FixedWing stack
+alwaysApply: true
+---
+
+# RL landing service connection
+
+Read `docs/rl-service.md` before connecting the RL landing service. Also read `docs/bridge.md`.
+
+- The RL landing service lives in `px4-fixwing-autoland`. This repository does not ship `rl_service`, `mission_service`, `fake_rl`, or `e2e_grader`. `docker/compose.yaml` does not define those services.
+- Connect through the existing Compose services on `fcnd_simnet`: `px4_sitl`, `micro_xrce_agent`, `sim_bridge`, and `fcnd_sim`.
+- In the landing stack, `rl_service` talks to `mission_service` on `/rl_landing/*`. `mission_service` reaches PX4 through `micro_xrce_agent` (UDP 8888) and MAVLink UDP 14580. The RL service does not command PX4, Unity, or `sim_bridge` itself.
+- `sim_bridge` stays the only PX4-Unity link. PX4 HIL is TCP 4560 to `sim_bridge`. Unity is TCP 5760 from `sim_bridge` to `fcnd_sim` after **Run Python code**.
+- Fixed-wing only. PX4 airframe `22010`. One throttle in `[0, 1]`. Do not use landing airframe `4003` or Gazebo `gz_rc_cessna`.
+- Unity 0.2.1 cannot run the pad landing or reset. Live RL flight stays blocked. The reset hook on TCP 4599 answers `BLOCKED`. GUI flight jobs are not in CI while Unity start stays GUI-only.
+- Do not invent a connection the code does not support: no Gazebo plant, no `clock_bridge`, no direct RL-to-Unity socket, and no extra Compose service unless a later task asks.
+- This repository's `ros_apps` image is a Python probe image. It does not contain ROS 2 or `rl_service`.

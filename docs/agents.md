@@ -27,6 +27,8 @@ Two run paths exist. They share the Unity plant. They do not share a controller.
 
 `sim_bridge` is the only link between PX4 and Unity. Do not point PX4 at Unity. Do not point the student client at PX4. Do not add a second translator in `ros_apps` or `micro_xrce_agent`.
 
+To connect the RL landing service, follow [rl-service.md](rl-service.md) and [../.cursor/rules/rl-service-connect.mdc](../.cursor/rules/rl-service-connect.mdc). The RL service joins through `px4_sitl`, `micro_xrce_agent`, `sim_bridge`, and `fcnd_sim`.
+
 Compose services stay on `fcnd_simnet`. Ports 4560, 4570, and 4599 stay unpublished on the host. See [bridge.md](bridge.md).
 
 Do not connect PX4, start PX4 SITL, or retarget student commands to PX4 offboard setpoints unless the task asks.

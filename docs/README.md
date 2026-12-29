@@ -15,9 +15,10 @@ Short guides for agents working in this repository. Read these before changing c
 | [bridge.md](bridge.md) | PX4 HIL bridge. `sim_bridge` is the only link between PX4 and Unity |
 | [compose.md](compose.md) | Build or pull every Compose image |
 | [landing.md](landing.md) | Why the fixed-wing pad landing is blocked on player 0.2.1 |
+| [rl-service.md](rl-service.md) | How the RL landing service connects through PX4, XRCE, the bridge, and Unity |
 
 The complete handbook is [../handbook/README.md](../handbook/README.md). It explains the student lab, Unity player, Compose stack, `sim_bridge`, PX4 airframe 22010, XRCE, `ros_apps`, CI, Graphify, and the player 0.2.1 limits.
 
-Agent rules: [../AGENTS.md](../AGENTS.md) and [../.cursor/rules/fcnd-fixedwing.mdc](../.cursor/rules/fcnd-fixedwing.mdc).
+Agent rules: [../AGENTS.md](../AGENTS.md), [../.cursor/rules/fcnd-fixedwing.mdc](../.cursor/rules/fcnd-fixedwing.mdc), and [../.cursor/rules/rl-service-connect.mdc](../.cursor/rules/rl-service-connect.mdc).
 
 The original Udacity lab text is still [../README.md](../README.md). These guides do not replace it.

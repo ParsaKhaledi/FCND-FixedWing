@@ -28,7 +28,7 @@ python3 -m sim_bridge --probe-capability
 
 That command prints `BLOCKED` on player 0.2.1 and exits 2.
 
-The Dockerfile comment says landing `mission_service` and `rl_service` stay in `px4-fixwing-autoland`. Those ROS nodes are not in this image.
+The Dockerfile comment says landing `mission_service` and `rl_service` stay in `px4-fixwing-autoland`. Those ROS nodes are not in this image. How the RL service would join this stack is in [../../docs/rl-service.md](../../docs/rl-service.md).
 
 `ros_apps` joins profiles `cpu`, `gui`, and `autotune`.
 

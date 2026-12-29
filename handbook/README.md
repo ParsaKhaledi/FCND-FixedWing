@@ -26,6 +26,7 @@ These pages are procedures.
 | [how-to/build-or-pull-compose-images.md](how-to/build-or-pull-compose-images.md) | Build or pull every Compose image |
 | [how-to/rebuild-graphify.md](how-to/rebuild-graphify.md) | Rebuild the code graph |
 | [how-to/validate-before-push.md](how-to/validate-before-push.md) | Test on the host, then push |
+| [../docs/rl-service.md](../docs/rl-service.md) | Connect the RL landing service through PX4, XRCE, the bridge, and Unity |
 
 ## Reference
 
